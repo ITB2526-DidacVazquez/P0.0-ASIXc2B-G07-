@@ -9,8 +9,9 @@
 2. [Com fem servir el ProofHub](#2-com-fem-servir-el-proofhub)
 3. [Rols de l'equip](#3-rols-de-lequip)
 4. [Sprint 1](#4-sprint-1)
-5. [Sprint 2 (i 3)](#5-sprint-2-i-3)
+5. [Sprint 2](#5-sprint-2)
 6. [Sprint 3](#6-sprint-3)
+7. [Sprint 4 (planificat)](#7-sprint-4-planificat)
 
 ---
 
@@ -113,9 +114,9 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 
 ---
 
-## 5. Sprint 2 (i 3)
+## 5. Sprint 2
 
-> ℹ️ **Els Sprints 2 i 3 s'han treballat alhora.** En canviar l'arquitectura (vegeu [evolució de l'arquitectura](../02-admin/evolucio_arquitectura.md)), moltes tasques del Sprint 3 (firewall, NAT, DHCP, HTTPS...) depenien directament de les del Sprint 2, i era més pràctic fer-les juntes. Per això el tauler mostra un sol sprint amb les tasques de tots dos.
+> ℹ️ En canviar l'arquitectura (vegeu [evolució de l'arquitectura](../02-admin/evolucio_arquitectura.md)), el Sprint 2 va **avançar tasques previstes per al Sprint 3** (firewall, NAT, DHCP...), perquè depenien directament de les del router.
 
 **Objectiu:** router `R-NCC` amb DHCP, NAT i firewall; servidor DMZ amb tots els serveis en Docker; BBDD amb el CSV carregat; DNS; documentació.
 
@@ -183,20 +184,85 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 
 ## 6. Sprint 3
 
-El Sprint 3 s'ha fusionat amb el Sprint 2 (vegeu la [nota de la secció 5](#5-sprint-2-i-3)).
+**Objectiu:** clients per DHCP, aplicació web, SSH, FTP, monitor de xarxa, firewall ajustat als serveis reals i documentació.
 
-**Què queda per tancar el projecte:**
+### Tasques del sprint
 
-| Tasca | Prioritat |
+| Tasca (ProofHub) | Estat final |
 | :--- | :-: |
-| Recuperar la VM del router i afegir les regles de sortida a Internet | 🔴 |
-| Hostname `R-NCC` | 🔴 |
-| Monitor de xarxa (requisit de l'enunciat) | 🔴 |
-| Captures pendents ([llista](../02-admin/desplegament_sprint2.md#8-captures-pendents)) | 🔴 |
-| Usuari `bchecker` a Portainer | 🟡 |
-| Token i rutes de Cloudflare | 🟡 |
-| Hardening SSH, port knocking i honeypot | 🟢 |
+| Desplegar PC client Windows (DHCP) | ✅ |
+| Desplegar PC client Linux (DHCP) | ✅ |
+| Reserves DHCP per als servidors | ✅ |
+| Revisar usuari `bchecker` al router i equips de xarxa | ✅ |
+| Ajustar el firewall per als serveis reals | ✅ |
+| Instal·lar monitor de xarxes (Netdata o Zabbix lite) | ✅ |
+| Desplegar el servidor web `W-NCC` | ✅ |
+| Instal·lar servidor web i entorn d'execució | ✅ |
+| Crear app web que mostra la taula carregada | ✅ |
+| Connectar l'app amb `B-NCC` usant `bchecker` | ✅ |
+| Millores visuals bàsiques (paginació i estil) | ✅ |
+| Proves de l'app des dels clients Windows i Linux | ✅ |
+| Pujar el codi de l'app al repositori | ✅ |
+| Desplegar el servidor SSH (servidor d'accés) | ✅ |
+| Hardening bàsic SSH | ✅ |
+| Clau pública/privada servidor → GitHub | ✅ |
+| Procés de pujada a producció amb Git | ✅ |
+| Desplegar el servidor FTP `F-NCC` amb vsftpd | ✅ |
+| Proves FTP des dels clients Windows i Linux | ✅ |
+| Proves de connectivitat des dels clients | ✅ |
+| Documentar servidor web i app | ✅ |
+| Documentar SSH i FTP | ✅ |
+| Actualitzar la documentació de xarxa | ✅ |
+| Completar l'arbre de documentació Markdown | ✅ |
+
+> 📸 Les captures de la configuració d'aquestes tasques (monitor, firewall ajustat, app, SSH...) s'afegiran a la documentació quan l'equip les pugi.
+
+### Fotos del tauler
+
+**Inici del sprint:** *Product Backlog* buit, 15 tasques a *Sprint Backlog*, 16 a *Sprint Tasks* i 8 a *Doing*.
+
+![Sprint 3 · inici](img/sprint3-inici.png)
+
+**Seguiment:**
+
+| 30 fetes | 37 fetes | 46 fetes |
+| :-: | :-: | :-: |
+| ![Sprint 3 · seguiment (1)](img/sprint3-seguiment-1.png) | ![Sprint 3 · seguiment (2)](img/sprint3-seguiment-2.png) | ![Sprint 3 · seguiment (3)](img/sprint3-seguiment-3.png) |
+
+**Final del sprint:** **48 tasques a *Sprint Done*** i totes les columnes intermèdies buides. Les 15 tasques del *Sprint Backlog* passen al Sprint 4.
+
+![Sprint 3 · final](img/sprint3-final.png)
+
+**Retrospectiva:**
+
+- ✅ Ha anat bé:
+- ⚠️ A millorar:
+- 🔧 Incidències:
+
+---
+
+## 7. Sprint 4 (planificat)
+
+Tasques que queden al *Sprint Backlog* al final del Sprint 3:
+
+| Tasca | Àrea |
+| :--- | :--- |
+| API REST CRUD amb Python-Flask | Web |
+| Proves de l'API (curl/Postman) | Web |
+| Segmentar la BBDD (relacions 1-m i n-m) | BBDD |
+| Migrar les dades a l'esquema segmentat | BBDD |
+| Documentar BBDD segmentada i API | Documentació |
+| Certificats HTTPS per al servidor web | Seguretat |
+| Certificats i domini públic per a FTP (FTPS) | Seguretat |
+| Connexió amb DNS i domini públic | Xarxa |
+| Fail2ban per a SSH | Seguretat |
+| SSH amb port knocking (`knockd`) | Seguretat |
+| Implementar honeypot a la DMZ (Cowrie) | Seguretat |
+| Proves de seguretat (`nmap` i atac al honeypot) | Seguretat |
+| Script de desplegament automatitzat | Automatització |
+| Documentar millores de xarxa i seguretat | Documentació |
+| Revisió final de documentació i diagrama | Documentació |
 
 | Inici | Final |
 | :-: | :-: |
-| *(pendent)* `img/sprint3-inici.png` | *(pendent)* `img/sprint3-final.png` |
+| *(pendent)* `img/sprint4-inici.png` | *(pendent)* `img/sprint4-final.png` |

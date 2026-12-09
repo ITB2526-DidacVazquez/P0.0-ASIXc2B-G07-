@@ -1,7 +1,7 @@
 # 🛠️ Desplegament dels Sprints 2 i 3 (arquitectura v3)
 
 > Configuració real del router `R-NCC` i del servidor DMZ `S-NCC`, amb les evidències de cada pas.
-> Els Sprints 2 i 3 s'han treballat alhora (vegeu [proofhub.md](../00-gestio/proofhub.md#5-sprint-2-i-3)), per això es documenten junts.
+> Inclou la feina del Sprint 2 i la del Sprint 3 que ja està documentada (vegeu [proofhub.md](../00-gestio/proofhub.md#5-sprint-2)). Les captures de configuració del Sprint 3 s'afegiran quan l'equip les pugi.
 >
 > - Per què l'arquitectura és així: [arquitectura.md](arquitectura.md) · [evolucio_arquitectura.md](evolucio_arquitectura.md)
 > - Desplegament anterior (MVP, Sprint 1): [guia del MVP](MVP_sprint1_infraestructura-config.md)
@@ -446,7 +446,7 @@ El client Windows rep la configuració per DHCP del router:
 | 🟡 | Fitxer `.env` amb totes les contrasenyes i el token | `S-NCC` |
 | 🟡 | Pujar el `docker-compose.yml` real a `src/` (sense contrasenyes) | Repositori |
 | 🟢 | Token i rutes de Cloudflare ([§3.7](#37-cloudflare-tunnel-c-ncc)) | `S-NCC` |
-| 🟢 | Monitor de xarxa (l'enunciat el demana) | `S-NCC` |
+| 🟢 | Documentar el monitor de xarxa (fet al Sprint 3 segons el ProofHub) | `S-NCC` |
 | 🟢 | `fail2ban`, port knocking i honeypot (seguretat extra) | `R-NCC` / `S-NCC` |
 
 ---

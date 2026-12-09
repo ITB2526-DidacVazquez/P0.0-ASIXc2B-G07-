@@ -38,7 +38,7 @@ Estat a l'arquitectura v3 (detall a [desplegament_sprint2.md](desplegament_sprin
 | DHCP | `R-NCC` | Router | `172.29.99.233` | 67/udp | ✅ |
 | NAT i firewall | `R-NCC` | Router | — | — | ⚠️ Falta la sortida a Internet |
 | SSH | — | Router i servidor | — | 22/tcp | ✅ |
-| Monitor de xarxa | — | — | — | — | ⏳ |
+| Monitor de xarxa | — | — | — | — | ✅ Sprint 3 (pendent de documentar) |
 
 ✅ desplegat · ⚠️ parcial · ❌ amb errors · ⏳ pendent
 
@@ -373,7 +373,7 @@ Accés: <http://w-ncc.asix.local> o <http://172.29.88.10>.
 
 ## 9. Monitor de xarxa
 
-> ⏳ **Pendent a la v3.** El monitor encara no està desplegat. Portainer (`P-NCC`) mostra l'estat dels contenidors, però no vigila la xarxa ni els equips, i l'enunciat demana un monitor de xarxa. La proposta d'Uptime Kuma d'aquesta secció continua sent vàlida, ara com a contenidor al servidor `S-NCC`.
+> ℹ️ **v3:** segons el ProofHub, al Sprint 3 es va instal·lar un monitor de xarxa (Netdata o Zabbix lite). La seva configuració s'afegirà quan l'equip pugi les captures. Portainer (`P-NCC`) no el substitueix: mostra l'estat dels contenidors, però no vigila la xarxa ni els equips. La proposta d'Uptime Kuma d'aquesta secció es conserva com a referència.
 
 **Uptime Kuma** (servei `monitor` del perfil `intranet`) vigila l'estat de tots els serveis (ping, HTTP, DNS, ports TCP) des d'una interfície web. Les seves dades es guarden a `src/monitor/data/`.
 

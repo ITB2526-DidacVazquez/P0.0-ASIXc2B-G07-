@@ -47,7 +47,7 @@ Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../00-gestio/
 | **2** | 21/10 – 03/11 | Serveis complets | NAT, DHCP, zona DNS (`R`, `R-NCC`...), càrrega del CSV a MySQL, usuari `bchecker`, SSH per clau |
 | **3** | 04/11 – 18/11 | Aplicació, proves i documentació | App web de consulta, monitor de xarxa, pla de proves executat, documentació final |
 
-> ℹ️ **Canvi de planificació:** en canviar a l'arquitectura v3 (router + un servidor DMZ), els Sprints 2 i 3 s'han treballat alhora, perquè moltes tasques depenien unes de les altres. Detall a [proofhub.md](../00-gestio/proofhub.md#5-sprint-2-i-3) i a [evolucio_arquitectura.md](../02-admin/evolucio_arquitectura.md).
+> ℹ️ **Canvi de planificació:** en canviar a l'arquitectura v3 (router + un servidor DMZ), el Sprint 2 va avançar tasques del Sprint 3 (firewall, NAT, DHCP), i s'ha afegit un **Sprint 4** amb les millores de seguretat i l'API. Detall a [proofhub.md](../00-gestio/proofhub.md) i a [evolucio_arquitectura.md](../02-admin/evolucio_arquitectura.md).
 
 ### Backlog (resum)
 
@@ -66,7 +66,7 @@ Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../00-gestio/
 - [ ] Crear l'usuari `bchecker` a tots els sistemes i serveis (falta Portainer)
 - [ ] Configurar SSH (accés al servidor i a GitHub per clau)
 - [ ] Desenvolupar l'aplicació web de consulta
-- [ ] Desplegar el monitor de xarxa
+- [x] Desplegar el monitor de xarxa (Sprint 3, pendent de documentar)
 - [ ] Executar el pla de proves i documentar els resultats
 
 ## 4. Elecció tecnològica
@@ -81,7 +81,7 @@ Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../00-gestio/
 | DNS | **BIND9** | dnsmasq, Unbound | Estàndard de facto, permet zones autoritatives completes |
 | DHCP | **isc-dhcp-server** | Kea, dnsmasq | Servei dedicat, configuració en un fitxer de text simple |
 | FTP | **vsftpd (Alpine FTP)** | ProFTPD | Lleuger i segur, imatge Docker petita |
-| Monitor de xarxa | **Zabbix / Uptime Kuma** *(pendent)* | Nagios, LibreNMS | Interfície web, alertes, fàcil de desplegar amb Docker |
+| Monitor de xarxa | **Netdata / Zabbix lite** | Nagios, LibreNMS | Interfície web, alertes, fàcil de desplegar amb Docker |
 | Firewall | **iptables** (script al router) | nftables, ufw | Control total de les regles entre xarxes; `ufw` no controla bé el trànsit que travessa el router ni els ports de Docker |
 | Gestió de contenidors | **Portainer CE** | Línia d'ordres, Dockge | Interfície web per veure i gestionar els contenidors |
 | Publicació a Internet | **Cloudflare Tunnel** | Obrir ports al router | Publica la web sense obrir ports d'entrada a la xarxa |

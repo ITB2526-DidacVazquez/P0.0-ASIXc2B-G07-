@@ -24,7 +24,7 @@
 
 ![Mapa de xarxa v3](../img/arquitectura_xarxa_v3.png)
 
-> Font editable del diagrama: [`arquitectura_xarxa_v3.svg`](../img/arquitectura_xarxa_v3.svg). El diagrama anterior (v2) es conserva a [`arquitectura_xarxa_v2.png`](../img/arquitectura_xarxa_v2.png).
+> Font editable: [`arquitectura_xarxa_v3.svg`](../img/arquitectura_xarxa_v3.svg). Versió detallada, amb les xarxes Docker i les regles del firewall: [`arquitectura_xarxa_v3_detall.png`](../img/arquitectura_xarxa_v3_detall.png). El diagrama anterior (v2) es conserva a [`arquitectura_xarxa_v2.png`](../img/arquitectura_xarxa_v2.png).
 
 <details>
 <summary>Versió esquemàtica (Mermaid)</summary>
@@ -318,5 +318,5 @@ Indicacions per a Packet Tracer:
 | 5 | Publicar els ports de Docker només a `172.29.88.10` | Evitar que s'hi arribi per la targeta de gestió sense passar pel router (§7.11) |
 | 6 | Usuari **`bchecker`** a Portainer | L'enunciat demana `bchecker` a totes les aplicacions |
 | 7 | Token real del túnel de Cloudflare i les seves rutes | Ara el contenidor es reinicia en bucle |
-| 8 | **Monitor de xarxa** | L'enunciat el demana. Portainer gestiona contenidors, però no vigila la xarxa ni els equips |
+| 8 | Documentar el **monitor de xarxa** | Fet al Sprint 3 segons el ProofHub (Netdata o Zabbix lite); falta la configuració i les captures |
 | 9 | *(Opcional)* Diagrama de la v3 també a Packet Tracer | Vegeu §8 |

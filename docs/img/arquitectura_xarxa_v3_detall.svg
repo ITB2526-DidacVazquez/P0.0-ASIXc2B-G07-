@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1220" viewBox="0 0 1600 1220" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+    <g id="cloud">
+      <path d="M-90,20 C-120,20 -125,-20 -95,-25 C-95,-55 -55,-62 -35,-45 C-25,-70 25,-72 38,-45 C60,-60 98,-45 92,-18 C120,-15 120,22 92,22 Z" stroke-width="2.5"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1220" fill="#ffffff"/>
+
+  <!-- Títol -->
+  <text x="800" y="44" text-anchor="middle" font-size="28" font-weight="bold" fill="#1f2937">P0.0-ASIXc2B-G07 · Arquitectura de xarxa v3 (Sprints 2-3)</text>
+  <text x="800" y="74" text-anchor="middle" font-size="16" fill="#6b7280">Router separat (DHCP · NAT · Firewall) + un servidor DMZ amb tots els serveis en Docker</text>
+
+  <!-- Zones -->
+  <rect x="40" y="420" width="730" height="610" rx="18" fill="#fff7ed" stroke="#fb923c" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="62" y="455" font-size="22" font-weight="bold" fill="#c2410c">DMZ · 172.29.88.0/24</text>
+  <rect x="830" y="420" width="730" height="610" rx="18" fill="#f0fdf4" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="1538" y="455" text-anchor="end" font-size="22" font-weight="bold" fill="#15803d">Intranet · 172.29.99.0/24</text>
+
+  <!-- Núvols -->
+  <g transform="translate(800,150)" fill="#e0f2fe" stroke="#0284c7"><use href="#cloud"/></g>
+  <text x="800" y="136" text-anchor="middle" font-size="20" font-weight="bold" fill="#075985">Internet</text>
+  <text x="800" y="157" text-anchor="middle" font-size="13" fill="#0369a1">NAT · Default IsardVDI</text>
+
+  <g transform="translate(200,150)" fill="#fff1e6" stroke="#f97316"><use href="#cloud"/></g>
+  <text x="200" y="136" text-anchor="middle" font-size="20" font-weight="bold" fill="#c2410c">Cloudflare</text>
+  <text x="200" y="157" text-anchor="middle" font-size="13" fill="#c2410c">bchecker.cat</text>
+
+  <!-- Enllaç Internet - Router -->
+  <line x1="800" y1="175" x2="800" y2="262" stroke="#374151" stroke-width="4"/>
+  <text x="815" y="230" font-size="14" fill="#374151">enp1s0 · DHCP</text>
+
+  <!-- Router -->
+  <rect x="620" y="262" width="360" height="120" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="3"/>
+  <circle cx="672" cy="322" r="30" fill="#4f46e5"/>
+  <path d="M656,322 h32 M672,306 v32 M660,310 l24,24 M684,310 l-24,24" stroke="#fff" stroke-width="3"/>
+  <text x="716" y="300" font-size="22" font-weight="bold" fill="#312e81">R-NCC · Router</text>
+  <text x="716" y="325" font-size="14" fill="#3730a3">Enrutament · NAT (MASQUERADE)</text>
+  <text x="716" y="346" font-size="14" fill="#3730a3">DHCP (isc-dhcp-server)</text>
+  <text x="716" y="367" font-size="14" fill="#3730a3">Firewall (iptables) · SSH</text>
+
+  <!-- Enllaços Router - Switches -->
+  <path d="M640,382 L405,520" stroke="#374151" stroke-width="4" fill="none"/>
+  <path d="M960,382 L1195,520" stroke="#374151" stroke-width="4" fill="none"/>
+  <rect x="402" y="404" width="190" height="26" rx="6" fill="#ffffff" stroke="#fb923c"/>
+  <text x="497" y="422" text-anchor="middle" font-size="14" fill="#9a3412">enp2s0 · 172.29.88.233</text>
+  <rect x="1008" y="404" width="190" height="26" rx="6" fill="#ffffff" stroke="#4ade80"/>
+  <text x="1103" y="422" text-anchor="middle" font-size="14" fill="#166534">enp3s0 · 172.29.99.233</text>
+
+  <!-- Switch DMZ -->
+  <rect x="320" y="520" width="170" height="46" rx="8" fill="#0e7490"/>
+  <path d="M345,537 h40 M380,531 l8,6 l-8,6 M425,551 h40 M430,545 l-8,6 l8,6" stroke="#fff" stroke-width="2.5" fill="none"/>
+  <text x="502" y="549" font-size="15" font-weight="bold" fill="#164e63">Switch-DMZ</text>
+
+  <!-- Switch Intranet -->
+  <rect x="1110" y="520" width="170" height="46" rx="8" fill="#0e7490"/>
+  <path d="M1135,537 h40 M1170,531 l8,6 l-8,6 M1215,551 h40 M1220,545 l-8,6 l8,6" stroke="#fff" stroke-width="2.5" fill="none"/>
+  <text x="1098" y="549" text-anchor="end" font-size="15" font-weight="bold" fill="#164e63">Switch-Intranet</text>
+
+  <!-- Enllaç switch DMZ - servidor -->
+  <line x1="405" y1="566" x2="405" y2="620" stroke="#374151" stroke-width="4"/>
+
+  <!-- Servidor S-NCC -->
+  <rect x="80" y="620" width="650" height="390" rx="14" fill="#ffffff" stroke="#c2410c" stroke-width="3"/>
+  <rect x="100" y="640" width="46" height="70" rx="5" fill="#475569"/>
+  <path d="M108,655 h30 M108,668 h30 M108,681 h30" stroke="#cbd5e1" stroke-width="3"/>
+  <circle cx="134" cy="698" r="4" fill="#4ade80"/>
+  <text x="162" y="664" font-size="21" font-weight="bold" fill="#7c2d12">S-NCC · Servidor DMZ</text>
+  <text x="162" y="688" font-size="14" fill="#9a3412">enp2s0 · 172.29.88.10/24 · gw 172.29.88.233</text>
+  <text x="162" y="708" font-size="14" fill="#9a3412">Docker Compose · DNS 172.29.88.10</text>
+
+  <!-- frontend_net -->
+  <rect x="100" y="728" width="400" height="262" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <text x="114" y="752" font-size="15" font-weight="bold" fill="#92400e">frontend_net (bridge)</text>
+  <g font-size="14" fill="#1f2937">
+    <rect x="114" y="764" width="372" height="34" rx="6" fill="#fff" stroke="#fcd34d"/>
+    <text x="126" y="786"><tspan font-weight="bold">W-NCC</tspan>  Web Nginx+PHP · :80 / :443</text>
+    <rect x="114" y="806" width="372" height="34" rx="6" fill="#fff" stroke="#fcd34d"/>
+    <text x="126" y="828"><tspan font-weight="bold">F-NCC</tspan>  FTP · :21 · :21000-21010</text>
+    <rect x="114" y="848" width="372" height="34" rx="6" fill="#fff" stroke="#fcd34d"/>
+    <text x="126" y="870"><tspan font-weight="bold">D-NCC</tspan>  DNS BIND9 · :53</text>
+    <rect x="114" y="890" width="372" height="34" rx="6" fill="#fff" stroke="#fcd34d"/>
+    <text x="126" y="912"><tspan font-weight="bold">P-NCC</tspan>  Portainer · :9000</text>
+    <rect x="114" y="932" width="372" height="34" rx="6" fill="#fff" stroke="#fcd34d"/>
+    <text x="126" y="954"><tspan font-weight="bold">C-NCC</tspan>  Cloudflare Tunnel (sortint)</text>
+  </g>
+
+  <!-- backend_net -->
+  <rect x="520" y="728" width="190" height="150" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="532" y="752" font-size="15" font-weight="bold" fill="#991b1b">backend_net</text>
+  <text x="532" y="770" font-size="12" fill="#991b1b">internal: true</text>
+  <rect x="534" y="784" width="162" height="52" rx="6" fill="#fff" stroke="#fca5a5"/>
+  <text x="546" y="806" font-size="14" font-weight="bold" fill="#1f2937">B-NCC  MySQL</text>
+  <text x="546" y="826" font-size="12" fill="#6b7280">sense ports publicats</text>
+  <text x="532" y="862" font-size="12" fill="#991b1b">🔒 només W-NCC</text>
+  <!-- W-NCC a B-NCC -->
+  <path d="M486,781 C505,781 510,810 534,810" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+
+  <!-- Targeta de gestió -->
+  <text x="520" y="912" font-size="12" fill="#6b7280">enp1s0 · gestió IsardVDI</text>
+  <text x="520" y="930" font-size="12" fill="#6b7280">(administració per SSH)</text>
+
+  <!-- Túnel Cloudflare -->
+  <path d="M100,949 C40,949 40,600 40,400 C40,300 120,230 150,190" stroke="#f97316" stroke-width="3" stroke-dasharray="9 7" fill="none" marker-end="url(#arr)"/>
+  <rect x="48" y="330" width="150" height="40" rx="6" fill="#ffffff" stroke="#f97316"/>
+  <text x="123" y="347" text-anchor="middle" font-size="12" fill="#c2410c">túnel de sortida</text>
+  <text x="123" y="363" text-anchor="middle" font-size="12" fill="#c2410c">sense obrir ports</text>
+
+  <!-- Enllaços switch Intranet - clients -->
+  <path d="M1160,566 L1015,700" stroke="#374151" stroke-width="4" fill="none"/>
+  <path d="M1230,566 L1375,700" stroke="#374151" stroke-width="4" fill="none"/>
+
+  <!-- PC Windows -->
+  <rect x="955" y="700" width="120" height="80" rx="6" fill="#1e3a8a"/>
+  <rect x="965" y="708" width="100" height="62" fill="#bfdbfe"/>
+  <rect x="1000" y="780" width="30" height="14" fill="#1e3a8a"/>
+  <rect x="980" y="794" width="70" height="8" rx="3" fill="#1e3a8a"/>
+  <text x="1015" y="832" text-anchor="middle" font-size="17" font-weight="bold" fill="#14532d">Client Windows</text>
+  <rect x="880" y="846" width="270" height="92" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="895" y="870" font-size="14" fill="#166534">IP: DHCP (.100 – .200)</text>
+  <text x="895" y="892" font-size="14" fill="#166534">Gateway: 172.29.99.233</text>
+  <text x="895" y="914" font-size="14" fill="#166534">DNS: 172.29.88.10</text>
+
+  <!-- Portàtil Linux -->
+  <rect x="1320" y="710" width="110" height="68" rx="6" fill="#1e3a8a"/>
+  <rect x="1329" y="718" width="92" height="52" fill="#bfdbfe"/>
+  <path d="M1300,778 h150 l-12,16 h-126 z" fill="#1e3a8a"/>
+  <text x="1375" y="832" text-anchor="middle" font-size="17" font-weight="bold" fill="#14532d">Client Linux</text>
+  <rect x="1240" y="846" width="270" height="92" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="1255" y="870" font-size="14" fill="#166534">IP: DHCP (mateix rang)</text>
+  <text x="1255" y="892" font-size="14" fill="#166534">Gateway: 172.29.99.233</text>
+  <text x="1255" y="914" font-size="14" fill="#166534">DNS: 172.29.88.10</text>
+
+  <text x="1195" y="990" text-anchor="middle" font-size="13" fill="#15803d">DHCP del router · domini asix.local</text>
+
+  <!-- Llegenda firewall -->
+  <rect x="40" y="1050" width="1520" height="150" rx="14" fill="#f9fafb" stroke="#d1d5db" stroke-width="2"/>
+  <text x="62" y="1082" font-size="18" font-weight="bold" fill="#111827">Firewall del router (política per defecte DROP)</text>
+  <g font-size="15">
+    <text x="62" y="1114" fill="#15803d">✔ Intranet → DMZ: 53 (DNS) · 80/443 (web) · 21 i 21000-21010 (FTP)</text>
+    <text x="62" y="1140" fill="#15803d">✔ Intranet → router: 22 (SSH) · 67-68 (DHCP)</text>
+    <text x="62" y="1166" fill="#b45309">⏳ Intranet → Internet i DMZ → Internet: regles pendents d'afegir</text>
+    <text x="840" y="1114" fill="#b91c1c">✘ DMZ → Intranet: tot bloquejat</text>
+    <text x="840" y="1140" fill="#b91c1c">✘ Intranet → MySQL (3306) i Portainer (9000)</text>
+    <text x="840" y="1166" fill="#374151">NAT: MASQUERADE per enp1s0</text>
+  </g>
+</svg>
