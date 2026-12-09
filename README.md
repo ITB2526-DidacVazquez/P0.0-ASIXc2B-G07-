@@ -29,6 +29,7 @@
 | 🗺️ Arquitectura | [Arquitectura v2 (històric)](docs/02-admin/historic/arquitectura_v2_sprint1.md) | Disseny del Sprint 1 amb tres servidors |
 | ⚙️ Desplegament | [Desplegament Sprints 2-3](docs/02-admin/desplegament_sprint2.md) | Router (DHCP, firewall, NAT) i servidor DMZ (Docker, HTTPS, Portainer, Cloudflare) |
 | ⚙️ Desplegament | [Guia del MVP (Sprint 1)](docs/02-admin/MVP_sprint1_infraestructura-config.md) | VMs a IsardVDI, Netplan, instal·lació de Docker i proves |
+| 🛡️ Seguretat | [Millores de seguretat (proposta)](docs/02-admin/seguretat_proposta.md) | Port knocking, honeypot i proves amb `nmap`: disseny no implementat per falta de temps |
 | ⚙️ Desplegament | [Serveis](docs/02-admin/serveis.md) | Configuració de cada servei i fitxers de `src/` |
 | ⚙️ Desplegament | [Flux de treball Git](docs/02-admin/git_workflow.md) | Clau SSH, ordres Git i pujada a producció |
 | 💻 Clients | [Manual d'usuari](docs/03-client/manual_usuari.md) | Configuració dels clients i accés als serveis |
@@ -103,6 +104,7 @@ P0.0-ASIXc2B-G07/
 │   │   ├── arquitectura.md        # Arquitectura actual (v3) i justificació de decisions
 │   │   ├── evolucio_arquitectura.md  # Registre de decisions: v1 → v2 → v3
 │   │   ├── desplegament_sprint2.md   # Configuració del router i del servidor DMZ (Sprints 2-3)
+│   │   ├── seguretat_proposta.md     # Port knocking, honeypot i nmap (proposta no implementada)
 │   │   ├── MVP_sprint1_infraestructura-config.md  # Guia de desplegament del MVP (v1)
 │   │   ├── serveis.md             # Guia de serveis (SSH, Web, BBDD, DHCP, DNS, FTP...)
 │   │   ├── git_workflow.md        # Procediment i comandes del flux de treball Git
