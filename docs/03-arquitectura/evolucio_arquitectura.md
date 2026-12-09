@@ -28,9 +28,9 @@ flowchart LR
 
 | Versió | Quan | Què és | Estat | Document |
 | :-: | :--- | :--- | :--- | :--- |
-| **v1** | Sprint 1 | MVP: una sola VM fa de router i té tots els serveis en Docker | ✅ Desplegada i provada | [Guia del MVP](MVP_sprint1_infraestructura-config.md) |
+| **v1** | Sprint 1 | MVP: una sola VM fa de router i té tots els serveis en Docker | ✅ Desplegada i provada | [Guia del MVP](../04-desplegament/01_mvp_sprint1.md) |
 | **v2** | Sprint 1 | Disseny a Packet Tracer: router, servidor DMZ, servidor Intranet i BBDD en una xarxa aïllada | 📐 Només dissenyada | [Arquitectura v2 (històric)](historic/arquitectura_v2_sprint1.md) |
-| **v3** | Sprints 2-3 | Router separat (DHCP, firewall, NAT) i **un sol servidor DMZ** amb tots els serveis en Docker | ✅ Desplegada | [Arquitectura actual](arquitectura.md) · [Desplegament](desplegament_sprint2.md) |
+| **v3** | Sprints 2-3 | Router separat (DHCP, firewall, NAT) i **un sol servidor DMZ** amb tots els serveis en Docker | ✅ Desplegada | [Arquitectura actual](arquitectura.md) · [Desplegament](../04-desplegament/02_router_i_servidor.md) |
 
 ---
 
@@ -63,7 +63,7 @@ flowchart LR
 
 ## 3. v2 · Disseny amb tres servidors (Sprint 1)
 
-![Mapa v2](../img/arquitectura_xarxa_v2.png)
+![Mapa v2](img/arquitectura_xarxa_v2.png)
 
 **Què vam fer:** el disseny "ideal" a Packet Tracer:
 
@@ -87,7 +87,7 @@ flowchart LR
 
 ## 4. v3 · Router + servidor DMZ amb Docker (Sprints 2 i 3)
 
-![Mapa v3](../img/arquitectura_xarxa_v3.png)
+![Mapa v3](img/arquitectura_xarxa_v3.png)
 
 **Què hem fet:** dues màquines de servei en lloc de quatre:
 
@@ -119,7 +119,7 @@ flowchart LR
 | **Cloudflare Tunnel** (`C-NCC`) | Poder publicar la web a Internet amb un domini (`bchecker.cat`) **sense obrir ports** al router: el túnel és una connexió de sortida |
 | **HTTPS** a la web | Xifrar el trànsit web (de moment amb un certificat autofirmat) |
 
-Detall de la configuració: [desplegament_sprint2.md](desplegament_sprint2.md).
+Detall de la configuració: [02_router_i_servidor.md](../04-desplegament/02_router_i_servidor.md).
 
 ---
 
@@ -143,11 +143,11 @@ Detall de la configuració: [desplegament_sprint2.md](desplegament_sprint2.md).
 
 | De la... | Conservem | On és |
 | :--- | :--- | :--- |
-| **v1** | La guia de creació de VMs, netplan, instal·lació de Docker, les incidències del Sprint 1 i les proves amb captures | [Guia del MVP](MVP_sprint1_infraestructura-config.md) |
-| **v2** | El diagrama de Packet Tracer, la taula d'adreçament i tota la justificació original | [Arquitectura v2 (històric)](historic/arquitectura_v2_sprint1.md) · [diagrama](../img/arquitectura_xarxa_v2.png) |
+| **v1** | La guia de creació de VMs, netplan, instal·lació de Docker, les incidències del Sprint 1 i les proves amb captures | [Guia del MVP](../04-desplegament/01_mvp_sprint1.md) |
+| **v2** | El diagrama de Packet Tracer, la taula d'adreçament i tota la justificació original | [Arquitectura v2 (històric)](historic/arquitectura_v2_sprint1.md) · [diagrama](img/arquitectura_xarxa_v2.png) |
 | **v2** | La idea de **la BBDD aïllada**, ara amb xarxes Docker | [arquitectura.md §7.4](arquitectura.md#74-la-base-de-dades-en-una-xarxa-a-part) |
 | **v2** | El **DHCP al router** i el **firewall al router** | [arquitectura.md](arquitectura.md) |
-| **v2** | Els fitxers de configuració del Sprint 1 (perfils, inicialització de MySQL, zona DNS, aplicació PHP), ara a `src/sprint1/`, com a base | [serveis.md](serveis.md) · [`src/sprint1/`](../../src/sprint1/) |
+| **v2** | Els fitxers de configuració del Sprint 1 (perfils, inicialització de MySQL, zona DNS, aplicació PHP), ara a `src/sprint1/`, com a base | [03_serveis.md](../04-desplegament/03_serveis.md) · [`src/sprint1/`](../../src/sprint1/) |
 
 ---
 

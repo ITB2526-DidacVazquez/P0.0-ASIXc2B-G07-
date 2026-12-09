@@ -1,12 +1,12 @@
 # 🛠️ Desplegament dels Sprints 2 i 3 (arquitectura v3)
 
 > Configuració real del router `R-NCC` i del servidor DMZ `S-NCC`, amb les evidències de cada pas.
-> Inclou la feina del Sprint 2 i la del Sprint 3 que ja està documentada (vegeu [proofhub.md](../00-gestio/proofhub.md#5-sprint-2)). Les captures de configuració del Sprint 3 s'afegiran quan l'equip les pugi.
+> Inclou la feina del Sprint 2 i la del Sprint 3 que ja està documentada (vegeu [proofhub.md](../01-gestio/proofhub.md#5-sprint-2)). Les captures de configuració del Sprint 3 s'afegiran quan l'equip les pugi.
 >
-> - Per què l'arquitectura és així: [arquitectura.md](arquitectura.md) · [evolucio_arquitectura.md](evolucio_arquitectura.md)
-> - Desplegament anterior (MVP, Sprint 1): [guia del MVP](MVP_sprint1_infraestructura-config.md)
+> - Per què l'arquitectura és així: [arquitectura.md](../03-arquitectura/arquitectura.md) · [evolucio_arquitectura.md](../03-arquitectura/evolucio_arquitectura.md)
+> - Desplegament anterior (MVP, Sprint 1): [guia del MVP](01_mvp_sprint1.md)
 > - **Fitxers reals de configuració:** carpeta [`src/`](../../src/) (servidor) i [`src/router/`](../../src/router/) (router)
-> - **Captures finals (09/12):** [evidencies_finals.md](../05-proves/evidencies_finals.md)
+> - **Captures finals (09/12):** [evidencies_finals.md](../07-proves/evidencies_finals.md)
 
 ## Índex
 
@@ -33,13 +33,13 @@ Estat a 25/11 (última sessió de l'informe tècnic de l'equip):
 | Firewall permanent en arrencar | `R-NCC` | ✅ | [§2.4](#24-firewall-definitiu-2511) |
 | Hostname `R-NCC` | `R-NCC` | ✅ | [§2.5](#25-hostname) |
 | Hostname `S-NCC` | `S-NCC` | ✅ | [§3.1](#31-xarxa-i-hostname) |
-| **Enllaç de la DMZ entre router i servidor** | IsardVDI | ❌ **Trencat** | [§6](#6-incidències) |
+| Enllaç de la DMZ entre router i servidor | IsardVDI | ✅ Arreglat després de les captures del 09/12 | [§6](#6-incidències) |
 | Web HTTP i HTTPS (`W-NCC`), HTTPS persistent | `S-NCC` | ✅ | [§3.5](#35-https-a-la-web) |
 | BBDD (`B-NCC`) amb el CSV carregat | `S-NCC` | ✅ 2.711 files | [§3.3](#33-docker-compose-i-segmentació-de-xarxes) |
 | Usuari `root` de MySQL només local | `S-NCC` | ✅ | [§3.3](#33-docker-compose-i-segmentació-de-xarxes) |
 | FTP (`F-NCC`) | `S-NCC` | ✅ | [§5](#5-verificacions) |
 | DNS (`D-NCC`) amb `R` i `R-NCC` | `S-NCC` | ✅ | [§3.2](#32-resolució-dns-del-servidor) |
-| Portainer (`P-NCC`) per HTTPS | `S-NCC` | ✅ | [§3.6](#36-portainer-p-ncc) |
+| Portainer (`P-NCC`) per HTTPS, amb usuari `bchecker` | `S-NCC` | ✅ | [§3.6](#36-portainer-p-ncc) |
 | Cloudflare Tunnel (`C-NCC`) | `S-NCC` | ⚠️ Token correcte, sense Internet | [§3.7](#37-cloudflare-tunnel-c-ncc) |
 
 ## 2. Router `R-NCC`
@@ -52,11 +52,11 @@ Estat a 25/11 (última sessió de l'informe tècnic de l'equip):
 | `enp2s0` | DMZ | `172.29.88.233/24` |
 | `enp3s0` | Intranet | `172.29.99.233/24` (+ una IP secundària per DHCP de la xarxa de gestió d'IsardVDI, sense rutes) |
 
-Netplan real: [`src/router/50-cloud-init.yaml`](../../src/router/50-cloud-init.yaml). El reenviament de paquets (`net.ipv4.ip_forward = 1`) és permanent a `/etc/sysctl.conf`, i el NAT es fa amb `MASQUERADE` per `enp1s0` (vegeu [§2.4](#24-firewall-definitiu-2511)).
+Netplan real: [`src/router/50-cloud-init.yaml`](../../src/router/netplan/50-cloud-init.yaml). El reenviament de paquets (`net.ipv4.ip_forward = 1`) és permanent a `/etc/sysctl.conf`, i el NAT es fa amb `MASQUERADE` per `enp1s0` (vegeu [§2.4](#24-firewall-definitiu-2511)).
 
 | Interfícies i rutes | Netplan |
 | :-: | :-: |
-| ![R02](../05-proves/img/final/r02_xarxa.png) | ![R03](../05-proves/img/final/r03_netplan.png) |
+| ![R02](../07-proves/img/final/r02_xarxa.png) | ![R03](../07-proves/img/final/r03_netplan.png) |
 
 ### 2.2 Servidor DHCP
 
@@ -99,7 +99,7 @@ sudo systemctl status isc-dhcp-server
 
 | Configuració | Servei en marxa |
 | :-: | :-: |
-| ![dhcpd.conf](../05-proves/img/s2-router-dhcp-config.png) | ![isc-dhcp-server actiu](../05-proves/img/s2-router-dhcp-status.png) |
+| ![dhcpd.conf](../07-proves/img/sprint2/s2-router-dhcp-config.png) | ![isc-dhcp-server actiu](../07-proves/img/sprint2/s2-router-dhcp-status.png) |
 
 ### 2.3 Firewall
 
@@ -151,7 +151,7 @@ iptables -t nat -A POSTROUTING -o enp1s0 -j MASQUERADE
 
 | Script | Regles carregades |
 | :-: | :-: |
-| ![iptables-rules.sh](../05-proves/img/s2-router-script-firewall.png) | ![iptables -L](../05-proves/img/s2-router-iptables.png) |
+| ![iptables-rules.sh](../07-proves/img/sprint2/s2-router-script-firewall.png) | ![iptables -L](../07-proves/img/sprint2/s2-router-iptables.png) |
 
 ### 2.4 Firewall definitiu (25/11)
 
@@ -200,7 +200,7 @@ L'script, al final, desa una còpia de les regles amb `netfilter-persistent save
 
 | Script (1/3) | Servei en arrencar | Regles carregades |
 | :-: | :-: | :-: |
-| ![R07](../05-proves/img/final/r07_script_1.png) | ![R08](../05-proves/img/final/r08_servei.png) | ![R05](../05-proves/img/final/r05_firewall_filter.png) |
+| ![R07](../07-proves/img/final/r07_script_1.png) | ![R08](../07-proves/img/final/r08_servei.png) | ![R05](../07-proves/img/final/r05_firewall_filter.png) |
 
 **Verificació:**
 
@@ -235,7 +235,7 @@ Verificat amb `hostnamectl --static` → `R-NCC`.
 | `enp1s0` | Xarxa de gestió d'IsardVDI | DHCP | Administració per SSH |
 | `enp2s0` | DMZ | `172.29.88.10/24` | Serveis. Ruta per defecte `via 172.29.88.233` (el router) |
 
-Netplan real: [`src/servidor/50-cloud-init.yaml`](../../src/servidor/50-cloud-init.yaml).
+Netplan real: [`src/servidor/50-cloud-init.yaml`](../../src/servidor/netplan/50-cloud-init.yaml).
 
 **Hostname (09/12):** el servidor es deia `ubuntu2404`. Ara es diu **`S-NCC`**:
 
@@ -245,7 +245,7 @@ sudo hostnamectl set-hostname S-NCC
 # /etc/cloud/cloud.cfg:    preserve_hostname: true   (perquè cloud-init no el torni a canviar)
 ```
 
-> ⚠️ Docker publica els ports a **totes** les interfícies (`0.0.0.0`), també a `enp1s0`. Les proves des de la xarxa de gestió ho confirmen: web, FTP, DNS i Portainer hi responen **sense passar pel firewall del router** ([A02](../05-proves/evidencies_finals.md#servidor-vist-des-de-la-xarxa-de-gestió)). La solució és publicar els ports només a `172.29.88.10`, però s'ha de fer quan funcioni l'enllaç de la DMZ (si no, els serveis quedarien inaccessibles). Vegeu [arquitectura.md §7.11](arquitectura.md#711-la-targeta-de-gestió-del-servidor-dmz).
+> ⚠️ Docker publica els ports a **totes** les interfícies (`0.0.0.0`), també a `enp1s0`. Les proves des de la xarxa de gestió ho confirmen: web, FTP, DNS i Portainer hi responen **sense passar pel firewall del router** ([A02](../07-proves/evidencies_finals.md#servidor-vist-des-de-la-xarxa-de-gestió)). La solució és publicar els ports només a `172.29.88.10`, però s'ha de fer quan funcioni l'enllaç de la DMZ (si no, els serveis quedarien inaccessibles). Vegeu [arquitectura.md §7.11](../03-arquitectura/arquitectura.md#711-la-targeta-de-gestió-del-servidor-dmz).
 
 ### 3.2 Resolució DNS del servidor
 
@@ -423,7 +423,7 @@ Gestió dels contenidors des del navegador. Al principi es publicava pel port 90
 
 | Assistent inicial | Entorn local connectat |
 | :-: | :-: |
-| ![Portainer assistent](../05-proves/img/s2-dmz-portainer-wizard.png) | ![Portainer inici](../05-proves/img/s2-dmz-portainer-home.png) |
+| ![Portainer assistent](../07-proves/img/sprint2/s2-dmz-portainer-wizard.png) | ![Portainer inici](../07-proves/img/sprint2/s2-dmz-portainer-home.png) |
 
 > ⚠️ Portainer té accés al `docker.sock`: qui hi entri controla tot el servidor. Per això el firewall del router **no** deixa arribar-hi des de la Intranet. Pendent: crear l'usuari **`bchecker`** (l'enunciat el demana a totes les aplicacions).
 
@@ -446,11 +446,11 @@ El token es llegeix de la variable `CLOUDFLARE_TOKEN` del fitxer `.env`, que **n
 
 | Configuració | Túnel `bchecker-dmz` a Cloudflare |
 | :-: | :-: |
-| ![Compose Cloudflare i Portainer](../05-proves/img/s2-dmz-compose-cloudflare-portainer.png) | ![Túnel Cloudflare](../05-proves/img/s2-dmz-cloudflare-tunnel.png) |
+| ![Compose Cloudflare i Portainer](../07-proves/img/sprint2/s2-dmz-compose-cloudflare-portainer.png) | ![Túnel Cloudflare](../07-proves/img/sprint2/s2-dmz-cloudflare-tunnel.png) |
 
 **Estat (09/12):** el **token real** ja és al `.env` (permisos `600`) i Cloudflare l'accepta: el túnel s'inicia sense error d'autenticació. Però el contenidor es reinicia perquè **el laboratori no té Internet**: no pot resoldre ni connectar amb els servidors de Cloudflare. Quan hi hagi sortida a Internet, connectarà sol (`restart: always`). Falta configurar la ruta `bchecker.cat` → `http://w-ncc:80` al tauler de Cloudflare.
 
-![S19](../05-proves/img/final/s19_cloudflare.png)
+![S19](../07-proves/img/final/s19_cloudflare.png)
 
 ### 3.8 Fail2ban (intent)
 
@@ -468,7 +468,7 @@ Pendent de tornar-ho a provar quan el router funcioni.
 
 El client Windows rep la configuració per DHCP del router:
 
-![ipconfig /all al client Windows](../05-proves/img/s2-win-ipconfig-dhcp.png)
+![ipconfig /all al client Windows](../07-proves/img/sprint2/s2-win-ipconfig-dhcp.png)
 
 | Camp | Valor rebut |
 | :--- | :--- |
@@ -488,15 +488,15 @@ El client Windows rep la configuració per DHCP del router:
 | 2 | Client Windows rep IP per DHCP | Client | ✅ | [§4](#4-clients) |
 | 3 | Firewall amb política DROP, permanent | `R-NCC` | ✅ | [§2.4](#24-firewall-definitiu-2511) |
 | 4 | Hostname `R-NCC` | `R-NCC` | ✅ | [§2.5](#25-hostname) |
-| 5 | FTP accessible des del router | `R-NCC` | ✅ | ![ftp](../05-proves/img/s2-router-ftp-dmz.png) |
+| 5 | FTP accessible des del router | `R-NCC` | ✅ | ![ftp](../07-proves/img/sprint2/s2-router-ftp-dmz.png) |
 | 6 | Web HTTP i HTTPS | `S-NCC` | ✅ `200` | [§3.5](#35-https-a-la-web) |
 | 7 | DNS `R`, `R-NCC` i `www.bchecker.cat` | `S-NCC` | ✅ | [§3.2](#32-resolució-dns-del-servidor) |
 | 8 | FTP amb `bchecker` | `S-NCC` | ✅ `230 Login successful` | — |
 | 9 | Portainer per HTTPS | `S-NCC` | ✅ `200` | [§3.6](#36-portainer-p-ncc) |
 | 10 | BBDD amb el CSV i root només local | `S-NCC` | ✅ 2.711 files | [§3.3](#33-docker-compose-i-segmentació-de-xarxes) |
-| 11 | Intranet → DMZ (web, DNS, FTP des dels clients) | Clients | ⏳ | Bloquejat per l'enllaç de la DMZ ([§6](#6-incidències)) |
+| 11 | Intranet → DMZ (web, DNS, FTP des dels clients) | Clients | ⏳ | L'enllaç ja funciona; falten les captures ([§8](#8-captures)) |
 | 12 | Sortida a Internet | Clients i servidor | ⏳ | El laboratori no té Internet ([§2.4](#24-firewall-definitiu-2511)) |
-| 13 | Cloudflare Tunnel | `S-NCC` | ⚠️ | Token correcte; no connecta per falta d'Internet ([S19](../05-proves/evidencies_finals.md#cloudflare-tunnel)) |
+| 13 | Cloudflare Tunnel | `S-NCC` | ⚠️ | Token correcte; no connecta per falta d'Internet ([S19](../07-proves/evidencies_finals.md#cloudflare-tunnel)) |
 
 > Les captures que falten per completar aquestes proves són a la [secció 8](#8-captures).
 
@@ -511,7 +511,7 @@ El client Windows rep la configuració per DHCP del router:
 | 3 | El servidor DMZ no resolia noms | Cap DNS configurat | DNS al Netplan ([§3.2](#32-resolució-dns-del-servidor)) ✅ |
 | 4 | La VM del router no responia | VM aturada / sense accés des de la xarxa de gestió | Recuperada el 25/11 i configurada ✅ |
 | 5 | Regles del router obertes a mà | Proves anteriors que obrien tot el `FORWARD` | Script reescrit i permanent ([§2.4](#24-firewall-definitiu-2511)) ✅ |
-| 6 | 🔴 **L'enllaç de la DMZ no funciona** | Les targetes `enp2s0` del router i del servidor estan actives, però **no es veuen** (l'ARP falla als dos costats): no són a la **mateixa xarxa virtual d'IsardVDI** | Connectar les dues `enp2s0` a la mateixa xarxa a IsardVDI ⏳ |
+| 6 | **L'enllaç de la DMZ no funcionava** | Les targetes `enp2s0` del router i del servidor no eren a la **mateixa xarxa virtual d'IsardVDI** (l'ARP fallava als dos costats) | Connectades a la mateixa xarxa ✅ |
 | 7 | Sense Internet al laboratori | L'entorn d'IsardVDI no dona sortida a Internet | No depèn de nosaltres; regles preparades ⏳ |
 | 8 | Cloudflare Tunnel en bucle de reinicis | Primer, token no vàlid; després, sense Internet | Token real posat al `.env` (09/12) ✅. Connectarà quan hi hagi Internet ⏳ |
 | 9 | No es va poder instal·lar `fail2ban` | Sense Internet | Tornar-ho a provar quan n'hi hagi ⏳ |
@@ -522,8 +522,7 @@ El client Windows rep la configuració per DHCP del router:
 | :-: | :--- | :--- |
 | 🔴 | **Connectar les dues `enp2s0` (router i servidor) a la mateixa xarxa DMZ** | IsardVDI |
 | 🔴 | Provar en calent Intranet → DMZ des dels clients (web, DNS, FTP) | Clients |
-| 🟡 | Publicar els ports de Docker només a `172.29.88.10` (es farà quan funcioni l'enllaç de la DMZ; si es fa abans, els serveis quedarien inaccessibles) | `S-NCC` |
-| 🟡 | Usuari `bchecker` a Portainer | `S-NCC` |
+| 🟡 | Publicar els ports de Docker només a `172.29.88.10` (ja es pot fer: l'enllaç de la DMZ funciona) | `S-NCC` |
 | 🟡 | Fitxer `.env` amb totes les contrasenyes i el token | `S-NCC` |
 | 🟡 | Pujar el `docker-compose.yml` real a `src/` (sense contrasenyes) | Repositori |
 | 🔴 | Monitor de xarxa (requisit de l'enunciat, no desplegat) | `S-NCC` |
@@ -531,13 +530,13 @@ El client Windows rep la configuració per DHCP del router:
 | 🟢 | DHCP: canviar el domini a `bchecker.cat` (ara reparteix `asix.local`, que no coincideix amb la zona DNS) | `R-NCC` |
 | 🟢 | Comprovació de Portainer al panell web (surt *DOWN*, però funciona pel 9443) | `S-NCC` |
 | 🟡 | Documentar la feina marcada com a feta al ProofHub (FTPS, BBDD segmentada, API Flask, script de desplegament) | `S-NCC` |
-| 📐 | Port knocking, honeypot, proves amb `nmap` i fail2ban: **no implementats per falta de temps**, documentats com a [proposta](seguretat_proposta.md) | `R-NCC` / `S-NCC` |
+| 📐 | Port knocking, honeypot, proves amb `nmap` i fail2ban: **no implementats per falta de temps**, documentats com a [proposta](05_seguretat_proposta.md) | `R-NCC` / `S-NCC` |
 
 ## 8. Captures
 
-Les captures de la configuració i el funcionament del router i del servidor (09/12) són a [evidencies_finals.md](../05-proves/evidencies_finals.md).
+Les captures de la configuració i el funcionament del router i del servidor (09/12) són a [evidencies_finals.md](../07-proves/evidencies_finals.md).
 
-**Encara falten** les proves des dels **clients** de la Intranet (web, DNS, FTP, sortida a Internet i bloqueig de MySQL). Depenen que funcioni l'enllaç de la DMZ:
+**Encara falten** les proves des dels **clients** de la Intranet (web, DNS, FTP, sortida a Internet i bloqueig de MySQL), ara que l'enllaç de la DMZ funciona:
 
 | # | Màquina | Ordre | Què ha de sortir |
 | :-: | :--- | :--- | :--- |

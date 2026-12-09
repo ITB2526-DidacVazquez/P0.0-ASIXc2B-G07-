@@ -28,7 +28,7 @@ Normativa de referència: **Llei 31/1995** de Prevenció de Riscos Laborals i **
 
 | # | Risc | Impacte | Mesures preventives |
 | :-: | :--- | :--- | :--- |
-| T1 | Pèrdua de la configuració d'una VM | Alt | Tota la configuració versionada a Git; documentació pas a pas a `docs/02-admin/` |
+| T1 | Pèrdua de la configuració d'una VM | Alt | Tota la configuració versionada a Git; documentació pas a pas a `docs/04-desplegament/` |
 | T2 | Pèrdua de les dades de MySQL en recrear el contenidor | Alt | Dades a `src/bbdd/data/` (volum persistent); còpies amb `mysqldump` |
 | T3 | Filtració de credencials al repositori | Alt | Fitxer `.env` fora de Git (`.gitignore`); no guardar *tokens* ni claus privades |
 | T4 | Conflicte d'adreces IP | Mitjà | Taula d'adreçament única a `arquitectura.md`; rang DHCP separat de les IPs fixes |
@@ -37,13 +37,13 @@ Normativa de referència: **Llei 31/1995** de Prevenció de Riscos Laborals i **
 | T7 | Caiguda o manteniment d'IsardVDI | Mitjà | Treball documentat i reproduïble; possibilitat de recrear l'entorn des del repositori |
 | T8 | Conflictes Git entre membres de l'equip | Baix | Branques per tasca, *Pull Requests* i `git pull` abans de començar |
 | T9 | Retards en la planificació | Mitjà | Seguiment al ProofHub; revisió al final de cada sprint |
-| T10 | **Caiguda del router** (punt únic de fallada) | Alt | Configuració documentada pas a pas ([desplegament §2](../02-admin/desplegament_sprint2.md#2-router-r-ncc)) per refer-lo ràpid; firewall permanent amb un servei de `systemd` i `netfilter-persistent`. *Ja va passar al Sprint 2.* |
+| T10 | **Caiguda del router** (punt únic de fallada) | Alt | Configuració documentada pas a pas ([desplegament §2](../04-desplegament/02_router_i_servidor.md#2-router-r-ncc)) per refer-lo ràpid; firewall permanent amb un servei de `systemd` i `netfilter-persistent`. *Ja va passar al Sprint 2.* |
 | T16 | **Xarxes virtuals mal connectades a IsardVDI** (les dues targetes de la DMZ no es veien) | Alt | Comprovar amb `ip neigh` / `arping` que router i servidor es veuen abans de fer proves. *Va passar al Sprint 2.* |
 | T17 | **Sense Internet al laboratori** | Mitjà | Instal·lar els paquets quan hi hagi connexió; no dependre d'Internet per a la demo |
 | T11 | **Caiguda del servidor DMZ** (tots els serveis en una màquina) | Alt | Tot el servidor és un `docker-compose.yml` versionat: es pot refer en minuts; còpies de la BBDD amb `mysqldump` |
 | T12 | **Accés a Portainer** (té el `docker.sock`, control total del servidor) | Alt | Només per HTTPS (9443), port no obert al firewall del router; contrasenya forta; usuari `bchecker` |
 | T13 | **Filtració del token de Cloudflare** | Alt | Token al `.env`, mai al repositori; si es filtra, revocar-lo al tauler de Cloudflare |
-| T14 | **Accés pels ports publicats a la targeta de gestió** del servidor DMZ, sense passar pel firewall | Mitjà | Publicar els ports només a `172.29.88.10` ([arquitectura §7.11](../02-admin/arquitectura.md#711-la-targeta-de-gestió-del-servidor-dmz)) |
+| T14 | **Accés pels ports publicats a la targeta de gestió** del servidor DMZ, sense passar pel firewall | Mitjà | Publicar els ports només a `172.29.88.10` ([arquitectura §7.11](../03-arquitectura/arquitectura.md#711-la-targeta-de-gestió-del-servidor-dmz)) |
 | T15 | **Pèrdua de la configuració HTTPS** en recrear el contenidor web | Mitjà | Certificat i `default-ssl.conf` en volums del `docker-compose.yml` ✅ aplicat |
 
 ## 3. Matriu de riscos
@@ -87,9 +87,9 @@ sudo docker exec -i B-NCC mysql -uroot -p barcelona_edu < backup_equipaments_AAA
 
 ### Recuperació completa del servidor
 
-1. Crear una VM nova segons [MVP_sprint1_infraestructura-config.md](../02-admin/MVP_sprint1_infraestructura-config.md).
-2. Clonar el repositori ([git_workflow.md](../02-admin/git_workflow.md#6-pujada-a-producció)).
+1. Crear una VM nova segons [01_mvp_sprint1.md](../04-desplegament/01_mvp_sprint1.md).
+2. Clonar el repositori ([04_git.md](../04-desplegament/04_git.md#6-pujada-a-producció)).
 3. Recrear el fitxer `src/.env`.
 4. `sudo docker compose up -d`.
 5. Restaurar la darrera còpia de la BBDD.
-6. Executar el [pla de proves](../05-proves/test_plan.md).
+6. Executar el [pla de proves](../07-proves/pla_de_proves.md).

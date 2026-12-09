@@ -2,10 +2,10 @@
 
 > Configuració de cada servei de la infraestructura.
 > Fitxers de configuració: carpeta [`src/sprint1/`](../../src/sprint1/) ([com es despleguen](#01-desplegament-amb-docker-compose)).
-> Prerequisit: xarxa i Docker configurats segons [MVP_sprint1_infraestructura-config.md](MVP_sprint1_infraestructura-config.md).
-> On va cada servei i per què: [arquitectura.md](arquitectura.md).
+> Prerequisit: xarxa i Docker configurats segons [01_mvp_sprint1.md](01_mvp_sprint1.md).
+> On va cada servei i per què: [arquitectura.md](../03-arquitectura/arquitectura.md).
 >
-> ℹ️ **Arquitectura v3 (Sprints 2-3):** tots els serveis són al servidor DMZ `S-NCC`, i el DHCP, el NAT i el firewall al router `R-NCC`. La configuració realment desplegada (xarxes `frontend_net`/`backend_net`, HTTPS, Portainer, Cloudflare) és a [desplegament_sprint2.md](desplegament_sprint2.md), i els fitxers reals a la carpeta [`src/`](../../src/). Els fitxers de `src/sprint1/` i els perfils d'aquesta guia són els del Sprint 1, i continuen sent vàlids com a base de configuració de cada servei.
+> ℹ️ **Arquitectura v3 (Sprints 2-3):** tots els serveis són al servidor DMZ `S-NCC`, i el DHCP, el NAT i el firewall al router `R-NCC`. La configuració realment desplegada (xarxes `frontend_net`/`backend_net`, HTTPS, Portainer, Cloudflare) és a [02_router_i_servidor.md](02_router_i_servidor.md), i els fitxers reals a la carpeta [`src/`](../../src/). Els fitxers de `src/sprint1/` i els perfils d'aquesta guia són els del Sprint 1, i continuen sent vàlids com a base de configuració de cada servei.
 
 ## Índex
 
@@ -25,7 +25,7 @@
 
 ## 0. Estat dels serveis
 
-Estat a l'arquitectura v3 (detall a [desplegament_sprint2.md](desplegament_sprint2.md#1-estat-general)):
+Estat a l'arquitectura v3 (detall a [02_router_i_servidor.md](02_router_i_servidor.md#1-estat-general)):
 
 | Servei | Hostname | Màquina | IP | Port(s) | Estat |
 | :--- | :--- | :--- | :--- | :--- | :-: |
@@ -160,7 +160,7 @@ ssh-keygen -t ed25519 -C "admin@asix"
 ssh-copy-id bchecker@172.29.88.10
 ```
 
-> La clau SSH per autenticar el servidor contra **GitHub** es documenta a [git_workflow.md](git_workflow.md#2-autenticació-amb-clau-ssh).
+> La clau SSH per autenticar el servidor contra **GitHub** es documenta a [04_git.md](04_git.md#2-autenticació-amb-clau-ssh).
 
 ---
 
@@ -233,7 +233,7 @@ sudo docker exec B-NCC bash /docker-entrypoint-initdb.d/03-carrega.sh
 | `bchecker` | `bchecker121` | Qualsevol | Tots sobre `equipaments` | Exigit per l'enunciat (administració i correcció) |
 | `webapp` | `WEBAPP_PASSWORD` del `.env` | `WEBAPP_HOST` (`172.29.89.1` a l'arquitectura final) | Només `SELECT` | L'aplicació web |
 
-L'usuari `webapp` només pot llegir: si algú ataqués la web, no podria esborrar ni modificar dades. Vegeu la [justificació a l'arquitectura](arquitectura.md#74-la-base-de-dades-en-una-xarxa-a-part).
+L'usuari `webapp` només pot llegir: si algú ataqués la web, no podria esborrar ni modificar dades. Vegeu la [justificació a l'arquitectura](../03-arquitectura/arquitectura.md#74-la-base-de-dades-en-una-xarxa-a-part).
 
 ### 4.4 Comprovació
 
@@ -254,7 +254,7 @@ sudo docker exec -it B-NCC mysql -ubchecker -pbchecker121 --default-character-se
 
 ## 5. DHCP
 
-El servidor DHCP és **`isc-dhcp-server`** al router `R-NCC` i reparteix adreces a la **Intranet** (`enp3s0`), del `.100` al `.200`. La configuració completa i les captures són a [desplegament_sprint2.md §2.2](desplegament_sprint2.md#22-servidor-dhcp).
+El servidor DHCP és **`isc-dhcp-server`** al router `R-NCC` i reparteix adreces a la **Intranet** (`enp3s0`), del `.100` al `.200`. La configuració completa i les captures són a [02_router_i_servidor.md §2.2](02_router_i_servidor.md#22-servidor-dhcp).
 
 ```bash
 sudo apt install -y isc-dhcp-server
@@ -300,7 +300,7 @@ ipconfig /release; ipconfig /renew   # Windows
 
 ## 6. DNS (`D-NCC`)
 
-> ℹ️ **Desplegament real (v3):** la zona que es va desplegar és **`bchecker.cat`** (no `asix.local`), amb `r` i `r-ncc` → `172.29.99.233`. Fitxers reals: [`src/dns/config/`](../../src/dns/config/). El que segueix descriu els fitxers del Sprint 1.
+> ℹ️ **Desplegament real (v3):** la zona que es va desplegar és **`bchecker.cat`** (no `asix.local`), amb `r` i `r-ncc` → `172.29.99.233`. Fitxers reals: [`src/dns/config/`](../../src/servidor/dns/config/). El que segueix descriu els fitxers del Sprint 1.
 
 Servei `dns` del perfil `intranet` (imatge `internetsystemsconsortium/bind9:9.18`). BIND9 és **autoritatiu** de la zona `asix.local` i **reenvia** la resta de consultes a DNS públics. L'enunciat exigeix que resolgui `R-NCC` i `R` (el router).
 
@@ -329,7 +329,7 @@ dig @172.29.88.10 r-ncc.asix.local +short   # 172.29.99.233
 nslookup r-ncc.asix.local 172.29.88.10      # també funciona a Windows
 ```
 
-> Si el contenidor no arrenca per *"address already in use"*, és `systemd-resolved` ocupant el port 53. Vegeu la solució a la [guia del MVP](MVP_sprint1_infraestructura-config.md#46-port-53-ocupat-a-ubuntu).
+> Si el contenidor no arrenca per *"address already in use"*, és `systemd-resolved` ocupant el port 53. Vegeu la solució a la [guia del MVP](01_mvp_sprint1.md#46-port-53-ocupat-a-ubuntu).
 
 ---
 
@@ -375,7 +375,7 @@ Accés: <http://www.bchecker.cat> o <http://172.29.88.10>.
 
 ## 9. Monitor de xarxa
 
-> ❌ **v3: no implementat.** Al ProofHub consta com a fet, però al servidor no hi ha cap contenidor de monitor ([S05](../05-proves/evidencies_finals.md#contenidors)). Portainer no el substitueix: vigila contenidors, no la xarxa. La proposta d'Uptime Kuma d'aquesta secció és com s'hauria fet ([estat final §3.4](../00-gestio/estat_final.md#34-monitor-de-xarxa)).
+> ❌ **v3: no implementat.** Al ProofHub consta com a fet, però al servidor no hi ha cap contenidor de monitor ([S05](../07-proves/evidencies_finals.md#contenidors)). Portainer no el substitueix: vigila contenidors, no la xarxa. La proposta d'Uptime Kuma d'aquesta secció és com s'hauria fet ([estat final §3.4](../01-gestio/estat_final.md#34-monitor-de-xarxa)).
 
 **Uptime Kuma** (servei `monitor` del perfil `intranet`) vigila l'estat de tots els serveis (ping, HTTP, DNS, ports TCP) des d'una interfície web. Les seves dades es guarden a `src/sprint1/monitor/data/`.
 
@@ -400,7 +400,7 @@ Al disseny v2 el monitor anava a `Dockers-Intranet`. A la v3 aniria al servidor 
 
 ## 10. NAT (sortida a Internet)
 
-> ℹ️ A la v3, el NAT i el firewall són a l'script `/etc/iptables-rules.sh` del router, que es carrega en arrencar. Vegeu [desplegament_sprint2.md §2.3](desplegament_sprint2.md#23-firewall) (primera versió) i [§2.4](desplegament_sprint2.md#24-firewall-definitiu-2511) (versió definitiva).
+> ℹ️ A la v3, el NAT i el firewall són a l'script `/etc/iptables-rules.sh` del router, que es carrega en arrencar. Vegeu [02_router_i_servidor.md §2.3](02_router_i_servidor.md#23-firewall) (primera versió) i [§2.4](02_router_i_servidor.md#24-firewall-definitiu-2511) (versió definitiva).
 
 Perquè els clients de la Intranet surtin a Internet a través de la xarxa NAT (`enp1s0`):
 

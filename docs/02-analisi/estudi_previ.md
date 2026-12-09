@@ -22,24 +22,24 @@ Preparar la infraestructura per a una aplicació multicapa formada per: **servid
 
 | # | Requisit | On es documenta |
 | :-: | :--- | :--- |
-| 1 | Router `R-NCC` amb 3 xarxes: DMZ, Intranet i NAT | [arquitectura.md](../02-admin/arquitectura.md) |
-| 2 | Web Server `W-NCC` | [serveis.md](../02-admin/serveis.md#3-servidor-web-w-ncc) |
-| 3 | Accés SSH a tots els equips | [serveis.md](../02-admin/serveis.md#2-ssh) |
-| 4 | BBDD MySQL `B-NCC` amb les dades d'equipaments d'educació de Barcelona | [serveis.md](../02-admin/serveis.md#4-base-de-dades-b-ncc) |
-| 5 | DHCP | [desplegament §2.2](../02-admin/desplegament_sprint2.md#22-servidor-dhcp) |
-| 6 | DNS que resolgui `R-NCC` i `R` (router) | [serveis.md](../02-admin/serveis.md#6-dns-d-ncc) |
-| 7 | FTP `F-NCC` | [serveis.md](../02-admin/serveis.md#7-ftp-f-ncc) |
-| 8 | 2 clients: 1 Windows i 1 Linux | [manual_usuari.md](../03-client/manual_usuari.md) |
-| 9 | Usuari `bchecker` a tots els sistemes i aplicacions | [serveis.md](../02-admin/serveis.md#1-usuari-comú-bchecker) |
-| 10 | Aplicació que mostri el contingut de les taules | [serveis.md](../02-admin/serveis.md#8-aplicació-web-de-consulta) |
-| 11 | Repositori Git amb autenticació per clau pública/privada | [git_workflow.md](../02-admin/git_workflow.md) |
-| 12 | Diagrama d'arquitectura | [arquitectura.md](../02-admin/arquitectura.md#1-mapa-de-xarxa) · [evolució](../02-admin/evolucio_arquitectura.md) |
+| 1 | Router `R-NCC` amb 3 xarxes: DMZ, Intranet i NAT | [arquitectura.md](../03-arquitectura/arquitectura.md) |
+| 2 | Web Server `W-NCC` | [03_serveis.md](../04-desplegament/03_serveis.md#3-servidor-web-w-ncc) |
+| 3 | Accés SSH a tots els equips | [03_serveis.md](../04-desplegament/03_serveis.md#2-ssh) |
+| 4 | BBDD MySQL `B-NCC` amb les dades d'equipaments d'educació de Barcelona | [03_serveis.md](../04-desplegament/03_serveis.md#4-base-de-dades-b-ncc) |
+| 5 | DHCP | [desplegament §2.2](../04-desplegament/02_router_i_servidor.md#22-servidor-dhcp) |
+| 6 | DNS que resolgui `R-NCC` i `R` (router) | [03_serveis.md](../04-desplegament/03_serveis.md#6-dns-d-ncc) |
+| 7 | FTP `F-NCC` | [03_serveis.md](../04-desplegament/03_serveis.md#7-ftp-f-ncc) |
+| 8 | 2 clients: 1 Windows i 1 Linux | [manual_usuari.md](../05-clients/manual_usuari.md) |
+| 9 | Usuari `bchecker` a tots els sistemes i aplicacions | [03_serveis.md](../04-desplegament/03_serveis.md#1-usuari-comú-bchecker) |
+| 10 | Aplicació que mostri el contingut de les taules | [03_serveis.md](../04-desplegament/03_serveis.md#8-aplicació-web-de-consulta) |
+| 11 | Repositori Git amb autenticació per clau pública/privada | [04_git.md](../04-desplegament/04_git.md) |
+| 12 | Diagrama d'arquitectura | [arquitectura.md](../03-arquitectura/arquitectura.md#1-mapa-de-xarxa) · [evolució](../03-arquitectura/evolucio_arquitectura.md) |
 | 13 | Arbre de documentació Markdown | [README.md](../../README.md#-índex-de-continguts) |
-| 14 | Planificació i repartiment de tasques al ProofHub | [proofhub.md](../00-gestio/proofhub.md) |
+| 14 | Planificació i repartiment de tasques al ProofHub | [proofhub.md](../01-gestio/proofhub.md) |
 
 ## 3. Planificació (ProofHub i sprints)
 
-Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../00-gestio/proofhub.md)), al projecte `P0.0-ASIXc2B-G07`. Els sprints són **quinzenals** (5 h/setmana → **10 h per sprint**), amb un total de **3 sprints**.
+Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../01-gestio/proofhub.md)), al projecte `P0.0-ASIXc2B-G07`. Els sprints són **quinzenals** (5 h/setmana → **10 h per sprint**), amb un total de **3 sprints**.
 
 | Sprint | Dates | Objectiu | Entregables principals |
 | :-: | :--- | :--- | :--- |
@@ -47,7 +47,7 @@ Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../00-gestio/
 | **2** | 21/10 – 03/11 | Serveis complets | NAT, DHCP, zona DNS (`R`, `R-NCC`...), càrrega del CSV a MySQL, usuari `bchecker`, SSH per clau |
 | **3** | 04/11 – 18/11 | Aplicació, proves i documentació | App web de consulta, monitor de xarxa, pla de proves executat, documentació final |
 
-> ℹ️ **Canvi de planificació:** en canviar a l'arquitectura v3 (router + un servidor DMZ), el Sprint 2 va avançar tasques del Sprint 3 (firewall, NAT, DHCP), i el Sprint 3 va incloure també millores de seguretat, la BBDD segmentada i una API. Al final del Sprint 3 hi ha **63 tasques a *Product Done***. Detall a [proofhub.md](../00-gestio/proofhub.md) i a [evolucio_arquitectura.md](../02-admin/evolucio_arquitectura.md).
+> ℹ️ **Canvi de planificació:** en canviar a l'arquitectura v3 (router + un servidor DMZ), el Sprint 2 va avançar tasques del Sprint 3 (firewall, NAT, DHCP), i el Sprint 3 va incloure també millores de seguretat, la BBDD segmentada i una API. Al final del Sprint 3 hi ha **63 tasques a *Product Done***. Detall a [proofhub.md](../01-gestio/proofhub.md) i a [evolucio_arquitectura.md](../03-arquitectura/evolucio_arquitectura.md).
 
 ### Backlog (resum)
 
@@ -68,7 +68,7 @@ Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../00-gestio/
 - [ ] Crear l'usuari `bchecker` a tots els sistemes i serveis (falta Portainer)
 - [ ] Configurar SSH (accés al servidor i a GitHub per clau)
 - [ ] Desenvolupar l'aplicació web de consulta
-- [ ] Desplegar el monitor de xarxa (no implementat; vegeu [estat final](../00-gestio/estat_final.md#34-monitor-de-xarxa))
+- [ ] Desplegar el monitor de xarxa (no implementat; vegeu [estat final](../01-gestio/estat_final.md#34-monitor-de-xarxa))
 - [ ] Executar el pla de proves i documentar els resultats
 
 ## 4. Elecció tecnològica

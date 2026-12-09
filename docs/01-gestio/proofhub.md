@@ -116,7 +116,7 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 
 ## 5. Sprint 2
 
-> ℹ️ En canviar l'arquitectura (vegeu [evolució de l'arquitectura](../02-admin/evolucio_arquitectura.md)), el Sprint 2 va **avançar tasques previstes per al Sprint 3** (firewall, NAT, DHCP...), perquè depenien directament de les del router.
+> ℹ️ En canviar l'arquitectura (vegeu [evolució de l'arquitectura](../03-arquitectura/evolucio_arquitectura.md)), el Sprint 2 va **avançar tasques previstes per al Sprint 3** (firewall, NAT, DHCP...), perquè depenien directament de les del router.
 
 **Objectiu:** router `R-NCC` amb DHCP, NAT i firewall; servidor DMZ amb tots els serveis en Docker; BBDD amb el CSV carregat; DNS; documentació.
 
@@ -124,21 +124,21 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 
 | Tasca (ProofHub) | Estat final | On està documentada |
 | :--- | :-: | :--- |
-| Desplegar VM router `R-NCC` amb 3 interfícies | ✅ | [Desplegament §2.1](../02-admin/desplegament_sprint2.md#21-interfícies-i-enrutament) |
-| Activar IP forwarding i NAT (masquerade) al router | ✅ | [Desplegament §2.3](../02-admin/desplegament_sprint2.md#23-firewall) |
-| Configurar servidor DHCP a la Intranet (al router `R-NCC`) | ✅ | [Desplegament §2.2](../02-admin/desplegament_sprint2.md#22-servidor-dhcp) |
-| Firewall bàsic entre zones (`iptables`) | ✅ | [Desplegament §2.3](../02-admin/desplegament_sprint2.md#23-firewall) |
-| Proves de connectivitat de xarxa | ✅ | [Desplegament §5](../02-admin/desplegament_sprint2.md#5-verificacions) |
-| Documentar xarxa en Markdown | ✅ | [arquitectura.md](../02-admin/arquitectura.md) |
+| Desplegar VM router `R-NCC` amb 3 interfícies | ✅ | [Desplegament §2.1](../04-desplegament/02_router_i_servidor.md#21-interfícies-i-enrutament) |
+| Activar IP forwarding i NAT (masquerade) al router | ✅ | [Desplegament §2.3](../04-desplegament/02_router_i_servidor.md#23-firewall) |
+| Configurar servidor DHCP a la Intranet (al router `R-NCC`) | ✅ | [Desplegament §2.2](../04-desplegament/02_router_i_servidor.md#22-servidor-dhcp) |
+| Firewall bàsic entre zones (`iptables`) | ✅ | [Desplegament §2.3](../04-desplegament/02_router_i_servidor.md#23-firewall) |
+| Proves de connectivitat de xarxa | ✅ | [Desplegament §5](../04-desplegament/02_router_i_servidor.md#5-verificacions) |
+| Documentar xarxa en Markdown | ✅ | [arquitectura.md](../03-arquitectura/arquitectura.md) |
 | Desplegar el servidor DNS | ✅ | Contenidor `D-NCC` |
-| Instal·lar i configurar bind9 (*forwarders*) | ✅ | [serveis.md §6](../02-admin/serveis.md#6-dns-d-ncc) |
-| Crear zona DNS: `R-NCC` i `R` apunten al router | ✅ | [arquitectura.md §5](../02-admin/arquitectura.md#5-noms-dns) |
-| Provar resolució DNS des d'un client | ✅ | [Desplegament §5](../02-admin/desplegament_sprint2.md#5-verificacions) |
-| Documentar DNS i flux de control de versions Git | ✅ | [git_workflow.md](../02-admin/git_workflow.md) |
+| Instal·lar i configurar bind9 (*forwarders*) | ✅ | [03_serveis.md §6](../04-desplegament/03_serveis.md#6-dns-d-ncc) |
+| Crear zona DNS: `R-NCC` i `R` apunten al router | ✅ | [arquitectura.md §5](../03-arquitectura/arquitectura.md#5-noms-dns) |
+| Provar resolució DNS des d'un client | ✅ | [Desplegament §5](../04-desplegament/02_router_i_servidor.md#5-verificacions) |
+| Documentar DNS i flux de control de versions Git | ✅ | [04_git.md](../04-desplegament/04_git.md) |
 | Desplegar el servidor BBDD (`B-NCC`) | ✅ | Contenidor `B-NCC` |
-| Crear taula(es) segons l'estructura del CSV | ✅ | [serveis.md §4](../02-admin/serveis.md#4-base-de-dades-b-ncc) |
-| Carregar el CSV a MySQL | ✅ | 2.711 files ([Desplegament §3.3](../02-admin/desplegament_sprint2.md#33-docker-compose-i-segmentació-de-xarxes)) |
-| Verificar la càrrega de dades | ✅ | [Desplegament §5](../02-admin/desplegament_sprint2.md#5-verificacions) |
+| Crear taula(es) segons l'estructura del CSV | ✅ | [03_serveis.md §4](../04-desplegament/03_serveis.md#4-base-de-dades-b-ncc) |
+| Carregar el CSV a MySQL | ✅ | 2.711 files ([Desplegament §3.3](../04-desplegament/02_router_i_servidor.md#33-docker-compose-i-segmentació-de-xarxes)) |
+| Verificar la càrrega de dades | ✅ | [Desplegament §5](../04-desplegament/02_router_i_servidor.md#5-verificacions) |
 | Documentar BBDD i pujar scripts SQL al repo | ✅ | [`src/sprint1/bbdd/`](../../src/sprint1/bbdd/) (versió del Sprint 1; l'`init.sql` real no s'ha pujat) |
 
 > Algunes tasques es van crear quan el pla era la v2 (per exemple "Desplegar VM B-NCC" o "Desplegar VM del servidor DNS"). Amb la v3 s'han fet com a **contenidors** al servidor DMZ en lloc de VMs separades.
@@ -182,7 +182,7 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 
 - ✅ Ha anat bé:
 - ⚠️ A millorar:
-- 🔧 Incidències: la VM del router es va aturar; en separar les xarxes de Docker alguns serveis van deixar de respondre; l'HTTPS no estava configurat; el token de Cloudflare no és vàlid. Detall a [desplegament_sprint2.md §6](../02-admin/desplegament_sprint2.md#6-incidències).
+- 🔧 Incidències: la VM del router es va aturar; en separar les xarxes de Docker alguns serveis van deixar de respondre; l'HTTPS no estava configurat; el token de Cloudflare no és vàlid. Detall a [02_router_i_servidor.md §6](../04-desplegament/02_router_i_servidor.md#6-incidències).
 
 ---
 
@@ -223,17 +223,17 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 
 **Seguretat, BBDD i API** (segona part del sprint)
 
-> 📐 Per falta de temps, el port knocking, el honeypot i les proves amb `nmap` **no es van implementar**. Es documenten com a proposta a [seguretat_proposta.md](../02-admin/seguretat_proposta.md).
+> 📐 Per falta de temps, el port knocking, el honeypot i les proves amb `nmap` **no es van implementar**. Es documenten com a proposta a [05_seguretat_proposta.md](../04-desplegament/05_seguretat_proposta.md).
 
 | Tasca (ProofHub) | Estat final |
 | :--- | :-: |
 | Certificats HTTPS per al servidor web | ✅ |
 | Certificats i domini públic per a FTP (FTPS) | ⚠️ Sense evidència · [estat final](estat_final.md#3-treball-no-acabat) |
 | Connexió amb DNS i domini públic | ⚠️ Sense evidència · [estat final](estat_final.md#3-treball-no-acabat) |
-| Fail2ban per a SSH | ⚠️ Intentat (sense Internet) · [proposta](../02-admin/seguretat_proposta.md#5-fail2ban-intentat) |
-| SSH amb port knocking (`knockd`) | 📐 Només proposta · [disseny](../02-admin/seguretat_proposta.md#2-port-knocking-per-a-ssh-al-router) |
-| Implementar honeypot a la DMZ (Cowrie) | 📐 Només proposta · [disseny](../02-admin/seguretat_proposta.md#3-honeypot-ssh-a-la-dmz-cowrie) |
-| Proves de seguretat (`nmap` i atac al honeypot) | 📐 Només proposta · [pla de proves](../02-admin/seguretat_proposta.md#4-proves-de-seguretat-amb-nmap) |
+| Fail2ban per a SSH | ⚠️ Intentat (sense Internet) · [proposta](../04-desplegament/05_seguretat_proposta.md#5-fail2ban-intentat) |
+| SSH amb port knocking (`knockd`) | 📐 Només proposta · [disseny](../04-desplegament/05_seguretat_proposta.md#2-port-knocking-per-a-ssh-al-router) |
+| Implementar honeypot a la DMZ (Cowrie) | 📐 Només proposta · [disseny](../04-desplegament/05_seguretat_proposta.md#3-honeypot-ssh-a-la-dmz-cowrie) |
+| Proves de seguretat (`nmap` i atac al honeypot) | 📐 Només proposta · [pla de proves](../04-desplegament/05_seguretat_proposta.md#4-proves-de-seguretat-amb-nmap) |
 | Segmentar la BBDD (relacions 1-m i n-m) | ⚠️ Sense evidència · [estat final](estat_final.md#3-treball-no-acabat) |
 | Migrar les dades a l'esquema segmentat | ⚠️ Sense evidència · [estat final](estat_final.md#3-treball-no-acabat) |
 | API REST CRUD amb Python-Flask | ⚠️ Sense evidència · [estat final](estat_final.md#3-treball-no-acabat) |
@@ -269,7 +269,7 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 
 - ✅ Ha anat bé:
 - ⚠️ A millorar:
-- 🔧 Incidències: la VM del router es va aturar; l'enllaç de la DMZ entre router i servidor no funciona a IsardVDI; el laboratori no té Internet. Detall a [desplegament_sprint2.md §6](../02-admin/desplegament_sprint2.md#6-incidències).
+- 🔧 Incidències: la VM del router es va aturar; l'enllaç de la DMZ entre router i servidor no funcionava a IsardVDI (resolt); el laboratori no té Internet. Detall a [02_router_i_servidor.md §6](../04-desplegament/02_router_i_servidor.md#6-incidències).
 
 ---
 
@@ -279,14 +279,14 @@ Moltes tasques del ProofHub diuen "FET QUAN: al repo" i esmenten fitxers com `do
 
 | Fitxer esmentat a la tasca | On és realment | Estat |
 | :--- | :--- | :-: |
-| `docs/xarxa.md` | [arquitectura.md](../02-admin/arquitectura.md) · [desplegament_sprint2.md §2](../02-admin/desplegament_sprint2.md#2-router-r-ncc) | ✅ |
-| `docs/dns.md` | [serveis.md §6](../02-admin/serveis.md#6-dns-d-ncc) · [desplegament_sprint2.md §3.2](../02-admin/desplegament_sprint2.md#32-resolució-dns-del-servidor) | ✅ |
-| `docs/git.md` | [git_workflow.md](../02-admin/git_workflow.md) | ✅ |
-| `docs/bbdd.md` | [serveis.md §4](../02-admin/serveis.md#4-base-de-dades-b-ncc) · [desplegament_sprint2.md §3.3](../02-admin/desplegament_sprint2.md#33-docker-compose-i-segmentació-de-xarxes) | ✅ |
-| `docs/web.md` | [serveis.md §3 i §8](../02-admin/serveis.md#3-servidor-web-w-ncc) · [desplegament_sprint2.md §3.5](../02-admin/desplegament_sprint2.md#35-https-a-la-web) | ⚠️ Falta l'app real |
-| `docs/ssh.md` · `docs/ftp.md` | [serveis.md §2 i §7](../02-admin/serveis.md#2-ssh) | ⚠️ Falta el hardening real |
+| `docs/xarxa.md` | [arquitectura.md](../03-arquitectura/arquitectura.md) · [02_router_i_servidor.md §2](../04-desplegament/02_router_i_servidor.md#2-router-r-ncc) | ✅ |
+| `docs/dns.md` | [03_serveis.md §6](../04-desplegament/03_serveis.md#6-dns-d-ncc) · [02_router_i_servidor.md §3.2](../04-desplegament/02_router_i_servidor.md#32-resolució-dns-del-servidor) | ✅ |
+| `docs/git.md` | [04_git.md](../04-desplegament/04_git.md) | ✅ |
+| `docs/bbdd.md` | [03_serveis.md §4](../04-desplegament/03_serveis.md#4-base-de-dades-b-ncc) · [02_router_i_servidor.md §3.3](../04-desplegament/02_router_i_servidor.md#33-docker-compose-i-segmentació-de-xarxes) | ✅ |
+| `docs/web.md` | [03_serveis.md §3 i §8](../04-desplegament/03_serveis.md#3-servidor-web-w-ncc) · [02_router_i_servidor.md §3.5](../04-desplegament/02_router_i_servidor.md#35-https-a-la-web) | ⚠️ Falta l'app real |
+| `docs/ssh.md` · `docs/ftp.md` | [03_serveis.md §2 i §7](../04-desplegament/03_serveis.md#2-ssh) | ⚠️ Falta el hardening real |
 | `docs/api.md` | — | ❌ Pendent |
-| `docs/seguretat.md` | [seguretat_proposta.md](../02-admin/seguretat_proposta.md) (port knocking, honeypot, `nmap`, fail2ban) | 📐 Proposta |
+| `docs/seguretat.md` | [05_seguretat_proposta.md](../04-desplegament/05_seguretat_proposta.md) (port knocking, honeypot, `nmap`, fail2ban) | 📐 Proposta |
 | FTPS i domini públic | — | ❌ Pendent |
 | Monitor de xarxa | — | ❌ Pendent |
 | Script de desplegament | — | ❌ Pendent (a `src/scripts/`) |

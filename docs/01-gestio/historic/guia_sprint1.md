@@ -3,7 +3,7 @@
 > Llista de comprovació per tenir el **Sprint 1 al 100 %** segons el que demana el professor.
 > Prioritat: **l'ús de les eines i la dinàmica de treball en grup**, més que l'execució.
 >
-> 🗄️ Aquesta guia correspon al **Sprint 1**. Els enllaços a l'arquitectura apunten al [disseny v2 (històric)](../02-admin/historic/arquitectura_v2_sprint1.md). L'arquitectura actual és a [arquitectura.md](../02-admin/arquitectura.md).
+> 🗄️ Aquesta guia correspon al **Sprint 1**. Els enllaços a l'arquitectura apunten al [disseny v2 (històric)](../../03-arquitectura/historic/arquitectura_v2_sprint1.md). L'arquitectura actual és a [arquitectura.md](../../03-arquitectura/arquitectura.md).
 
 ## Índex
 
@@ -21,13 +21,13 @@
 
 | Eina | Requisit | On es veu | Estat |
 | :--- | :--- | :--- | :-: |
-| ProofHub | Assignació de tasques | Tauler del ProofHub + [proofhub.md](proofhub.md#4-sprint-1) | ⚠️ Falta posar els responsables al Markdown |
-| ProofHub | Foto de tasques a l'inici i al final del sprint | [proofhub.md](proofhub.md#fotos-del-tauler) | ✅ Inici, seguiment i final |
-| ProofHub | *(...)* Seguiment, reunions i retrospectiva | [proofhub.md](proofhub.md#reunions) | ⚠️ Falta la retrospectiva i la data de la reunió |
-| GitHub | Documentació: preparació de l'entorn | [Guia del MVP §2–3](../02-admin/MVP_sprint1_infraestructura-config.md#2-creació-de-màquines-virtuals-isardvdi) | ✅ |
-| GitHub | Documentació: instal·lacions | [Guia del MVP §4](../02-admin/MVP_sprint1_infraestructura-config.md#40-installació-de-docker) · [serveis.md](../02-admin/serveis.md) | ✅ |
-| GitHub | Mapa de l'arquitectura | [arquitectura.md §1](../02-admin/historic/arquitectura_v2_sprint1.md#1-mapa-de-xarxa) | ✅ |
-| GitHub | Justificació de decisions | [arquitectura.md §7](../02-admin/historic/arquitectura_v2_sprint1.md#7-justificació-de-les-decisions) | ✅ |
+| ProofHub | Assignació de tasques | Tauler del ProofHub + [proofhub.md](../proofhub.md#4-sprint-1) | ⚠️ Falta posar els responsables al Markdown |
+| ProofHub | Foto de tasques a l'inici i al final del sprint | [proofhub.md](../proofhub.md#fotos-del-tauler) | ✅ Inici, seguiment i final |
+| ProofHub | *(...)* Seguiment, reunions i retrospectiva | [proofhub.md](../proofhub.md#reunions) | ⚠️ Falta la retrospectiva i la data de la reunió |
+| GitHub | Documentació: preparació de l'entorn | [Guia del MVP §2–3](../../04-desplegament/01_mvp_sprint1.md#2-creació-de-màquines-virtuals-isardvdi) | ✅ |
+| GitHub | Documentació: instal·lacions | [Guia del MVP §4](../../04-desplegament/01_mvp_sprint1.md#40-installació-de-docker) · [03_serveis.md](../../04-desplegament/03_serveis.md) | ✅ |
+| GitHub | Mapa de l'arquitectura | [arquitectura.md §1](../../03-arquitectura/historic/arquitectura_v2_sprint1.md#1-mapa-de-xarxa) | ✅ |
+| GitHub | Justificació de decisions | [arquitectura.md §7](../../03-arquitectura/historic/arquitectura_v2_sprint1.md#7-justificació-de-les-decisions) | ✅ |
 
 ✅ fet · ⚠️ falta alguna cosa
 
@@ -49,7 +49,7 @@ Al ProofHub, per a **cada tasca del Sprint 1**:
 
 Comproveu que el repartiment és equilibrat. Un sprint són **10 h per persona**: si algú en té 2 i un altre 15, el professor ho veurà.
 
-Després, copieu els responsables a la taula del Sprint 1 de [proofhub.md](proofhub.md#4-sprint-1), a la columna **Responsable**:
+Després, copieu els responsables a la taula del Sprint 1 de [proofhub.md](../proofhub.md#4-sprint-1), a la columna **Responsable**:
 
 | Tasca | Responsable |
 | :--- | :--- |
@@ -64,7 +64,7 @@ Després, copieu els responsables a la taula del Sprint 1 de [proofhub.md](proof
 
 ### 2.2 Fotos del tauler
 
-Ja teniu les tres fotos del Sprint 1 a [`img/`](img/). Per als pròxims sprints, feu-les així:
+Ja teniu les tres fotos del Sprint 1 a [`img/`](../img/). Per als pròxims sprints, feu-les així:
 
 1. Obriu el projecte → **Tareas** → **Vista de tablón**.
 2. Allunyeu el navegador (`Ctrl` + `-`) fins que es vegin **totes les columnes**, del *Product Backlog* a *Sprint Done*.
@@ -77,7 +77,7 @@ Ja teniu les tres fotos del Sprint 1 a [`img/`](img/). Per als pròxims sprints,
 | A meitat de sprint (opcional) | `sprintN-seguiment.png` |
 | Últim dia del sprint | `sprintN-final.png` |
 
-5. Pugeu-la a `docs/00-gestio/img/` ([com pujar-la](#5-com-pujar-els-canvis)).
+5. Pugeu-la a `docs/01-gestio/img/` ([com pujar-la](#5-com-pujar-els-canvis)).
 
 > ⚠️ Si el Sprint 1 encara no s'ha tancat quan llegiu això, torneu a fer la foto final l'últim dia i substituïu `sprint1-final.png`.
 
@@ -92,7 +92,7 @@ Ja teniu les tres fotos del Sprint 1 a [`img/`](img/). Per als pròxims sprints,
 
 ### 2.4 Retrospectiva
 
-L'últim dia del sprint, 10 minuts entre tots. Responeu aquestes tres preguntes i escriviu-les a [proofhub.md](proofhub.md#4-sprint-1):
+L'últim dia del sprint, 10 minuts entre tots. Responeu aquestes tres preguntes i escriviu-les a [proofhub.md](../proofhub.md#4-sprint-1):
 
 | Pregunta | Exemple |
 | :--- | :--- |
@@ -106,7 +106,7 @@ L'últim dia del sprint, 10 minuts entre tots. Responeu aquestes tres preguntes 
 
 ### 3.1 Preparació de l'entorn
 
-Ja està documentat a la [guia del MVP](../02-admin/MVP_sprint1_infraestructura-config.md):
+Ja està documentat a la [guia del MVP](../../04-desplegament/01_mvp_sprint1.md):
 
 | Pas | Secció |
 | :--- | :--- |
@@ -119,14 +119,14 @@ Ja està documentat a la [guia del MVP](../02-admin/MVP_sprint1_infraestructura-
 
 | Instal·lació | On està documentada |
 | :--- | :--- |
-| Docker i Docker Compose | [Guia del MVP §4.0](../02-admin/MVP_sprint1_infraestructura-config.md#40-installació-de-docker) |
-| Git i clau SSH per a GitHub | [Guia del MVP §4.0](../02-admin/MVP_sprint1_infraestructura-config.md#40-installació-de-docker) · [git_workflow.md §2](../02-admin/git_workflow.md#2-autenticació-amb-clau-ssh) |
-| Serveis (Web, BBDD, DNS, FTP, monitor) | [serveis.md](../02-admin/serveis.md) i carpeta [`src/sprint1/`](../../src/sprint1/) |
-| Servidor SSH | [serveis.md §2](../02-admin/serveis.md#2-ssh) |
+| Docker i Docker Compose | [Guia del MVP §4.0](../../04-desplegament/01_mvp_sprint1.md#40-installació-de-docker) |
+| Git i clau SSH per a GitHub | [Guia del MVP §4.0](../../04-desplegament/01_mvp_sprint1.md#40-installació-de-docker) · [04_git.md §2](../../04-desplegament/04_git.md#2-autenticació-amb-clau-ssh) |
+| Serveis (Web, BBDD, DNS, FTP, monitor) | [03_serveis.md](../../04-desplegament/03_serveis.md) i carpeta [`src/sprint1/`](../../../src/sprint1/) |
+| Servidor SSH | [03_serveis.md §2](../../04-desplegament/03_serveis.md#2-ssh) |
 
 ### 3.3 Què falta
 
-- [x] **Captures de les proves** del MVP a la [guia del MVP §5](../02-admin/MVP_sprint1_infraestructura-config.md#5-proves-realitzades): `docker ps`, `dig`, `ping` i web des dels dos clients.
+- [x] **Captures de les proves** del MVP a la [guia del MVP §5](../../04-desplegament/01_mvp_sprint1.md#5-proves-realitzades): `docker ps`, `dig`, `ping` i web des dels dos clients.
 - [ ] Falten les captures de l'**FTP** (login amb `bchecker`) i del **DNS des d'un client** (`dig @172.29.88.10 s-ncc.asix.local`).
 - [ ] Revisar que el que diu la guia del MVP coincideix amb el que es va fer. Si algun pas es va fer diferent, corregiu-lo.
 
@@ -136,15 +136,15 @@ Ja està documentat a la [guia del MVP](../02-admin/MVP_sprint1_infraestructura-
 
 ### 4.1 Mapa
 
-- [x] Diagrama de Packet Tracer a [arquitectura.md](../02-admin/historic/arquitectura_v2_sprint1.md#1-mapa-de-xarxa) i al README.
+- [x] Diagrama de Packet Tracer a [arquitectura.md](../../03-arquitectura/historic/arquitectura_v2_sprint1.md#1-mapa-de-xarxa) i al README.
 - [x] Taula d'adreçament IP, inventari d'equips i noms DNS.
 - [x] Imatge en gran del mapa de xarxa.
 - [ ] Afegir al Packet Tracer les IPs de la xarxa de la BBDD (proposta: `172.29.89.0/24`, servidor DMZ `.1`, MySQL `.10`).
-- [ ] *(Opcional)* Pujar també el fitxer de Packet Tracer (`.pkt`) a `docs/img/`, perquè el professor el pugui obrir.
+- [ ] *(Opcional)* Pujar també el fitxer de Packet Tracer (`.pkt`) a `docs/03-arquitectura/img/`, perquè el professor el pugui obrir.
 
 ### 4.2 Justificació de decisions
 
-Està a [arquitectura.md §7](../02-admin/historic/arquitectura_v2_sprint1.md#7-justificació-de-les-decisions). **Tots els membres l'heu de llegir i entendre**: el professor pot preguntar a qualsevol.
+Està a [arquitectura.md §7](../../03-arquitectura/historic/arquitectura_v2_sprint1.md#7-justificació-de-les-decisions). **Tots els membres l'heu de llegir i entendre**: el professor pot preguntar a qualsevol.
 
 Preguntes que us poden fer i on teniu la resposta:
 
@@ -162,7 +162,7 @@ Preguntes que us poden fer i on teniu la resposta:
 
 ### Opció A: des de la web de GitHub (imatges i canvis petits)
 
-1. Entreu al repositori i aneu a la carpeta (per exemple `docs/00-gestio/img/`).
+1. Entreu al repositori i aneu a la carpeta (per exemple `docs/01-gestio/img/`).
 2. **Add file** → **Upload files** → arrossegueu la imatge.
 3. Escriviu un missatge com `docs: afegir foto final del Sprint 1`.
 4. **Commit changes**.
@@ -173,8 +173,8 @@ Per editar un Markdown: obriu el fitxer → icona del llapis ✏️ → editeu �
 
 ```bash
 git pull origin main                                  # 1. Baixar l'última versió
-cp ~/Baixades/sprint1-final.png docs/00-gestio/img/   # 2. Copiar el fitxer
-git add docs/00-gestio/img/sprint1-final.png          # 3. Preparar-lo
+cp ~/Baixades/sprint1-final.png docs/01-gestio/img/   # 2. Copiar el fitxer
+git add docs/01-gestio/img/sprint1-final.png          # 3. Preparar-lo
 git commit -m "docs: afegir foto final del Sprint 1"  # 4. Desar-lo
 git push origin main                                  # 5. Pujar-lo
 ```
@@ -190,12 +190,12 @@ Proposta. Ajusteu-la segons qui ha fet cada tasca al ProofHub:
 | Tasca | Qui | Temps |
 | :--- | :--- | :-: |
 | Posar responsables, dates i hores a totes les tasques del ProofHub | Gerard | 20 min |
-| Copiar els responsables a [proofhub.md](proofhub.md#4-sprint-1) | Gerard | 10 min |
+| Copiar els responsables a [proofhub.md](../proofhub.md#4-sprint-1) | Gerard | 10 min |
 | Pujar el fitxer `.pkt` i afegir les IPs de la xarxa BBDD | Dídac | 10 min |
 | Captures de l'FTP i del DNS des d'un client | Dídac | 10 min |
-| Posar data i acords de la reunió a [proofhub.md](proofhub.md#reunions) | Gerard | 5 min |
+| Posar data i acords de la reunió a [proofhub.md](../proofhub.md#reunions) | Gerard | 5 min |
 | Foto final del tauler l'últim dia del sprint | Liam | 5 min |
-| Retrospectiva (entre tots) i escriure-la a [proofhub.md](proofhub.md#4-sprint-1) | Tots | 15 min |
+| Retrospectiva (entre tots) i escriure-la a [proofhub.md](../proofhub.md#4-sprint-1) | Tots | 15 min |
 | Llegir la justificació de l'arquitectura i assajar les preguntes | Tots | 15 min |
 
 ---
@@ -207,9 +207,9 @@ Obriu el repositori a GitHub, **des del README**, i comproveu:
 - [ ] El README mostra el **mapa de xarxa** en gran i es llegeix bé.
 - [ ] Els **noms reals** dels tres membres són al README.
 - [ ] Tots els enllaços de l'índex del README obren el document correcte.
-- [ ] [proofhub.md](proofhub.md): responsables omplerts, **3 fotos** visibles i retrospectiva escrita.
-- [ ] [arquitectura.md](../02-admin/historic/arquitectura_v2_sprint1.md): imatge, taula d'IPs i justificació.
+- [ ] [proofhub.md](../proofhub.md): responsables omplerts, **3 fotos** visibles i retrospectiva escrita.
+- [ ] [arquitectura.md](../../03-arquitectura/historic/arquitectura_v2_sprint1.md): imatge, taula d'IPs i justificació.
 - [ ] Guia del MVP: VMs, xarxa, instal·lació de Docker, serveis i proves.
-- [ ] Al ProofHub, el tauler coincideix amb el que diu [proofhub.md](proofhub.md).
+- [ ] Al ProofHub, el tauler coincideix amb el que diu [proofhub.md](../proofhub.md).
 - [ ] **No hi ha contrasenyes** al repositori (excepte `bchecker121`, que és la de l'enunciat). Comproveu-ho amb la cerca de GitHub: `password`, `clau`, `token`.
 - [ ] No hi ha fitxers de prova ni brossa a l'arrel del repositori.

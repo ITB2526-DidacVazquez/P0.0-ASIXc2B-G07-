@@ -2,7 +2,7 @@
 
 > Banc de proves per validar cada capa de la infraestructura. Cada prova té l'ordre exacta, el resultat esperat i una columna per anotar el resultat obtingut.
 >
-> Les proves són per a l'**arquitectura v3** (router `R-NCC` + servidor DMZ `S-NCC`). Evidències del Sprint 2-3: [desplegament_sprint2.md §5](../02-admin/desplegament_sprint2.md#5-verificacions).
+> Les proves són per a l'**arquitectura v3** (router `R-NCC` + servidor DMZ `S-NCC`). Evidències del Sprint 2-3: [02_router_i_servidor.md §5](../04-desplegament/02_router_i_servidor.md#5-verificacions).
 
 ## Índex
 
@@ -21,7 +21,7 @@
 - Les proves s'executen des de **`Client-Lin`** i **`Client-Win`** (Intranet), excepte quan s'indica `R-NCC`.
 - Llegenda de resultat: ✅ OK · ❌ KO · ⏳ pendent.
 - Quan una prova falla, s'anota la incidència a la secció 7 i a la taula d'incidències del document del MVP.
-- Es guarden captures de pantalla com a evidència a `docs/05-proves/img/`.
+- Es guarden captures de pantalla com a evidència a `docs/07-proves/img/`.
 
 ## 2. Proves de xarxa
 
@@ -144,7 +144,7 @@
 
 | Data | Sprint | Proves executades | OK | KO | Responsable | Observacions |
 | :--- | :-: | :--- | :-: | :-: | :--- | :--- |
-| 26/10 | 1 | Proves del MVP ([guia MVP §5](../02-admin/MVP_sprint1_infraestructura-config.md#5-proves-realitzades)) | 6 | 0 | Equip | Arquitectura MVP (tot en una VM), amb captures. Pendents: FTP i DNS des d'un client |
-| 18/11 – 23/11 | 2-3 | Proves del router i del servidor DMZ ([desplegament §5](../02-admin/desplegament_sprint2.md#5-verificacions)) | 10 | 1 | Equip | DHCP, firewall, web HTTP/HTTPS, DNS, FTP, Portainer i BBDD correctes. Cloudflare amb token no vàlid. Pendents: sortida a Internet i DNS `R`/`R-NCC` |
-| 25/11 | 2-3 | Router i servidor després de les correccions ([desplegament §5](../02-admin/desplegament_sprint2.md#5-verificacions)) | 10 | 1 | Equip | Hostname `R-NCC`, firewall permanent, DNS `R`/`R-NCC`, HTTPS persistent, Portainer HTTPS i `root@%` eliminat. Pendent: enllaç de la DMZ i proves des dels clients |
+| 26/10 | 1 | Proves del MVP ([guia MVP §5](../04-desplegament/01_mvp_sprint1.md#5-proves-realitzades)) | 6 | 0 | Equip | Arquitectura MVP (tot en una VM), amb captures. Pendents: FTP i DNS des d'un client |
+| 18/11 – 23/11 | 2-3 | Proves del router i del servidor DMZ ([desplegament §5](../04-desplegament/02_router_i_servidor.md#5-verificacions)) | 10 | 1 | Equip | DHCP, firewall, web HTTP/HTTPS, DNS, FTP, Portainer i BBDD correctes. Cloudflare amb token no vàlid. Pendents: sortida a Internet i DNS `R`/`R-NCC` |
+| 25/11 | 2-3 | Router i servidor després de les correccions ([desplegament §5](../04-desplegament/02_router_i_servidor.md#5-verificacions)) | 10 | 1 | Equip | Hostname `R-NCC`, firewall permanent, DNS `R`/`R-NCC`, HTTPS persistent, Portainer HTTPS i `root@%` eliminat. Pendent: enllaç de la DMZ i proves des dels clients |
 | 09/12 | 3 | Proves finals del router, del servidor i des de la xarxa de gestió ([evidències finals](evidencies_finals.md)) | 11 | 2 | Equip | Tot correcte al router i al servidor. KO: enllaç de la DMZ i Cloudflare (sense Internet). Pendent: proves des dels clients |
