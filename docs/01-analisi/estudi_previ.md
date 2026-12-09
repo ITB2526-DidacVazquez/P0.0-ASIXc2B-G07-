@@ -47,7 +47,7 @@ Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../00-gestio/
 | **2** | 21/10 – 03/11 | Serveis complets | NAT, DHCP, zona DNS (`R`, `R-NCC`...), càrrega del CSV a MySQL, usuari `bchecker`, SSH per clau |
 | **3** | 04/11 – 18/11 | Aplicació, proves i documentació | App web de consulta, monitor de xarxa, pla de proves executat, documentació final |
 
-> ℹ️ **Canvi de planificació:** en canviar a l'arquitectura v3 (router + un servidor DMZ), el Sprint 2 va avançar tasques del Sprint 3 (firewall, NAT, DHCP), i s'ha afegit un **Sprint 4** amb les millores de seguretat i l'API. Detall a [proofhub.md](../00-gestio/proofhub.md) i a [evolucio_arquitectura.md](../02-admin/evolucio_arquitectura.md).
+> ℹ️ **Canvi de planificació:** en canviar a l'arquitectura v3 (router + un servidor DMZ), el Sprint 2 va avançar tasques del Sprint 3 (firewall, NAT, DHCP), i el Sprint 3 va incloure també millores de seguretat, la BBDD segmentada i una API. Al final del Sprint 3 hi ha **63 tasques a *Product Done***. Detall a [proofhub.md](../00-gestio/proofhub.md) i a [evolucio_arquitectura.md](../02-admin/evolucio_arquitectura.md).
 
 ### Backlog (resum)
 
