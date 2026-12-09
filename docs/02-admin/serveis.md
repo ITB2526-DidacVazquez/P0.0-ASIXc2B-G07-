@@ -1,11 +1,11 @@
 # ⚙️ Guia de serveis
 
 > Configuració de cada servei de la infraestructura.
-> Fitxers de configuració: carpeta [`src/`](../../src/) ([com es despleguen](#01-desplegament-amb-docker-compose)).
+> Fitxers de configuració: carpeta [`src/sprint1/`](../../src/sprint1/) ([com es despleguen](#01-desplegament-amb-docker-compose)).
 > Prerequisit: xarxa i Docker configurats segons [MVP_sprint1_infraestructura-config.md](MVP_sprint1_infraestructura-config.md).
 > On va cada servei i per què: [arquitectura.md](arquitectura.md).
 >
-> ℹ️ **Arquitectura v3 (Sprints 2-3):** tots els serveis són al servidor DMZ `S-NCC`, i el DHCP, el NAT i el firewall al router `R-NCC`. La configuració realment desplegada (xarxes `frontend_net`/`backend_net`, HTTPS, Portainer, Cloudflare) és a [desplegament_sprint2.md](desplegament_sprint2.md). Els fitxers de `src/` i els perfils d'aquesta guia són els del Sprint 1, i continuen sent vàlids com a base de configuració de cada servei.
+> ℹ️ **Arquitectura v3 (Sprints 2-3):** tots els serveis són al servidor DMZ `S-NCC`, i el DHCP, el NAT i el firewall al router `R-NCC`. La configuració realment desplegada (xarxes `frontend_net`/`backend_net`, HTTPS, Portainer, Cloudflare) és a [desplegament_sprint2.md](desplegament_sprint2.md), i els fitxers reals a la carpeta [`src/`](../../src/). Els fitxers de `src/sprint1/` i els perfils d'aquesta guia són els del Sprint 1, i continuen sent vàlids com a base de configuració de cada servei.
 
 ## Índex
 
@@ -34,17 +34,17 @@ Estat a l'arquitectura v3 (detall a [desplegament_sprint2.md](desplegament_sprin
 | BBDD (CSV carregat) | `B-NCC` | `S-NCC` | Xarxa interna `backend_net` | Cap port publicat | ✅ |
 | DNS | `D-NCC` | `S-NCC` | `172.29.88.10` | 53/tcp+udp | ✅ |
 | Portainer | `P-NCC` | `S-NCC` | `172.29.88.10` | 9443/tcp (HTTPS) | ✅ |
-| Cloudflare Tunnel | `C-NCC` | `S-NCC` | — | Cap (sortint) | ❌ Token no vàlid |
+| Cloudflare Tunnel | `C-NCC` | `S-NCC` | — | Cap (sortint) | ⚠️ Token correcte, sense Internet |
 | DHCP | `R-NCC` | Router | `172.29.99.233` | 67/udp | ✅ |
 | NAT i firewall | `R-NCC` | Router | — | — | ✅ (permanent) |
 | SSH | — | Router i servidor | — | 22/tcp | ✅ |
-| Monitor de xarxa | — | — | — | — | ✅ Sprint 3 (pendent de documentar) |
+| Monitor de xarxa | — | — | — | — | ❌ No implementat |
 
 ✅ desplegat · ⚠️ parcial · ❌ amb errors · ⏳ pendent
 
 ### 0.1 Desplegament amb Docker Compose
 
-Tots els fitxers de configuració són a la carpeta [`src/`](../../src/) del repositori. Hi ha **un sol `docker-compose.yml`**, i cada servei té un **perfil** segons el servidor on s'executa:
+Tots els fitxers de configuració són a la carpeta [`src/sprint1/`](../../src/sprint1/) del repositori. Hi ha **un sol `docker-compose.yml`**, i cada servei té un **perfil** segons el servidor on s'executa:
 
 | Perfil | Servidor | Serveis |
 | :--- | :--- | :--- |
@@ -76,7 +76,7 @@ Valors del `.env` per a cada cas:
 
 > ℹ️ Docker Compose llegeix tot el fitxer encara que un servei no s'arrenqui. Per això, als servidors sense BBDD apareix un avís (*"The MYSQL_ROOT_PASSWORD variable is not set"*). No és cap error.
 
-> 🔐 El fitxer `.env` i `app/config.php` contenen contrasenyes i **no es pugen a GitHub** (estan al `src/.gitignore`). Al repositori només hi ha les plantilles `.env.example` i `app/config.example.php`.
+> 🔐 El fitxer `.env` i `app/config.php` contenen contrasenyes i **no es pugen a GitHub** (estan al `src/sprint1/.gitignore`). Al repositori només hi ha les plantilles `.env.example` i `app/config.example.php`.
 
 ---
 
@@ -112,7 +112,7 @@ New-LocalUser -Name "bchecker" -Password $pw -FullName "bchecker" -PasswordNever
 Add-LocalGroupMember -Group "Administradors" -Member "bchecker"   # "Administrators" si el SO és en anglès
 ```
 
-> ⚠️ Aquesta contrasenya la fixa l'enunciat per a la correcció. És l'**única** credencial que es pot escriure al repositori; la resta van al fitxer `src/.env`, que no es puja.
+> ⚠️ Aquesta contrasenya la fixa l'enunciat per a la correcció. És l'**única** credencial que es pot escriure al repositori; la resta van al fitxer `src/sprint1/.env`, que no es puja.
 
 ---
 
@@ -166,13 +166,13 @@ ssh-copy-id bchecker@172.29.88.10
 
 ## 3. Servidor web (`W-NCC`)
 
-Servei `web` del perfil `dmz`. Fa servir la imatge `richarvey/nginx-php-fpm` i serveix la carpeta [`src/app/`](../../src/app/), que es munta a `/var/www/html`. Així, qualsevol canvi a l'aplicació que arriba amb `git pull` es veu a l'instant.
+Servei `web` del perfil `dmz`. Fa servir la imatge `richarvey/nginx-php-fpm` i serveix la carpeta [`src/sprint1/app/`](../../src/sprint1/app/), que es munta a `/var/www/html`. Així, qualsevol canvi a l'aplicació que arriba amb `git pull` es veu a l'instant.
 
 Comprovació:
 
 ```bash
 curl -I http://172.29.88.10
-curl -I http://w-ncc.asix.local
+curl -I http://www.bchecker.cat
 ```
 
 ---
@@ -188,17 +188,17 @@ Servei `db` del perfil `bbdd` (imatge `mysql:8.0`).
 - Fitxa: <https://opendata-ajuntament.barcelona.cat/data/es/dataset/equipament-educacio/resource/29d9ff10-6892-4f16-9012-d5c4997857e7>
 - Descàrrega directa (CSV): <https://opendata-ajuntament.barcelona.cat/data/dataset/f36b60f2-9541-4d08-b0f9-b0a9313fab3d/resource/29d9ff10-6892-4f16-9012-d5c4997857e7/download>
 
-L'script [`src/scripts/descarregar_csv.sh`](../../src/scripts/descarregar_csv.sh) el descarrega a `src/bbdd/csv/`, el passa a UTF-8 si cal, treu els finals de línia de Windows i mostra la capçalera:
+L'script [`src/sprint1/scripts/descarregar_csv.sh`](../../src/sprint1/scripts/descarregar_csv.sh) el descarrega a `src/sprint1/bbdd/csv/`, el passa a UTF-8 si cal, treu els finals de línia de Windows i mostra la capçalera:
 
 ```bash
 bash src/scripts/descarregar_csv.sh
 ```
 
-> ⚠️ Comprova que la capçalera que mostra l'script coincideix amb les columnes de [`01-esquema.sql`](../../src/bbdd/init/01-esquema.sql). Si no, cal ajustar la taula i la llista de columnes de `03-carrega.sh`.
+> ⚠️ Comprova que la capçalera que mostra l'script coincideix amb les columnes de [`01-esquema.sql`](../../src/sprint1/bbdd/init/01-esquema.sql). Si no, cal ajustar la taula i la llista de columnes de `03-carrega.sh`.
 
 ### 4.2 Creació automàtica de la BBDD
 
-La primera vegada que arrenca, MySQL executa per ordre els scripts de [`src/bbdd/init/`](../../src/bbdd/init/):
+La primera vegada que arrenca, MySQL executa per ordre els scripts de [`src/sprint1/bbdd/init/`](../../src/sprint1/bbdd/init/):
 
 | Fitxer | Què fa |
 | :--- | :--- |
@@ -208,7 +208,7 @@ La primera vegada que arrenca, MySQL executa per ordre els scripts de [`src/bbdd
 
 El CSV es munta a `/var/lib/mysql-files/`, que és l'única carpeta des d'on MySQL 8 permet importar fitxers (`secure_file_priv`).
 
-> ⚠️ **Aquests scripts només s'executen si `src/bbdd/data/` està buida.** Si MySQL ja s'havia arrencat abans, cal esborrar les dades per tornar-los a executar:
+> ⚠️ **Aquests scripts només s'executen si `src/sprint1/bbdd/data/` està buida.** Si MySQL ja s'havia arrencat abans, cal esborrar les dades per tornar-los a executar:
 >
 > ```bash
 > sudo docker compose down
@@ -247,7 +247,7 @@ sudo docker exec -it B-NCC mysql -ubchecker -pbchecker121 --default-character-se
 
 ### 4.5 Persistència i port
 
-- Les dades es guarden a `src/bbdd/data/` (ignorada per Git), així que no es perden si es recrea el contenidor.
+- Les dades es guarden a `src/sprint1/bbdd/data/` (ignorada per Git), així que no es perden si es recrea el contenidor.
 - El port 3306 només s'obre a la IP de `DB_BIND_IP`: `127.0.0.1` al MVP (només la mateixa VM) i `172.29.89.10` a l'arquitectura final (només la xarxa aïllada).
 
 ---
@@ -300,14 +300,16 @@ ipconfig /release; ipconfig /renew   # Windows
 
 ## 6. DNS (`D-NCC`)
 
+> ℹ️ **Desplegament real (v3):** la zona que es va desplegar és **`bchecker.cat`** (no `asix.local`), amb `r` i `r-ncc` → `172.29.99.233`. Fitxers reals: [`src/dns/config/`](../../src/dns/config/). El que segueix descriu els fitxers del Sprint 1.
+
 Servei `dns` del perfil `intranet` (imatge `internetsystemsconsortium/bind9:9.18`). BIND9 és **autoritatiu** de la zona `asix.local` i **reenvia** la resta de consultes a DNS públics. L'enunciat exigeix que resolgui `R-NCC` i `R` (el router).
 
 | Fitxer | Es munta a | Contingut |
 | :--- | :--- | :--- |
-| [`src/dns/config/named.conf`](../../src/dns/config/named.conf) | `/etc/bind/named.conf` | Opcions, *forwarders* i declaració de la zona |
-| [`src/dns/zones/db.asix.local`](../../src/dns/zones/db.asix.local) | `/var/lib/bind/db.asix.local` | Registres de la zona (`r`, `r-ncc`, `w-ncc`...) |
+| [`src/sprint1/dns/config/named.conf`](../../src/sprint1/dns/config/named.conf) | `/etc/bind/named.conf` | Opcions, *forwarders* i declaració de la zona |
+| [`src/sprint1/dns/zones/db.asix.local`](../../src/sprint1/dns/zones/db.asix.local) | `/var/lib/bind/db.asix.local` | Registres de la zona (`r`, `r-ncc`, `w-ncc`...) |
 
-> ⚠️ La carpeta `src/dns/config` substitueix **tota** la carpeta `/etc/bind` de la imatge. Per això `named.conf` no inclou cap altre fitxer: ha de funcionar sol. Si la carpeta estigués buida, BIND9 no arrencaria.
+> ⚠️ La carpeta `src/sprint1/dns/config` substitueix **tota** la carpeta `/etc/bind` de la imatge. Per això `named.conf` no inclou cap altre fitxer: ha de funcionar sol. Si la carpeta estigués buida, BIND9 no arrencaria.
 
 > 🔁 Cada vegada que es modifica la zona cal **incrementar el serial** i reiniciar: `sudo docker compose restart dns`.
 
@@ -337,7 +339,7 @@ Servei `ftp` del perfil `dmz` (imatge `delfer/alpine-ftp-server`, basada en vsft
 
 - **Usuari:** `bchecker` / `bchecker121` (variable `USERS`).
 - **Mode passiu:** ports `21000-21010`. La variable `ADDRESS` (`FTP_ADDRESS` al `.env`) indica la IP que s'anuncia als clients. Sense ella, el mode passiu falla.
-- **Carpeta:** `src/ftp/`, **separada de la web**. Així, qui entri per FTP no pot modificar ni esborrar l'aplicació.
+- **Carpeta:** `src/sprint1/ftp/`, **separada de la web**. Així, qui entri per FTP no pot modificar ni esborrar l'aplicació.
 
 Comprovació (prova real, no només el port):
 
@@ -352,9 +354,9 @@ curl -u bchecker:bchecker121 ftp://172.29.88.10/prova.txt            # baixar
 
 ## 8. Aplicació web de consulta
 
-Aplicació PHP a [`src/app/index.php`](../../src/app/index.php) que mostra els equipaments d'educació, amb cerca per nom i filtre per districte. Fa servir **consultes preparades** (PDO) per evitar la injecció SQL.
+Aplicació PHP a [`src/sprint1/app/index.php`](../../src/sprint1/app/index.php) que mostra els equipaments d'educació, amb cerca per nom i filtre per districte. Fa servir **consultes preparades** (PDO) per evitar la injecció SQL.
 
-Es connecta amb l'usuari `webapp` (només lectura). Les dades de connexió són a `src/app/config.php`, que no es puja a GitHub:
+Es connecta amb l'usuari `webapp` (només lectura). Les dades de connexió són a `src/sprint1/app/config.php`, que no es puja a GitHub:
 
 ```bash
 cd src/app
@@ -367,15 +369,15 @@ nano config.php
 | `host` | `db` (nom del servei a Docker Compose) | `172.29.89.10` (B-NCC per la xarxa aïllada) | Nom del servei MySQL al `docker-compose.yml` (per la xarxa `backend_net`) |
 | `password` | El mateix valor que `WEBAPP_PASSWORD` del `.env` | El mateix | El mateix |
 
-Accés: <http://w-ncc.asix.local> o <http://172.29.88.10>.
+Accés: <http://www.bchecker.cat> o <http://172.29.88.10>.
 
 ---
 
 ## 9. Monitor de xarxa
 
-> ℹ️ **v3:** segons el ProofHub, al Sprint 3 es va instal·lar un monitor de xarxa (Netdata o Zabbix lite). La seva configuració s'afegirà quan l'equip pugi les captures. Portainer (`P-NCC`) no el substitueix: mostra l'estat dels contenidors, però no vigila la xarxa ni els equips. La proposta d'Uptime Kuma d'aquesta secció es conserva com a referència.
+> ❌ **v3: no implementat.** Al ProofHub consta com a fet, però al servidor no hi ha cap contenidor de monitor ([S05](../05-proves/evidencies_finals.md#contenidors)). Portainer no el substitueix: vigila contenidors, no la xarxa. La proposta d'Uptime Kuma d'aquesta secció és com s'hauria fet ([estat final §3.4](../00-gestio/estat_final.md#34-monitor-de-xarxa)).
 
-**Uptime Kuma** (servei `monitor` del perfil `intranet`) vigila l'estat de tots els serveis (ping, HTTP, DNS, ports TCP) des d'una interfície web. Les seves dades es guarden a `src/monitor/data/`.
+**Uptime Kuma** (servei `monitor` del perfil `intranet`) vigila l'estat de tots els serveis (ping, HTTP, DNS, ports TCP) des d'una interfície web. Les seves dades es guarden a `src/sprint1/monitor/data/`.
 
 Al disseny v2 el monitor anava a `Dockers-Intranet`. A la v3 aniria al servidor `S-NCC` (`172.29.88.10:3001`), i caldria obrir el port 3001 al firewall del router si s'hi ha d'accedir des de la Intranet.
 

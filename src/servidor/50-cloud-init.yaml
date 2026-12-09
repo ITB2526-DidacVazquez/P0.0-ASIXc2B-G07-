@@ -1,0 +1,15 @@
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp1s0:
+      dhcp4: true
+    enp2s0:
+      addresses:
+        - 172.29.88.10/24
+      routes:
+        - to: default
+          via: 172.29.88.233
+      nameservers:
+        addresses:
+          - 172.29.88.10

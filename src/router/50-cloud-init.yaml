@@ -1,0 +1,17 @@
+# Netplan del router R-NCC (/etc/netplan/50-cloud-init.yaml)
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp1s0:
+      dhcp4: true
+    enp2s0:
+      dhcp4: false
+      addresses:
+        - 172.29.88.233/24
+    enp3s0:
+      dhcp4: true
+      dhcp4-overrides:
+        use-routes: false
+      addresses:
+        - 172.29.99.233/24

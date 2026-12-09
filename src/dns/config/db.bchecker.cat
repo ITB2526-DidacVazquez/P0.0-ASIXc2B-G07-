@@ -1,0 +1,14 @@
+$TTL    604800
+@       IN      SOA     ns1.bchecker.cat. admin.bchecker.cat. (
+                              3         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+@       IN      NS      ns1.bchecker.cat.
+ns1     IN      A       172.29.88.10
+@       IN      A       172.29.88.10
+www     IN      A       172.29.88.10
+r       IN      A       172.29.99.233
+r-ncc   IN      A       172.29.99.233

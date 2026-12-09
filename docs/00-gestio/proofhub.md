@@ -139,7 +139,7 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 | Crear taula(es) segons l'estructura del CSV | ✅ | [serveis.md §4](../02-admin/serveis.md#4-base-de-dades-b-ncc) |
 | Carregar el CSV a MySQL | ✅ | 2.711 files ([Desplegament §3.3](../02-admin/desplegament_sprint2.md#33-docker-compose-i-segmentació-de-xarxes)) |
 | Verificar la càrrega de dades | ✅ | [Desplegament §5](../02-admin/desplegament_sprint2.md#5-verificacions) |
-| Documentar BBDD i pujar scripts SQL al repo | ✅ | [`src/bbdd/`](../../src/bbdd/) |
+| Documentar BBDD i pujar scripts SQL al repo | ✅ | [`src/sprint1/bbdd/`](../../src/sprint1/bbdd/) (versió del Sprint 1; l'`init.sql` real no s'ha pujat) |
 
 > Algunes tasques es van crear quan el pla era la v2 (per exemple "Desplegar VM B-NCC" o "Desplegar VM del servidor DNS"). Amb la v3 s'han fet com a **contenidors** al servidor DMZ en lloc de VMs separades.
 
@@ -201,7 +201,7 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 | Reserves DHCP per als servidors | ✅ |
 | Revisar usuari `bchecker` al router i equips de xarxa | ✅ |
 | Ajustar el firewall per als serveis reals | ✅ |
-| Instal·lar monitor de xarxes (Netdata o Zabbix lite) | ✅ |
+| Instal·lar monitor de xarxes (Netdata o Zabbix lite) | ⚠️ Sense evidència · [estat final](estat_final.md#3-treball-no-acabat) |
 | Desplegar el servidor web `W-NCC` | ✅ |
 | Instal·lar servidor web i entorn d'execució | ✅ |
 | Crear app web que mostra la taula carregada | ✅ |
@@ -228,20 +228,22 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 | Tasca (ProofHub) | Estat final |
 | :--- | :-: |
 | Certificats HTTPS per al servidor web | ✅ |
-| Certificats i domini públic per a FTP (FTPS) | ✅ |
-| Connexió amb DNS i domini públic | ✅ |
+| Certificats i domini públic per a FTP (FTPS) | ⚠️ Sense evidència · [estat final](estat_final.md#3-treball-no-acabat) |
+| Connexió amb DNS i domini públic | ⚠️ Sense evidència · [estat final](estat_final.md#3-treball-no-acabat) |
 | Fail2ban per a SSH | ⚠️ Intentat (sense Internet) · [proposta](../02-admin/seguretat_proposta.md#5-fail2ban-intentat) |
 | SSH amb port knocking (`knockd`) | 📐 Només proposta · [disseny](../02-admin/seguretat_proposta.md#2-port-knocking-per-a-ssh-al-router) |
 | Implementar honeypot a la DMZ (Cowrie) | 📐 Només proposta · [disseny](../02-admin/seguretat_proposta.md#3-honeypot-ssh-a-la-dmz-cowrie) |
 | Proves de seguretat (`nmap` i atac al honeypot) | 📐 Només proposta · [pla de proves](../02-admin/seguretat_proposta.md#4-proves-de-seguretat-amb-nmap) |
-| Segmentar la BBDD (relacions 1-m i n-m) | ✅ |
-| Migrar les dades a l'esquema segmentat | ✅ |
-| API REST CRUD amb Python-Flask | ✅ |
-| Proves de l'API (curl/Postman) | ✅ |
-| Script de desplegament automatitzat | ✅ |
-| Documentar BBDD segmentada i API | ✅ |
+| Segmentar la BBDD (relacions 1-m i n-m) | ⚠️ Sense evidència · [estat final](estat_final.md#3-treball-no-acabat) |
+| Migrar les dades a l'esquema segmentat | ⚠️ Sense evidència · [estat final](estat_final.md#3-treball-no-acabat) |
+| API REST CRUD amb Python-Flask | ⚠️ Sense evidència · [estat final](estat_final.md#3-treball-no-acabat) |
+| Proves de l'API (curl/Postman) | ⚠️ Sense evidència · [estat final](estat_final.md#3-treball-no-acabat) |
+| Script de desplegament automatitzat | ⚠️ Sense evidència · [estat final](estat_final.md#3-treball-no-acabat) |
+| Documentar BBDD segmentada i API | ⚠️ Sense evidència · [estat final](estat_final.md#3-treball-no-acabat) |
 | Documentar millores de xarxa i seguretat | ✅ |
 | Revisió final de documentació i diagrama | ✅ |
+
+> ⚠️ Al tauler, totes aquestes tasques són a *Product Done*, però les marcades amb ⚠️ o 📐 no tenen prova al servidor ni al Drive. Detall i com s'haurien fet: [estat_final.md](estat_final.md).
 
 ### Fotos del tauler
 
