@@ -1,6 +1,6 @@
 # 🛡️ Millores de seguretat: proposta (no implementada)
 
-> 📐 **Aquest document és una proposta.** Per falta de temps, **no s'ha implementat** a la infraestructura. Explica com ho faríem, per què i com ho comprovaríem, adaptat a la nostra arquitectura v3 ([arquitectura.md](arquitectura.md)).
+> 📐 **Aquest document és una proposta.** Per falta de temps, **no s'ha implementat** a la infraestructura. Explica com ho faríem, per què i com ho comprovaríem, adaptat a la nostra arquitectura v3 ([arquitectura.md](../03-arquitectura/arquitectura.md)).
 >
 > Si en algun moment s'implementa, cal afegir les captures i canviar l'estat d'aquesta pàgina.
 
@@ -201,7 +201,7 @@ Només escanegem **les nostres màquines**, dins del laboratori. Escanejar equip
 
 ## 5. Fail2ban (intentat)
 
-Es va intentar instal·lar `fail2ban` al servidor DMZ per bloquejar automàticament les IPs que fallen massa cops el login per SSH, però va fallar perquè el laboratori no tenia sortida a Internet (vegeu [desplegament_sprint2.md §3.8](desplegament_sprint2.md#38-fail2ban-intent)).
+Es va intentar instal·lar `fail2ban` al servidor DMZ per bloquejar automàticament les IPs que fallen massa cops el login per SSH, però va fallar perquè el laboratori no tenia sortida a Internet (vegeu [02_router_i_servidor.md §3.8](02_router_i_servidor.md#38-fail2ban-intent)).
 
 Configuració prevista (`/etc/fail2ban/jail.local`):
 

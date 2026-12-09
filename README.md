@@ -8,39 +8,16 @@
 
 ## 📑 Índex de continguts
 
-**En aquesta pàgina**
-
 1. [👥 Integrants de l'equip](#-integrants-de-lequip)
 2. [📌 Descripció del projecte](#-descripció-del-projecte)
-3. [🗺️ Mapa de xarxa (arquitectura v3)](#️-mapa-de-xarxa-arquitectura-v3)
-4. [🔄 Evolució de l'arquitectura](#-evolució-de-larquitectura)
+3. [🗺️ Mapa de xarxa](#️-mapa-de-xarxa)
+4. [📚 Documentació](#-documentació)
 5. [🌳 Estructura del repositori](#-estructura-del-repositori)
 6. [🔑 Accés per a la correcció](#-accés-per-a-la-correcció)
 
-**Documentació**
-
-| Àrea | Document | Contingut |
-| :--- | :--- | :--- |
-| 🏁 **Estat final** | [**Estat final i treball no acabat**](docs/00-gestio/estat_final.md) | Requisits complerts amb la seva prova, què falta i com s'hauria fet |
-| 📅 Gestió | [Gestió amb ProofHub](docs/00-gestio/proofhub.md) | Dinàmica de treball, tasques i fotos del tauler de cada sprint |
-| 📅 Gestió | [Guia del Sprint 1](docs/00-gestio/guia_sprint1.md) | Llista de comprovació per tancar el Sprint 1 |
-| 🔍 Anàlisi | [Estudi previ](docs/01-analisi/estudi_previ.md) | Requisits, planificació i elecció tecnològica |
-| 🗺️ Arquitectura | [Arquitectura actual (v3)](docs/02-admin/arquitectura.md) | Mapa, IPs, firewall i **justificació de les decisions** |
-| 🗺️ Arquitectura | [Evolució de l'arquitectura](docs/02-admin/evolucio_arquitectura.md) | v1 → v2 → v3: què vam fer, per què ho vam canviar i què conservem |
-| 🗺️ Arquitectura | [Arquitectura v2 (històric)](docs/02-admin/historic/arquitectura_v2_sprint1.md) | Disseny del Sprint 1 amb tres servidors |
-| ⚙️ Desplegament | [Desplegament Sprints 2-3](docs/02-admin/desplegament_sprint2.md) | Router (DHCP, firewall, NAT) i servidor DMZ (Docker, HTTPS, Portainer, Cloudflare) |
-| ⚙️ Desplegament | [Guia del MVP (Sprint 1)](docs/02-admin/MVP_sprint1_infraestructura-config.md) | VMs a IsardVDI, Netplan, instal·lació de Docker i proves |
-| 🛡️ Seguretat | [Millores de seguretat (proposta)](docs/02-admin/seguretat_proposta.md) | Port knocking, honeypot i proves amb `nmap`: disseny no implementat per falta de temps |
-| ⚙️ Desplegament | [Serveis](docs/02-admin/serveis.md) | Configuració de cada servei (fitxers del Sprint 1, a `src/sprint1/`) |
-| ⚙️ Desplegament | [Flux de treball Git](docs/02-admin/git_workflow.md) | Clau SSH, ordres Git i pujada a producció |
-| 💻 Clients | [Manual d'usuari](docs/03-client/manual_usuari.md) | Configuració dels clients i accés als serveis |
-| 🦺 Riscos | [Pla de riscos](docs/04-prl/pla_riscos.md) | PRL, riscos tècnics i còpies de seguretat |
-| ✅ Proves | [**Evidències finals**](docs/05-proves/evidencies_finals.md) | 48 captures reals del router, del servidor i de la web (09/12) |
-| ✅ Proves | [Pla de proves](docs/05-proves/test_plan.md) | Banc de proves i registre d'execució |
-
 ---
 
-## 👥 Integrants de l'Equip
+## 👥 Integrants de l'equip
 
 | Nom i Cognoms | Usuari GitHub | Rol Principal |
 | :--- | :--- | :--- |
@@ -50,20 +27,24 @@
 
 ---
 
-## 📌 Descripció del Projecte
+## 📌 Descripció del projecte
 
-Aquest projecte té com a objectiu el disseny, configuració i desplegament d'una **infraestructura de xarxa multicapa** per suportar una aplicació web i serveis de xarxa (Web, FTP, SSH, BBDD, DHCP, DNS i monitor).
+Disseny, configuració i desplegament d'una **infraestructura de xarxa multicapa** per a una aplicació web i serveis de xarxa: Web, FTP, SSH, BBDD, DHCP, DNS i monitor.
 
-L'arquitectura actual (**v3**) té dues màquines de servei:
+L'arquitectura final (**v3**) té dues màquines de servei:
 
 - **`R-NCC` · Router:** connecta les xarxes NAT, DMZ i Intranet, i fa d'enrutador, **NAT**, **DHCP** i **firewall**.
 - **`S-NCC` · Servidor DMZ:** tots els serveis en contenidors **Docker** (web, BBDD, FTP, DNS, Portainer i Cloudflare Tunnel). La BBDD és en una xarxa interna a la qual només pot accedir la web.
 
+L'arquitectura ha evolucionat al llarg dels sprints (v1 → v2 → v3); el perquè de cada canvi és a [evolucio_arquitectura.md](docs/03-arquitectura/evolucio_arquitectura.md).
+
+> 🏁 **Estat del projecte:** què està fet (amb la seva prova) i què no ha donat temps d'acabar → [estat_final.md](docs/01-gestio/estat_final.md).
+
 ---
 
-## 🗺️ Mapa de xarxa (arquitectura v3)
+## 🗺️ Mapa de xarxa
 
-![Mapa de xarxa v3](docs/img/arquitectura_xarxa_v3.png)
+![Mapa de xarxa v3](docs/03-arquitectura/img/arquitectura_xarxa_v3.png)
 
 | Equip | Xarxa | Adreça IP | Gateway | DNS | Serveis |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -71,21 +52,30 @@ L'arquitectura actual (**v3**) té dues màquines de servei:
 | **`S-NCC`** (servidor DMZ) | DMZ | `172.29.88.10/24` | `172.29.88.233` | `172.29.88.10` | Web, BBDD, FTP, DNS, Portainer, Cloudflare Tunnel |
 | **Clients** (Windows i Linux) | Intranet | DHCP `172.29.99.100-200` | `172.29.99.233` | `172.29.88.10` | — |
 
-Detall i justificació: [arquitectura.md](docs/02-admin/arquitectura.md).
+Domini intern: **`bchecker.cat`** (`www`, `r` i `r-ncc`). Detall i justificació: [arquitectura.md](docs/03-arquitectura/arquitectura.md).
 
 ---
 
-## 🔄 Evolució de l'arquitectura
+## 📚 Documentació
 
-La infraestructura ha anat canviant segons el que hem après i les necessitats del projecte. Conservem totes les versions:
+Els documents estan numerats en l'ordre lògic del projecte: primer la gestió i l'anàlisi, després el disseny i el desplegament, i al final les proves.
 
-| Versió | Sprint | Què és | Document |
+| # | Carpeta | Document | Contingut |
 | :-: | :--- | :--- | :--- |
-| **v1** | 1 | MVP: una sola VM fa de router i de servidor | [Guia del MVP](docs/02-admin/MVP_sprint1_infraestructura-config.md) |
-| **v2** | 1 | Disseny amb router i tres servidors, i la BBDD en una xarxa aïllada | [Arquitectura v2](docs/02-admin/historic/arquitectura_v2_sprint1.md) · [diagrama](docs/img/arquitectura_xarxa_v2.png) |
-| **v3** | 2-3 | Router separat + un servidor DMZ amb Docker | [Arquitectura actual](docs/02-admin/arquitectura.md) |
-
-Per què vam passar de la v2 a la v3: [evolucio_arquitectura.md](docs/02-admin/evolucio_arquitectura.md).
+| 1 | **Gestió** | [🏁 Estat final](docs/01-gestio/estat_final.md) | Requisits de l'enunciat amb la seva prova, treball no acabat i valoració |
+| | | [📅 ProofHub](docs/01-gestio/proofhub.md) | Dinàmica de treball, tasques i fotos del tauler de cada sprint |
+| 2 | **Anàlisi** | [🔍 Estudi previ](docs/02-analisi/estudi_previ.md) | Requisits, planificació i elecció tecnològica |
+| 3 | **Arquitectura** | [🗺️ Arquitectura (v3)](docs/03-arquitectura/arquitectura.md) | Mapa, IPs, firewall i **justificació de les decisions** |
+| | | [🔄 Evolució](docs/03-arquitectura/evolucio_arquitectura.md) | v1 → v2 → v3: què vam fer, per què ho vam canviar i què conservem |
+| 4 | **Desplegament** | [1. MVP (Sprint 1)](docs/04-desplegament/01_mvp_sprint1.md) | VMs a IsardVDI, Netplan, instal·lació de Docker i primeres proves |
+| | | [2. Router i servidor (Sprints 2-3)](docs/04-desplegament/02_router_i_servidor.md) | DHCP, firewall i NAT al router; Docker, DNS, HTTPS, Portainer i Cloudflare al servidor |
+| | | [3. Serveis](docs/04-desplegament/03_serveis.md) | Configuració de referència de cada servei |
+| | | [4. Git](docs/04-desplegament/04_git.md) | Clau SSH, ordres Git i pujada a producció |
+| | | [5. Seguretat (proposta)](docs/04-desplegament/05_seguretat_proposta.md) | Port knocking, honeypot i proves amb `nmap` (no implementat) |
+| 5 | **Clients** | [💻 Manual d'usuari](docs/05-clients/manual_usuari.md) | Configuració dels clients i accés als serveis |
+| 6 | **Riscos** | [🦺 Pla de riscos](docs/06-riscos/pla_riscos.md) | PRL, riscos tècnics i còpies de seguretat |
+| 7 | **Proves** | [✅ Evidències finals](docs/07-proves/evidencies_finals.md) | 48 captures reals del router, del servidor i de la web |
+| | | [📋 Pla de proves](docs/07-proves/pla_de_proves.md) | Banc de proves i registre d'execució |
 
 ---
 
@@ -93,52 +83,47 @@ Per què vam passar de la v2 a la v3: [evolucio_arquitectura.md](docs/02-admin/e
 
 ```text
 P0.0-ASIXc2B-G07/
-├── README.md                      # Presentació i índex principal del projecte
+├── README.md                          # Aquesta pàgina
 ├── docs/
-│   ├── 00-gestio/                 # Gestió del projecte: ProofHub, sprints i retrospectives
-│   │   ├── estat_final.md        # Estat final i treball no acabat
-│   │   ├── proofhub.md
-│   │   ├── guia_sprint1.md        # Llista de comprovació per tancar el Sprint 1
-│   │   └── img/                   # Fotos del tauler de cada sprint i de les reunions
-│   ├── img/                       # Mapes de xarxa: v3 (actual, PNG + SVG) i v2 (Packet Tracer)
-│   ├── 01-analisi/                # Estudi previ i justificació tecnològica (RA1)
+│   ├── 01-gestio/
+│   │   ├── estat_final.md             # Estat final i treball no acabat
+│   │   ├── proofhub.md                # Sprints, tasques i fotos del tauler
+│   │   ├── img/                       # Fotos del ProofHub i de les reunions
+│   │   └── historic/guia_sprint1.md   # Llista de comprovació del Sprint 1
+│   ├── 02-analisi/
 │   │   └── estudi_previ.md
-│   ├── 02-admin/                  # Manuals de configuració d'administrador (RA3, RA4)
-│   │   ├── arquitectura.md        # Arquitectura actual (v3) i justificació de decisions
-│   │   ├── evolucio_arquitectura.md  # Registre de decisions: v1 → v2 → v3
-│   │   ├── desplegament_sprint2.md   # Configuració del router i del servidor DMZ (Sprints 2-3)
-│   │   ├── seguretat_proposta.md     # Port knocking, honeypot i nmap (proposta no implementada)
-│   │   ├── MVP_sprint1_infraestructura-config.md  # Guia de desplegament del MVP (v1)
-│   │   ├── serveis.md             # Guia de serveis (SSH, Web, BBDD, DHCP, DNS, FTP...)
-│   │   ├── git_workflow.md        # Procediment i comandes del flux de treball Git
-│   │   └── historic/
-│   │       └── arquitectura_v2_sprint1.md  # Disseny del Sprint 1 (v2), sense canvis
-│   ├── 03-client/                 # Manuals d'usuari i configuració de clients (RA3, RA4)
+│   ├── 03-arquitectura/
+│   │   ├── arquitectura.md            # Arquitectura v3 i justificació
+│   │   ├── evolucio_arquitectura.md   # Registre de decisions v1 → v2 → v3
+│   │   ├── img/                       # Diagrames de xarxa (v2 i v3)
+│   │   └── historic/                  # Disseny v2 del Sprint 1
+│   ├── 04-desplegament/
+│   │   ├── 01_mvp_sprint1.md
+│   │   ├── 02_router_i_servidor.md
+│   │   ├── 03_serveis.md
+│   │   ├── 04_git.md
+│   │   └── 05_seguretat_proposta.md
+│   ├── 05-clients/
 │   │   └── manual_usuari.md
-│   ├── 04-prl/                    # Pla de Prevenció de Riscos Laborals i Tècnics (RA3)
+│   ├── 06-riscos/
 │   │   └── pla_riscos.md
-│   └── 05-proves/                 # Pla de qualitat i banc de proves (RA2)
-│       ├── evidencies_finals.md  # 48 captures reals (09/12)
-│       ├── test_plan.md
-│       └── img/                   # Captures de les proves (mvp-* i s2-*)
-└── src/                           # Fitxers de configuració reals desplegats (v3)
-    ├── docker-compose.yml         # Serveis del servidor DMZ S-NCC (xarxes frontend_net i backend_net)
-    ├── .env.example               # Plantilla de variables (contrasenyes i token de Cloudflare)
-    ├── .gitignore                 # .env, clau privada i dades
-    ├── dns/config/
-    │   ├── named.conf             # Configuració de BIND9
-    │   └── db.bchecker.cat        # Zona bchecker.cat (www, r, r-ncc)
-    ├── router/                    # Router R-NCC
-    │   ├── iptables-rules.sh      # Firewall
-    │   ├── iptables-rules.service # Càrrega del firewall en arrencar
-    │   ├── dhcpd.conf             # Servidor DHCP
-    │   └── 50-cloud-init.yaml     # Netplan
-    ├── servidor/
-    │   └── 50-cloud-init.yaml     # Netplan del servidor DMZ
-    └── sprint1/                   # Fitxers del Sprint 1 (perfils, app de consulta, inicialització de MySQL)
+│   └── 07-proves/
+│       ├── evidencies_finals.md
+│       ├── pla_de_proves.md
+│       └── img/                       # Captures: sprint1/, sprint2/ i final/
+└── src/                               # Fitxers de configuració
+    ├── router/                        # Router R-NCC
+    │   ├── iptables-rules.sh          # Firewall
+    │   ├── iptables-rules.service     # Càrrega del firewall en arrencar
+    │   ├── dhcpd.conf                 # Servidor DHCP
+    │   └── netplan/50-cloud-init.yaml
+    ├── servidor/                      # Servidor DMZ S-NCC (= /home/isard/proyecto-p00)
+    │   ├── docker-compose.yml         # Els 6 contenidors i les xarxes frontend_net / backend_net
+    │   ├── .env.example               # Plantilla de contrasenyes i token (el .env no es puja)
+    │   ├── dns/config/                # named.conf i zona bchecker.cat
+    │   └── netplan/50-cloud-init.yaml
+    └── sprint1/                       # Fitxers del Sprint 1 (perfils, app de consulta, inicialització de MySQL)
 ```
-
-> ⏳ El codi del panell web (`app/`) i l'script `bbdd/init.sql` funcionen al servidor però no s'han pujat al repositori. Vegeu [estat_final.md §3.5](docs/00-gestio/estat_final.md#35-codi-de-laplicació-web-i-de-la-bbdd).
 
 ---
 

@@ -1,6 +1,6 @@
 # 📸 Evidències finals (09/12)
 
-> Captures reals de terminal i de navegador de la configuració i el funcionament de la infraestructura, fetes el 09/12 per l'equip. Són la prova del que es descriu a [desplegament_sprint2.md](../02-admin/desplegament_sprint2.md).
+> Captures reals de terminal i de navegador de la configuració i el funcionament de la infraestructura, fetes el 09/12 per l'equip. Són la prova del que es descriu a [02_router_i_servidor.md](../04-desplegament/02_router_i_servidor.md).
 >
 > Les sortides de text completes són a la carpeta de documentació del Drive de l'equip. Les contrasenyes i el token de Cloudflare no surten a cap captura.
 
@@ -28,7 +28,7 @@
 | Web HTTP/HTTPS, connexió a MySQL i Portainer | ✅ | [S14](#web-i-bbdd) · [Web](#4-aplicació-web) |
 | FTP amb `bchecker` | ✅ | [S16](#ftp) |
 | El firewall del router bloqueja des de fora | ✅ | [A01](#router-vist-des-de-la-xarxa-de-gestió) |
-| **Enllaç de la DMZ entre router i servidor** | ❌ | [R14](#diagnòstic-de-la-dmz) · [S20](#diagnòstic-de-la-dmz-1) |
+| Enllaç de la DMZ entre router i servidor | ❌ a les captures · ✅ arreglat després | [R14](#diagnòstic-de-la-dmz) · [S20](#diagnòstic-de-la-dmz-1) |
 | Cloudflare Tunnel | ❌ Sense Internet | [S19](#cloudflare-tunnel) |
 | Serveis accessibles per la targeta de gestió (sense firewall) | ⚠️ | [A02](#servidor-vist-des-de-la-xarxa-de-gestió) |
 
@@ -178,7 +178,7 @@ Els 6 contenidors en marxa. MySQL sense ports publicats.
 
 #### docker-compose.yml (1/4)
 
-El fitxer és a [`src/docker-compose.yml`](../../src/docker-compose.yml).
+El fitxer és a [`src/servidor/docker-compose.yml`](../../src/servidor/docker-compose.yml).
 
 ![docker-compose.yml (1/4)](img/final/s08_compose_1.png)
 

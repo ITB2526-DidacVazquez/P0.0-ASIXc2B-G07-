@@ -81,7 +81,7 @@ git remote set-url origin git@github.com:ITB2526-DidacVazquez/P0.0-ASIXc2B-G07-.
 | :--- | :--- | :--- |
 | `git clone` | Descarrega el repositori per primer cop | `git clone git@github.com:ITB2526-DidacVazquez/P0.0-ASIXc2B-G07-.git` |
 | `git status` | Mostra els canvis pendents | `git status` |
-| `git add` | Afegeix canvis a l'àrea de preparació (*staging*) | `git add docs/02-admin/serveis.md` · `git add .` |
+| `git add` | Afegeix canvis a l'àrea de preparació (*staging*) | `git add docs/04-desplegament/serveis.md` · `git add .` |
 | `git commit -m` | Desa els canvis preparats amb un missatge | `git commit -m "docs: afegir configuració DNS"` |
 | `git push` | Puja els commits locals a GitHub | `git push origin main` |
 | `git pull` | Baixa i integra els canvis de GitHub | `git pull origin main` |

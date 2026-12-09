@@ -4,7 +4,7 @@
 >
 > - Arquitectura actual (v3): [arquitectura.md](../arquitectura.md)
 > - Per què vam canviar: [evolucio_arquitectura.md](../evolucio_arquitectura.md)
-> - MVP del Sprint 1 (v1, tot en una sola VM): [guia del MVP](../MVP_sprint1_infraestructura-config.md)
+> - MVP del Sprint 1 (v1, tot en una sola VM): [guia del MVP](../../04-desplegament/01_mvp_sprint1.md)
 
 ## Índex
 
@@ -23,7 +23,7 @@
 
 Disseny fet amb **Cisco Packet Tracer**:
 
-![Mapa de xarxa](../../img/arquitectura_xarxa_v2.png)
+![Mapa de xarxa](../img/arquitectura_xarxa_v2.png)
 
 Versió esquemàtica (inclou la xarxa de la BBDD, que proposem a la [secció 7.4](#74-la-base-de-dades-en-una-xarxa-a-part)):
 

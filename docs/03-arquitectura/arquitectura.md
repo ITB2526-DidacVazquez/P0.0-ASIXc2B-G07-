@@ -4,7 +4,7 @@
 >
 > - Com hem arribat fins aquí (v1 → v2 → v3): [evolucio_arquitectura.md](evolucio_arquitectura.md)
 > - Disseny anterior (v2, Sprint 1): [historic/arquitectura_v2_sprint1.md](historic/arquitectura_v2_sprint1.md)
-> - Configuració desplegada: [desplegament_sprint2.md](desplegament_sprint2.md)
+> - Configuració desplegada: [02_router_i_servidor.md](../04-desplegament/02_router_i_servidor.md)
 
 ## Índex
 
@@ -22,9 +22,9 @@
 
 ## 1. Mapa de xarxa
 
-![Mapa de xarxa v3](../img/arquitectura_xarxa_v3.png)
+![Mapa de xarxa v3](img/arquitectura_xarxa_v3.png)
 
-> Font editable: [`arquitectura_xarxa_v3.svg`](../img/arquitectura_xarxa_v3.svg). Versió detallada, amb les xarxes Docker i les regles del firewall: [`arquitectura_xarxa_v3_detall.png`](../img/arquitectura_xarxa_v3_detall.png). El diagrama anterior (v2) es conserva a [`arquitectura_xarxa_v2.png`](../img/arquitectura_xarxa_v2.png).
+> Font editable: [`arquitectura_xarxa_v3.svg`](img/arquitectura_xarxa_v3.svg). Versió detallada, amb les xarxes Docker i les regles del firewall: [`arquitectura_xarxa_v3_detall.png`](img/arquitectura_xarxa_v3_detall.png). El diagrama anterior (v2) es conserva a [`arquitectura_xarxa_v2.png`](img/arquitectura_xarxa_v2.png).
 
 <details>
 <summary>Versió esquemàtica (Mermaid)</summary>
@@ -131,7 +131,7 @@ Servidor DNS: `D-NCC` (`172.29.88.10`).
 
 ## 6. Fluxos de trànsit permesos
 
-Firewall `iptables` a `R-NCC` (script `/etc/iptables-rules.sh`, carregat en arrencar), amb **política per defecte DROP**: tot el que no està permès explícitament es bloqueja. Detall a [desplegament_sprint2.md §2.4](desplegament_sprint2.md#24-firewall-definitiu-2511).
+Firewall `iptables` a `R-NCC` (script `/etc/iptables-rules.sh`, carregat en arrencar), amb **política per defecte DROP**: tot el que no està permès explícitament es bloqueja. Detall a [02_router_i_servidor.md §2.4](../04-desplegament/02_router_i_servidor.md#24-firewall-definitiu-2511).
 
 **Trànsit que travessa el router (`FORWARD`):**
 
@@ -309,19 +309,19 @@ Indicacions per a Packet Tracer:
 - **Elimineu respecte a la v2:** `Switch-BBD`, `Docker-B-NCC` i `Dockers-Intranet`.
 - **Router:** feu servir les IPs `172.29.88.233` i `172.29.99.233` (no `.1`).
 - **Cloudflare:** un segon núvol amb una línia **discontínua** des del servidor, indicant que és una connexió de **sortida**.
-- Deseu la captura com a `docs/img/arquitectura_xarxa_v3_packettracer.png` i el fitxer `.pkt` a `docs/img/`.
+- Deseu la captura com a `docs/03-arquitectura/img/arquitectura_xarxa_v3_packettracer.png` i el fitxer `.pkt` a `docs/03-arquitectura/img/`.
 
 ## 9. Pendents
 
-Fet a 25/11: hostname `R-NCC`, regles de sortida a Internet, firewall permanent, registres DNS `R` i `R-NCC`, DNS del servidor al Netplan, HTTPS persistent, Portainer per HTTPS i eliminació de `root@%` a MySQL. Detall a [desplegament_sprint2.md](desplegament_sprint2.md#1-estat-general).
+Fet a 25/11: hostname `R-NCC`, regles de sortida a Internet, firewall permanent, registres DNS `R` i `R-NCC`, DNS del servidor al Netplan, HTTPS persistent, Portainer per HTTPS i eliminació de `root@%` a MySQL. Detall a [02_router_i_servidor.md](../04-desplegament/02_router_i_servidor.md#1-estat-general).
 
 | # | Pendent | Per què importa |
 | :-: | :--- | :--- |
-| 1 | 🔴 **Connectar les targetes `enp2s0` del router i del servidor a la mateixa xarxa DMZ d'IsardVDI** | Ara no es veuen entre elles: no hi ha trànsit real entre la Intranet i els serveis de la DMZ |
-| 2 | Proves des dels clients (web, DNS, FTP) quan funcioni l'enllaç | Demostrar que el firewall i els serveis funcionen de punta a punta |
-| 3 | Publicar els ports de Docker només a `172.29.88.10` | Evitar que s'hi arribi per la targeta de gestió sense passar pel router (§7.11). Es farà quan funcioni l'enllaç de la DMZ |
-| 4 | Usuari **`bchecker`** a Portainer | L'enunciat demana `bchecker` a totes les aplicacions |
+| 1 | ✅ ~~Connectar les targetes `enp2s0` del router i del servidor a la mateixa xarxa DMZ~~ | Resolt per l'equip (falta la captura) |
+| 2 | Proves des dels clients (web, DNS, FTP) | Demostrar que el firewall i els serveis funcionen de punta a punta |
+| 3 | Publicar els ports de Docker només a `172.29.88.10` | Evitar que s'hi arribi per la targeta de gestió sense passar pel router (§7.11). Ja es pot fer: l'enllaç de la DMZ funciona |
+| 4 | ✅ ~~Usuari `bchecker` a Portainer~~ | Resolt per l'equip (falta la captura) |
 | 5 | Ruta del túnel de Cloudflare | El token ja és correcte, però el laboratori no té Internet |
 | 5b | Domini del DHCP: `asix.local` → `bchecker.cat` | Els clients reben el sufix `asix.local`, però la zona DNS és `bchecker.cat`: els noms curts (`r`, `r-ncc`) no es resoldrien |
-| 6 | **Monitor de xarxa** | L'enunciat el demana i no està desplegat ([com s'hauria fet](../00-gestio/estat_final.md#34-monitor-de-xarxa)) |
+| 6 | **Monitor de xarxa** | L'enunciat el demana i no està desplegat ([com s'hauria fet](../01-gestio/estat_final.md#34-monitor-de-xarxa)) |
 | 7 | *(Opcional)* Diagrama de la v3 també a Packet Tracer | Vegeu §8 |

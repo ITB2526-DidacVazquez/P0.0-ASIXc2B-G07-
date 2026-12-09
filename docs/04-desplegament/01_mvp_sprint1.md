@@ -4,7 +4,7 @@
 > **Repositori:** `P0.0-ASIXc2B-G07`
 > **Responsable:** Dídac Vázquez (Coordinador Git i Administrador de Xarxa)
 
-> ℹ️ Aquesta guia descriu el **MVP del Sprint 1**, amb tots els serveis en una sola VM. L'arquitectura actual (v3: router separat i un servidor DMZ amb Docker) i la justificació de les decisions són a [arquitectura.md](arquitectura.md); el desplegament dels Sprints 2-3 és a [desplegament_sprint2.md](desplegament_sprint2.md). Els fitxers de configuració actuals (amb les correccions de seguretat) són a la carpeta [`src/`](../../src/) i es documenten a [serveis.md](serveis.md#01-desplegament-amb-docker-compose).
+> ℹ️ Aquesta guia descriu el **MVP del Sprint 1**, amb tots els serveis en una sola VM. L'arquitectura actual (v3: router separat i un servidor DMZ amb Docker) i la justificació de les decisions són a [arquitectura.md](../03-arquitectura/arquitectura.md); el desplegament dels Sprints 2-3 és a [02_router_i_servidor.md](02_router_i_servidor.md). Els fitxers de configuració actuals (amb les correccions de seguretat) són a la carpeta [`src/`](../../src/) i es documenten a [03_serveis.md](03_serveis.md#01-desplegament-amb-docker-compose).
 
 Aquest document detalla, pas a pas, la creació de les màquines virtuals a **IsardVDI**, la configuració de les interfícies de xarxa, l'enrutament i la posada en marxa dels serveis en contenidors Docker del **MVP del Sprint 1**.
 
@@ -32,7 +32,7 @@ En aquesta fase MVP, la **VM Router / Servidor (`R-NCC` / `S-NCC`)** fa de route
 
 ### Taula d'adreçament IP (MVP)
 
-> Aquestes són les adreces del MVP. Les de l'arquitectura actual (v3: router a `.88.233` i `.99.233`, servidor DMZ a `.88.10`) són a [arquitectura.md](arquitectura.md#4-taula-dadreçament-ip).
+> Aquestes són les adreces del MVP. Les de l'arquitectura actual (v3: router a `.88.233` i `.99.233`, servidor DMZ a `.88.10`) són a [arquitectura.md](../03-arquitectura/arquitectura.md#4-taula-dadreçament-ip).
 
 | Equip / Rol | Interfície | Xarxa | Adreça IP | Gateway | DNS |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -170,7 +170,7 @@ Per a les proves es van fer servir **dos clients Linux** (un per membre de l'equ
 
 | `Client-Lin` (`.11`) | `Client-Lin 2` (`.13`) |
 | :-: | :-: |
-| ![Netplan del client .11](../05-proves/img/mvp-lin2-netplan.png) | ![Netplan del client .13](../05-proves/img/mvp-lin-netplan.png) |
+| ![Netplan del client .11](../07-proves/img/sprint1/mvp-lin2-netplan.png) | ![Netplan del client .13](../07-proves/img/sprint1/mvp-lin-netplan.png) |
 
 ### 3.3 Client Windows (`Client-Win`)
 
@@ -197,7 +197,7 @@ Els serveis es van desplegar a la VM Router / Servidor (`172.29.88.10`) amb Dock
 | Base de dades (MySQL 8.0) | `B-NCC` | `mysql:8.0` | `3306` |
 | FTP (Alpine FTP) | `F-NCC` | `delfer/alpine-ftp-server:latest` | `21`, `21000-21010` (passiu) |
 
-> ℹ️ Aquesta secció recull la configuració **tal com es va desplegar al Sprint 1**. Després es va millorar (càrrega del CSV, registres `R` i `R-NCC`, perfils per servidor, usuari de només lectura per a la web...). La versió actual és la de la carpeta [`src/`](../../src/), documentada a [serveis.md](serveis.md#01-desplegament-amb-docker-compose).
+> ℹ️ Aquesta secció recull la configuració **tal com es va desplegar al Sprint 1**. Després es va millorar (càrrega del CSV, registres `R` i `R-NCC`, perfils per servidor, usuari de només lectura per a la web...). La versió actual és la de la carpeta [`src/`](../../src/), documentada a [03_serveis.md](03_serveis.md#01-desplegament-amb-docker-compose).
 
 ### 4.0 Instal·lació de Docker
 
@@ -323,7 +323,7 @@ CREATE TABLE IF NOT EXISTS usuari_test (
 INSERT INTO usuari_test (nom) VALUES ('Administrador BChecker');
 ```
 
-> La càrrega del CSV d'equipaments d'educació es fa a la versió actual de `src/` ([serveis.md §4](serveis.md#4-base-de-dades-b-ncc)).
+> La càrrega del CSV d'equipaments d'educació es fa a la versió actual de `src/` ([03_serveis.md §4](03_serveis.md#4-base-de-dades-b-ncc)).
 
 ### 4.4 DNS: zona `asix.local`
 
@@ -343,7 +343,7 @@ ns      IN      A       172.29.88.10
 s-ncc   IN      A       172.29.88.10
 ```
 
-> Els registres `R` i `R-NCC` que exigeix l'enunciat s'afegeixen a la versió actual ([serveis.md §6](serveis.md#6-dns-d-ncc)).
+> Els registres `R` i `R-NCC` que exigeix l'enunciat s'afegeixen a la versió actual ([03_serveis.md §6](03_serveis.md#6-dns-d-ncc)).
 
 ### 4.5 Posada en marxa
 
@@ -376,14 +376,14 @@ Proves fetes el 26/10 un cop desplegada la pila del Sprint 1, des del servidor i
 
 `docker ps` a la VM Router / Servidor: els quatre contenidors (`W-NCC`, `B-NCC`, `F-NCC`, `D-NCC`) en estat `Up`.
 
-![docker ps al servidor](../05-proves/img/mvp-servidor-docker-ps.png)
+![docker ps al servidor](../07-proves/img/sprint1/mvp-servidor-docker-ps.png)
 
 Fitxer `docker-compose.yml` desplegat (les contrasenyes venen del `.env`):
 
 <details>
 <summary>Veure la captura</summary>
 
-![docker-compose.yml al servidor](../05-proves/img/mvp-servidor-docker-compose.png)
+![docker-compose.yml al servidor](../07-proves/img/sprint1/mvp-servidor-docker-compose.png)
 
 </details>
 
@@ -391,27 +391,27 @@ Fitxer `docker-compose.yml` desplegat (les contrasenyes venen del `.env`):
 
 `dig @127.0.0.1 s-ncc.asix.local` des del servidor: respon amb el registre A `172.29.88.10`.
 
-![dig al servidor](../05-proves/img/mvp-servidor-dig.png)
+![dig al servidor](../07-proves/img/sprint1/mvp-servidor-dig.png)
 
 ### 5.3 Client Linux
 
 `ping` al router (`172.29.99.233`) i al servidor de la DMZ (`172.29.88.10`): 0 % de pèrdua. El client arriba a la DMZ passant pel router.
 
-![ping des del client Linux](../05-proves/img/mvp-lin-ping.png)
+![ping des del client Linux](../07-proves/img/sprint1/mvp-lin-ping.png)
 
 Accés a la web `http://172.29.88.10` amb Firefox: la pàgina confirma la connexió a MySQL amb l'usuari `bchecker`.
 
-![web des del client Linux](../05-proves/img/mvp-lin-web.png)
+![web des del client Linux](../07-proves/img/sprint1/mvp-lin-web.png)
 
 ### 5.4 Client Windows
 
 `ping 172.29.88.10`: 0 % de pèrdua.
 
-![ping des del client Windows](../05-proves/img/mvp-win-ping.png)
+![ping des del client Windows](../07-proves/img/sprint1/mvp-win-ping.png)
 
 Accés a la web `http://172.29.88.10`:
 
-![web des del client Windows](../05-proves/img/mvp-win-web.png)
+![web des del client Windows](../07-proves/img/sprint1/mvp-win-web.png)
 
 ### 5.5 Resum
 
@@ -475,14 +475,14 @@ Revisió del que va quedar pendent al final del Sprint 1 i on s'ha resolt:
 - [x] Mode passiu de l'FTP (`ADDRESS`) i carpeta FTP separada de la web → [§4.2](#42-fitxer-docker-composeyml-del-sprint-1)
 - [x] Volums per a persistència (MySQL, web, FTP)
 - [x] Excloure `.env` i les dades de MySQL de Git (`.gitignore`)
-- [x] Completar `docs/05-proves/test_plan.md`
-- [x] Carregar el CSV d'equipaments d'educació → versió actual de [`src/`](../../src/) ([serveis.md §4](serveis.md#4-base-de-dades-b-ncc))
-- [x] Registres DNS `R` i `R-NCC` → [serveis.md §6](serveis.md#6-dns-d-ncc)
-- [x] No exposar MySQL a tota la xarxa → `DB_BIND_IP` a la versió actual ([serveis.md §4.5](serveis.md#45-persistència-i-port))
-- [x] Un sol `docker-compose.yml` per al MVP i l'arquitectura final (perfils) → [serveis.md §0.1](serveis.md#01-desplegament-amb-docker-compose)
+- [x] Completar `docs/07-proves/pla_de_proves.md`
+- [x] Carregar el CSV d'equipaments d'educació → versió actual de [`src/`](../../src/) ([03_serveis.md §4](03_serveis.md#4-base-de-dades-b-ncc))
+- [x] Registres DNS `R` i `R-NCC` → [03_serveis.md §6](03_serveis.md#6-dns-d-ncc)
+- [x] No exposar MySQL a tota la xarxa → `DB_BIND_IP` a la versió actual ([03_serveis.md §4.5](03_serveis.md#45-persistència-i-port))
+- [x] Un sol `docker-compose.yml` per al MVP i l'arquitectura final (perfils) → [03_serveis.md §0.1](03_serveis.md#01-desplegament-amb-docker-compose)
 - [ ] Fer persistent el *IP forwarding* (`/etc/sysctl.d/99-ipforward.conf`, vegeu [§3.1](#31-vm-router--servidor))
 - [ ] Configurar NAT (`MASQUERADE` per `enp1s0`) per donar Internet als clients
-- [x] Desplegar l'arquitectura definitiva: finalment, router + un servidor DMZ (v3) en lloc de tres servidors. Vegeu [evolucio_arquitectura.md](evolucio_arquitectura.md) i [desplegament_sprint2.md](desplegament_sprint2.md)
-- [x] Afegir les captures de les proves a `docs/05-proves/img/` → [§5](#5-proves-realitzades)
+- [x] Desplegar l'arquitectura definitiva: finalment, router + un servidor DMZ (v3) en lloc de tres servidors. Vegeu [evolucio_arquitectura.md](../03-arquitectura/evolucio_arquitectura.md) i [02_router_i_servidor.md](02_router_i_servidor.md)
+- [x] Afegir les captures de les proves a `docs/07-proves/img/` → [§5](#5-proves-realitzades)
 - [ ] Captures de les proves de DNS des d'un client i de l'FTP
 - [ ] Corregir els permisos dels fitxers de Netplan dels clients (`chmod 600`)
