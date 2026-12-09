@@ -1,8 +1,8 @@
-; Zona asix.local (arquitectura final)
+; Zona asix.local (arquitectura v3)
 ; Cada vegada que es modifica aquest fitxer cal INCREMENTAR el serial.
 $TTL 86400
 @       IN  SOA d-ncc.asix.local. admin.asix.local. (
-            2025102601 ; serial (AAAAMMDDnn)
+            2026120901 ; serial (AAAAMMDDnn)
             3600       ; refresh
             1800       ; retry
             604800     ; expire
@@ -10,17 +10,16 @@ $TTL 86400
         IN  NS  d-ncc.asix.local.
 
 ; Router (exigit per l'enunciat: R i R-NCC)
-r       IN  A   172.29.99.1
-r-ncc   IN  A   172.29.99.1
+r       IN  A   172.29.99.233
+r-ncc   IN  A   172.29.99.233
 
-; DMZ
+; Servidor DMZ S-NCC: tots els serveis són contenidors en aquesta IP
+s-ncc   IN  A   172.29.88.10
 w-ncc   IN  A   172.29.88.10
 f-ncc   IN  A   172.29.88.10
+d-ncc   IN  A   172.29.88.10
+p-ncc   IN  A   172.29.88.10
 www     IN  CNAME w-ncc
 
-; Intranet
-d-ncc   IN  A   172.29.99.10
-monitor IN  A   172.29.99.10
-
-; Base de dades (xarxa aïllada, només accessible des de la DMZ)
-b-ncc   IN  A   172.29.89.10
+; B-NCC (MySQL) no té registre: és a la xarxa interna de Docker (backend_net)
+; i només la web hi pot accedir pel nom del servei.

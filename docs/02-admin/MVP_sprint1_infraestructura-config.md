@@ -4,7 +4,7 @@
 > **Repositori:** `P0.0-ASIXc2B-G07`
 > **Responsable:** Dídac Vázquez (Coordinador Git i Administrador de Xarxa)
 
-> ℹ️ Aquesta guia descriu el **MVP del Sprint 1**, amb tots els serveis en una sola VM. L'arquitectura final (serveis repartits en DMZ, Intranet i xarxa de BBDD) i la justificació de les decisions són a [arquitectura.md](arquitectura.md). Els fitxers de configuració actuals (amb les correccions de seguretat) són a la carpeta [`src/`](../../src/) i es documenten a [serveis.md](serveis.md#01-desplegament-amb-docker-compose).
+> ℹ️ Aquesta guia descriu el **MVP del Sprint 1**, amb tots els serveis en una sola VM. L'arquitectura actual (v3: router separat i un servidor DMZ amb Docker) i la justificació de les decisions són a [arquitectura.md](arquitectura.md); el desplegament dels Sprints 2-3 és a [desplegament_sprint2.md](desplegament_sprint2.md). Els fitxers de configuració actuals (amb les correccions de seguretat) són a la carpeta [`src/`](../../src/) i es documenten a [serveis.md](serveis.md#01-desplegament-amb-docker-compose).
 
 Aquest document detalla, pas a pas, la creació de les màquines virtuals a **IsardVDI**, la configuració de les interfícies de xarxa, l'enrutament i la posada en marxa dels serveis en contenidors Docker del **MVP del Sprint 1**.
 
@@ -32,7 +32,7 @@ En aquesta fase MVP, la **VM Router / Servidor (`R-NCC` / `S-NCC`)** fa de route
 
 ### Taula d'adreçament IP (MVP)
 
-> Aquestes són les adreces del MVP. Les de l'arquitectura final (router a `.99.1`, DNS a `.99.10`...) són a [arquitectura.md](arquitectura.md#4-taula-dadreçament-ip).
+> Aquestes són les adreces del MVP. Les de l'arquitectura actual (v3: router a `.88.233` i `.99.233`, servidor DMZ a `.88.10`) són a [arquitectura.md](arquitectura.md#4-taula-dadreçament-ip).
 
 | Equip / Rol | Interfície | Xarxa | Adreça IP | Gateway | DNS |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -482,7 +482,7 @@ Revisió del que va quedar pendent al final del Sprint 1 i on s'ha resolt:
 - [x] Un sol `docker-compose.yml` per al MVP i l'arquitectura final (perfils) → [serveis.md §0.1](serveis.md#01-desplegament-amb-docker-compose)
 - [ ] Fer persistent el *IP forwarding* (`/etc/sysctl.d/99-ipforward.conf`, vegeu [§3.1](#31-vm-router--servidor))
 - [ ] Configurar NAT (`MASQUERADE` per `enp1s0`) per donar Internet als clients
-- [ ] Desplegar l'arquitectura final repartida en tres servidors ([arquitectura.md](arquitectura.md))
+- [x] Desplegar l'arquitectura definitiva: finalment, router + un servidor DMZ (v3) en lloc de tres servidors. Vegeu [evolucio_arquitectura.md](evolucio_arquitectura.md) i [desplegament_sprint2.md](desplegament_sprint2.md)
 - [x] Afegir les captures de les proves a `docs/05-proves/img/` → [§5](#5-proves-realitzades)
 - [ ] Captures de les proves de DNS des d'un client i de l'FTP
 - [ ] Corregir els permisos dels fitxers de Netplan dels clients (`chmod 600`)

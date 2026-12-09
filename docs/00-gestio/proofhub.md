@@ -9,7 +9,7 @@
 2. [Com fem servir el ProofHub](#2-com-fem-servir-el-proofhub)
 3. [Rols de l'equip](#3-rols-de-lequip)
 4. [Sprint 1](#4-sprint-1)
-5. [Sprint 2](#5-sprint-2)
+5. [Sprint 2 (i 3)](#5-sprint-2-i-3)
 6. [Sprint 3](#6-sprint-3)
 
 ---
@@ -113,53 +113,90 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 
 ---
 
-## 5. Sprint 2
+## 5. Sprint 2 (i 3)
 
-**Objectiu:** DNS, DHCP i proves de connectivitat. Són les tasques que ja tenim a la columna *Sprint Backlog*.
+> ℹ️ **Els Sprints 2 i 3 s'han treballat alhora.** En canviar l'arquitectura (vegeu [evolució de l'arquitectura](../02-admin/evolucio_arquitectura.md)), moltes tasques del Sprint 3 (firewall, NAT, DHCP, HTTPS...) depenien directament de les del Sprint 2, i era més pràctic fer-les juntes. Per això el tauler mostra un sol sprint amb les tasques de tots dos.
 
-| Tasca (ProofHub) | Responsable | Estat final |
-| :--- | :--- | :-: |
-| Crear plantilla VM Linux base amb usuari `bchecker` *(ve del Sprint 1)* | | |
-| Desplegar VM del servidor DNS | | |
-| Instal·lar i configurar bind9 (*forwarders*) | | |
-| Crear zona DNS: `R-NCC` i `R` apunten al router | | |
-| Provar resolució DNS des d'un client | | |
-| Configurar servidor DHCP a la Intranet (al router `R-NCC`) | | |
-| Proves de connectivitat de xarxa | | |
-| Documentar xarxa en Markdown | | |
+**Objectiu:** router `R-NCC` amb DHCP, NAT i firewall; servidor DMZ amb tots els serveis en Docker; BBDD amb el CSV carregat; DNS; documentació.
 
-| Inici del sprint | Final del sprint |
+### Tasques del sprint
+
+| Tasca (ProofHub) | Estat final | On està documentada |
+| :--- | :-: | :--- |
+| Desplegar VM router `R-NCC` amb 3 interfícies | ✅ | [Desplegament §2.1](../02-admin/desplegament_sprint2.md#21-interfícies-i-enrutament) |
+| Activar IP forwarding i NAT (masquerade) al router | ✅ | [Desplegament §2.3](../02-admin/desplegament_sprint2.md#23-firewall) |
+| Configurar servidor DHCP a la Intranet (al router `R-NCC`) | ✅ | [Desplegament §2.2](../02-admin/desplegament_sprint2.md#22-servidor-dhcp) |
+| Firewall bàsic entre zones (`iptables`) | ✅ | [Desplegament §2.3](../02-admin/desplegament_sprint2.md#23-firewall) |
+| Proves de connectivitat de xarxa | ✅ | [Desplegament §5](../02-admin/desplegament_sprint2.md#5-verificacions) |
+| Documentar xarxa en Markdown | ✅ | [arquitectura.md](../02-admin/arquitectura.md) |
+| Desplegar el servidor DNS | ✅ | Contenidor `D-NCC` |
+| Instal·lar i configurar bind9 (*forwarders*) | ✅ | [serveis.md §6](../02-admin/serveis.md#6-dns-d-ncc) |
+| Crear zona DNS: `R-NCC` i `R` apunten al router | ✅ | [arquitectura.md §5](../02-admin/arquitectura.md#5-noms-dns) |
+| Provar resolució DNS des d'un client | ✅ | [Desplegament §5](../02-admin/desplegament_sprint2.md#5-verificacions) |
+| Documentar DNS i flux de control de versions Git | ✅ | [git_workflow.md](../02-admin/git_workflow.md) |
+| Desplegar el servidor BBDD (`B-NCC`) | ✅ | Contenidor `B-NCC` |
+| Crear taula(es) segons l'estructura del CSV | ✅ | [serveis.md §4](../02-admin/serveis.md#4-base-de-dades-b-ncc) |
+| Carregar el CSV a MySQL | ✅ | 2.711 files ([Desplegament §3.3](../02-admin/desplegament_sprint2.md#33-docker-compose-i-segmentació-de-xarxes)) |
+| Verificar la càrrega de dades | ✅ | [Desplegament §5](../02-admin/desplegament_sprint2.md#5-verificacions) |
+| Documentar BBDD i pujar scripts SQL al repo | ✅ | [`src/bbdd/`](../../src/bbdd/) |
+
+> Algunes tasques es van crear quan el pla era la v2 (per exemple "Desplegar VM B-NCC" o "Desplegar VM del servidor DNS"). Amb la v3 s'han fet com a **contenidors** al servidor DMZ en lloc de VMs separades.
+
+**Tasques que continuen al backlog** (seguretat extra i millores):
+
+| Tasca | Columna |
+| :--- | :--- |
+| Implementar honeypot a la DMZ (Cowrie) | *Product Backlog* |
+| SSH amb port knocking (`knockd`) | *Product Backlog* |
+| Proves de seguretat (`nmap` i atac al honeypot) | *Product Backlog* |
+| Connexió amb DNS i domini públic | *Product Backlog* |
+| Documentar millores de xarxa i seguretat | *Product Backlog* |
+| Instal·lar monitor de xarxes | *Sprint Backlog* |
+| Hardening bàsic SSH | *Sprint Backlog* |
+| Proves de l'app i de l'FTP des dels clients | *Sprint Backlog* |
+
+### Fotos del tauler
+
+**Inici del sprint:** 8 tasques a *Sprint Tasks*, 4 a *Doing* i 8 a *Sprint Done* (les del Sprint 1).
+
+| *Product Backlog* → *Doing* | *Test* → *Sprint Done* |
 | :-: | :-: |
-| ![Sprint 2 inici](img/sprint2-inici.png) | ![Sprint 2 final](img/sprint2-final.png) |
+| ![Sprint 2 · inici (1)](img/sprint2-inici-1.png) | ![Sprint 2 · inici (2)](img/sprint2-inici-2.png) |
+
+**Seguiment:** el sprint avança i les tasques passen a *Sprint Done*.
+
+| 11 fetes | 18 fetes | 22 fetes |
+| :-: | :-: | :-: |
+| ![Sprint 2 · seguiment (1)](img/sprint2-seguiment-1.png) | ![Sprint 2 · seguiment (2)](img/sprint2-seguiment-2.png) | ![Sprint 2 · seguiment (3)](img/sprint2-seguiment-3.png) |
+
+**Final del sprint:** **24 tasques a *Sprint Done*** i totes les columnes intermèdies (*Sprint Tasks*, *Doing*, *Test* i *Waiting for Integration*) buides.
+
+![Sprint 2 · final](img/sprint2-final.png)
 
 **Retrospectiva:**
 
 - ✅ Ha anat bé:
 - ⚠️ A millorar:
-- 🔧 Incidències:
+- 🔧 Incidències: la VM del router es va aturar; en separar les xarxes de Docker alguns serveis van deixar de respondre; l'HTTPS no estava configurat; el token de Cloudflare no és vàlid. Detall a [desplegament_sprint2.md §6](../02-admin/desplegament_sprint2.md#6-incidències).
 
 ---
 
 ## 6. Sprint 3
 
-**Objectiu:** FTP, SSH, Git, aplicació web, proves i lliurament. Previsió amb tasques del *Product Backlog*:
+El Sprint 3 s'ha fusionat amb el Sprint 2 (vegeu la [nota de la secció 5](#5-sprint-2-i-3)).
 
-| Tasca (ProofHub) | Responsable | Estat final |
-| :--- | :--- | :-: |
-| Desplegar VM FTP `F-NCC` amb vsftpd | | |
-| Proves FTP des de clients Windows i Linux | | |
-| Hardening bàsic SSH | | |
-| Clau pública/privada servidor → GitHub | | |
-| Procés de pujada a producció amb Git | | |
-| Documentar SSH i FTP | | |
-| Completar arbre de documentació Markdown | | |
+**Què queda per tancar el projecte:**
 
-| Inici del sprint | Final del sprint |
+| Tasca | Prioritat |
+| :--- | :-: |
+| Recuperar la VM del router i afegir les regles de sortida a Internet | 🔴 |
+| Hostname `R-NCC` | 🔴 |
+| Monitor de xarxa (requisit de l'enunciat) | 🔴 |
+| Captures pendents ([llista](../02-admin/desplegament_sprint2.md#8-captures-pendents)) | 🔴 |
+| Usuari `bchecker` a Portainer | 🟡 |
+| Token i rutes de Cloudflare | 🟡 |
+| Hardening SSH, port knocking i honeypot | 🟢 |
+
+| Inici | Final |
 | :-: | :-: |
-| ![Sprint 3 inici](img/sprint3-inici.png) | ![Sprint 3 final](img/sprint3-final.png) |
-
-**Retrospectiva:**
-
-- ✅ Ha anat bé:
-- ⚠️ A millorar:
-- 🔧 Incidències:
+| *(pendent)* `img/sprint3-inici.png` | *(pendent)* `img/sprint3-final.png` |

@@ -4,6 +4,8 @@
 > Fitxers de configuració: carpeta [`src/`](../../src/) ([com es despleguen](#01-desplegament-amb-docker-compose)).
 > Prerequisit: xarxa i Docker configurats segons [MVP_sprint1_infraestructura-config.md](MVP_sprint1_infraestructura-config.md).
 > On va cada servei i per què: [arquitectura.md](arquitectura.md).
+>
+> ℹ️ **Arquitectura v3 (Sprints 2-3):** tots els serveis són al servidor DMZ `S-NCC`, i el DHCP, el NAT i el firewall al router `R-NCC`. La configuració realment desplegada (xarxes `frontend_net`/`backend_net`, HTTPS, Portainer, Cloudflare) és a [desplegament_sprint2.md](desplegament_sprint2.md). Els fitxers de `src/` i els perfils d'aquesta guia són els del Sprint 1, i continuen sent vàlids com a base de configuració de cada servei.
 
 ## Índex
 
@@ -23,20 +25,22 @@
 
 ## 0. Estat dels serveis
 
-| Servei | Hostname | Servidor | IP | Port(s) | Estat |
+Estat a l'arquitectura v3 (detall a [desplegament_sprint2.md](desplegament_sprint2.md#1-estat-general)):
+
+| Servei | Hostname | Màquina | IP | Port(s) | Estat |
 | :--- | :--- | :--- | :--- | :--- | :-: |
-| SSH | — | Tots els servidors | — | 22/tcp | ⏳ |
-| Web | `W-NCC` | `Dockers-DMZ` | `172.29.88.10` | 80, 443/tcp | ✅ (MVP) |
-| FTP | `F-NCC` | `Dockers-DMZ` | `172.29.88.10` | 21, 21000-21010/tcp | ✅ (MVP) |
-| BBDD | `B-NCC` | `Docker-B-NCC` | `172.29.89.10` | 3306/tcp | ✅ (MVP, sense dades) |
-| DNS | `D-NCC` | `Dockers-Intranet` | `172.29.99.10` | 53/tcp+udp | ✅ (MVP, sense zona) |
-| Monitor | — | `Dockers-Intranet` | `172.29.99.10` | 3001/tcp | ⏳ |
-| DHCP | `R-NCC` | Router | `172.29.99.1` | 67/udp | ⏳ |
-| NAT | `R-NCC` | Router | — | — | ⏳ |
+| Web (HTTP i HTTPS) | `W-NCC` | `S-NCC` | `172.29.88.10` | 80, 443/tcp | ✅ |
+| FTP | `F-NCC` | `S-NCC` | `172.29.88.10` | 21, 21000-21010/tcp | ✅ |
+| BBDD (CSV carregat) | `B-NCC` | `S-NCC` | Xarxa interna `backend_net` | Cap port publicat | ✅ |
+| DNS | `D-NCC` | `S-NCC` | `172.29.88.10` | 53/tcp+udp | ✅ |
+| Portainer | `P-NCC` | `S-NCC` | `172.29.88.10` | 9000/tcp | ✅ |
+| Cloudflare Tunnel | `C-NCC` | `S-NCC` | — | Cap (sortint) | ❌ Token no vàlid |
+| DHCP | `R-NCC` | Router | `172.29.99.233` | 67/udp | ✅ |
+| NAT i firewall | `R-NCC` | Router | — | — | ⚠️ Falta la sortida a Internet |
+| SSH | — | Router i servidor | — | 22/tcp | ✅ |
+| Monitor de xarxa | — | — | — | — | ⏳ |
 
-> Al MVP del Sprint 1 tots els contenidors eren a la mateixa VM (`172.29.88.10`). Amb l'arquitectura final es reparteixen en tres servidors.
-
-✅ desplegat · ⏳ pendent
+✅ desplegat · ⚠️ parcial · ❌ amb errors · ⏳ pendent
 
 ### 0.1 Desplegament amb Docker Compose
 
@@ -137,11 +141,13 @@ sudo systemctl restart ssh
 ### 2.2 Connexió des dels clients
 
 ```bash
-ssh bchecker@172.29.88.10         # Dockers-DMZ (Web/FTP)
-ssh bchecker@172.29.99.10         # Dockers-Intranet (DNS/Monitor)
+ssh bchecker@172.29.99.233        # Router R-NCC (des de la Intranet)
+```
 
-# La BBDD no és accessible des de la Intranet: s'hi entra passant pel servidor de la DMZ
-ssh -J bchecker@172.29.88.10 bchecker@172.29.89.10
+A la v3, el firewall del router només permet SSH **cap al mateix router** des de la Intranet. El servidor DMZ `S-NCC` s'administra per la seva targeta de gestió d'IsardVDI (`enp1s0`), i la BBDD des del mateix servidor:
+
+```bash
+docker exec -it B-NCC mysql -ubchecker -p
 ```
 
 Des de Windows 10/11 es pot fer igual des de PowerShell (el client OpenSSH ve instal·lat).
@@ -248,52 +254,47 @@ sudo docker exec -it B-NCC mysql -ubchecker -pbchecker121 --default-character-se
 
 ## 5. DHCP
 
-El servidor DHCP s'executa al router `R-NCC` i reparteix adreces a la **Intranet** (`enp3s0`). Els servidors tenen IP fixa per sota de `.100`, fora del rang dinàmic. La configuració equivalent per a Packet Tracer és a [arquitectura.md](arquitectura.md#8-configuració-del-router-a-packet-tracer).
+El servidor DHCP és **`isc-dhcp-server`** al router `R-NCC` i reparteix adreces a la **Intranet** (`enp3s0`), del `.100` al `.200`. La configuració completa i les captures són a [desplegament_sprint2.md §2.2](desplegament_sprint2.md#22-servidor-dhcp).
 
 ```bash
-sudo apt install -y kea-dhcp4-server
+sudo apt install -y isc-dhcp-server
 ```
 
-Fitxer `/etc/kea/kea-dhcp4.conf`:
+`/etc/default/isc-dhcp-server`:
 
-```json
-{
-  "Dhcp4": {
-    "interfaces-config": { "interfaces": [ "enp3s0" ] },
-    "lease-database": { "type": "memfile", "persist": true,
-                        "name": "/var/lib/kea/kea-leases4.csv" },
-    "valid-lifetime": 86400,
-    "subnet4": [
-      {
-        "id": 1,
-        "subnet": "172.29.99.0/24",
-        "pools": [ { "pool": "172.29.99.100 - 172.29.99.200" } ],
-        "option-data": [
-          { "name": "routers",             "data": "172.29.99.1" },
-          { "name": "domain-name-servers", "data": "172.29.99.10" },
-          { "name": "domain-name",         "data": "asix.local" }
-        ]
-      }
-    ]
-  }
+```bash
+INTERFACESv4="enp3s0"
+```
+
+`/etc/dhcp/dhcpd.conf`:
+
+```text
+subnet 172.29.99.0 netmask 255.255.255.0 {
+  range 172.29.99.100 172.29.99.200;
+  option routers 172.29.99.233;
+  option domain-name-servers 172.29.88.10, 8.8.8.8;
+  option domain-name "asix.local";
+  default-lease-time 600;
+  max-lease-time 7200;
 }
 ```
 
 ```bash
-sudo kea-dhcp4 -t /etc/kea/kea-dhcp4.conf     # valida la sintaxi
-sudo systemctl enable --now kea-dhcp4-server
-sudo systemctl status kea-dhcp4-server
+sudo systemctl enable --now isc-dhcp-server
+sudo systemctl status isc-dhcp-server
 ```
 
-Comprovació des d'un client configurat en DHCP:
+Comprovació des d'un client:
 
 ```bash
-sudo dhclient -v enp2s0     # o: ip a  (ha de rebre una IP entre .100 i .200)
+sudo dhclient -v enp1s0     # Linux: ha de rebre una IP entre .100 i .200
 ```
 
 ```powershell
 ipconfig /release; ipconfig /renew   # Windows
 ```
+
+> Al disseny v2 es preveia Kea (`kea-dhcp4-server`). Finalment vam fer servir `isc-dhcp-server`, que era l'opció de la tasca del ProofHub i té una configuració en un fitxer de text simple, fàcil d'entendre i de documentar.
 
 ---
 
@@ -321,9 +322,9 @@ sudo docker run --rm -v $PWD/dns/config:/etc/bind:ro -v $PWD/dns/zones:/var/lib/
 Comprovació:
 
 ```bash
-dig @172.29.99.10 r.asix.local +short       # 172.29.99.1
-dig @172.29.99.10 r-ncc.asix.local +short   # 172.29.99.1
-nslookup r-ncc.asix.local 172.29.99.10      # també funciona a Windows
+dig @172.29.88.10 r.asix.local +short       # 172.29.99.233
+dig @172.29.88.10 r-ncc.asix.local +short   # 172.29.99.233
+nslookup r-ncc.asix.local 172.29.88.10      # també funciona a Windows
 ```
 
 > Si el contenidor no arrenca per *"address already in use"*, és `systemd-resolved` ocupant el port 53. Vegeu la solució a la [guia del MVP](MVP_sprint1_infraestructura-config.md#46-port-53-ocupat-a-ubuntu).
@@ -361,10 +362,10 @@ cp config.example.php config.php
 nano config.php
 ```
 
-| Camp | MVP | Arquitectura final |
-| :--- | :--- | :--- |
-| `host` | `db` (nom del servei a Docker Compose) | `172.29.89.10` (B-NCC per la xarxa aïllada) |
-| `password` | El mateix valor que `WEBAPP_PASSWORD` del `.env` | El mateix |
+| Camp | MVP | Disseny v2 | v3 (actual) |
+| :--- | :--- | :--- | :--- |
+| `host` | `db` (nom del servei a Docker Compose) | `172.29.89.10` (B-NCC per la xarxa aïllada) | Nom del servei MySQL al `docker-compose.yml` (per la xarxa `backend_net`) |
+| `password` | El mateix valor que `WEBAPP_PASSWORD` del `.env` | El mateix | El mateix |
 
 Accés: <http://w-ncc.asix.local> o <http://172.29.88.10>.
 
@@ -372,19 +373,21 @@ Accés: <http://w-ncc.asix.local> o <http://172.29.88.10>.
 
 ## 9. Monitor de xarxa
 
+> ⏳ **Pendent a la v3.** El monitor encara no està desplegat. Portainer (`P-NCC`) mostra l'estat dels contenidors, però no vigila la xarxa ni els equips, i l'enunciat demana un monitor de xarxa. La proposta d'Uptime Kuma d'aquesta secció continua sent vàlida, ara com a contenidor al servidor `S-NCC`.
+
 **Uptime Kuma** (servei `monitor` del perfil `intranet`) vigila l'estat de tots els serveis (ping, HTTP, DNS, ports TCP) des d'una interfície web. Les seves dades es guarden a `src/monitor/data/`.
 
-El monitor s'executa a `Dockers-Intranet`, perquè des de la Intranet pot vigilar totes les xarxes.
+Al disseny v2 el monitor anava a `Dockers-Intranet`. A la v3 aniria al servidor `S-NCC` (`172.29.88.10:3001`), i caldria obrir el port 3001 al firewall del router si s'hi ha d'accedir des de la Intranet.
 
-1. Obre <http://172.29.99.10:3001>.
+1. Obre <http://172.29.88.10:3001>.
 2. Crea l'usuari administrador **`bchecker` / `bchecker121`**.
 3. Afegeix els monitors:
 
 | Monitor | Tipus | Destí |
 | :--- | :--- | :--- |
-| Router | Ping | `172.29.99.1` |
+| Router | Ping | `172.29.88.233` |
 | Web | HTTP(s) | `http://172.29.88.10` |
-| DNS | DNS | `r-ncc.asix.local` @ `172.29.99.10` |
+| DNS | DNS | `r-ncc.<domini>` @ `172.29.88.10` |
 | BBDD (indirecte) | HTTP(s) – paraula clau | `http://172.29.88.10`, paraula `equipaments a la base de dades` (si la web mostra dades, la BBDD respon) |
 | FTP | TCP Port | `172.29.88.10:21` |
 | SSH | TCP Port | `172.29.88.10:22` |
@@ -394,6 +397,8 @@ El monitor s'executa a `Dockers-Intranet`, perquè des de la Intranet pot vigila
 ---
 
 ## 10. NAT (sortida a Internet)
+
+> ℹ️ A la v3, el NAT i el firewall són a l'script `/etc/iptables-rules.sh` del router. Vegeu [desplegament_sprint2.md §2.3](desplegament_sprint2.md#23-firewall) i les regles de sortida a Internet pendents a [§2.4](desplegament_sprint2.md#24-regles-pendents-sortida-a-internet).
 
 Perquè els clients de la Intranet surtin a Internet a través de la xarxa NAT (`enp1s0`):
 
