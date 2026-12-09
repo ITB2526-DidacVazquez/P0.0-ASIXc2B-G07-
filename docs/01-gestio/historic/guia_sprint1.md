@@ -1,5 +1,9 @@
 # 🧭 Guia per tancar el Sprint 1
 
+<!-- nav-top -->
+> 🏠 [Inici](../../../README.md) · 📚 [Documentació](../../README.md) · 📅 [Gestió](../README.md)
+<!-- /nav-top -->
+
 > Llista de comprovació per tenir el **Sprint 1 al 100 %** segons el que demana el professor.
 > Prioritat: **l'ús de les eines i la dinàmica de treball en grup**, més que l'execució.
 >
@@ -213,3 +217,9 @@ Obriu el repositori a GitHub, **des del README**, i comproveu:
 - [ ] Al ProofHub, el tauler coincideix amb el que diu [proofhub.md](../proofhub.md).
 - [ ] **No hi ha contrasenyes** al repositori (excepte `bchecker121`, que és la de l'enunciat). Comproveu-ho amb la cerca de GitHub: `password`, `clau`, `token`.
 - [ ] No hi ha fitxers de prova ni brossa a l'arrel del repositori.
+
+<!-- nav-bottom -->
+---
+
+⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../../README.md)
+<!-- /nav-bottom -->

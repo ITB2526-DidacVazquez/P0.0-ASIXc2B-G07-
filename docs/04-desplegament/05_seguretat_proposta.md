@@ -1,5 +1,10 @@
 # 🛡️ Millores de seguretat: proposta (no implementada)
 
+<!-- nav-top -->
+> 🏠 [Inici](../../README.md) · 📚 [Documentació](../README.md) · ⚙️ [Desplegament](README.md)  
+> ⬅️ [Control de versions i pujades a producció](04_git.md) · [Manual d'usuari i configuració de clients](../05-clients/manual_usuari.md) ➡️
+<!-- /nav-top -->
+
 > 📐 **Aquest document és una proposta.** Per falta de temps, **no s'ha implementat** a la infraestructura. Explica com ho faríem, per què i com ho comprovaríem, adaptat a la nostra arquitectura v3 ([arquitectura.md](../03-arquitectura/arquitectura.md)).
 >
 > Si en algun moment s'implementa, cal afegir les captures i canviar l'estat d'aquesta pàgina.
@@ -225,3 +230,9 @@ Si hi hagués temps, ho faríem en aquest ordre, de més a menys útil:
 2. **Fail2ban**: poca configuració i protegeix contra atacs reals per força bruta.
 3. **Port knocking**: millora el router, però cal anar amb compte de no quedar-se sense accés.
 4. **Honeypot**: és el més complex i el que més manteniment necessita.
+
+<!-- nav-bottom -->
+---
+
+⬅️ [Control de versions i pujades a producció](04_git.md) · [Manual d'usuari i configuració de clients](../05-clients/manual_usuari.md) ➡️ · ⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../README.md)
+<!-- /nav-bottom -->

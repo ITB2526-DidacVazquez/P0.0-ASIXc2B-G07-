@@ -1,5 +1,10 @@
 # 📋 Estudi previ i justificació tecnològica
 
+<!-- nav-top -->
+> 🏠 [Inici](../../README.md) · 📚 [Documentació](../README.md) · 🔍 [Anàlisi](README.md)  
+> ⬅️ [Gestió del projecte (ProofHub)](../01-gestio/proofhub.md) · [Arquitectura de la infraestructura (v3)](../03-arquitectura/arquitectura.md) ➡️
+<!-- /nav-top -->
+
 > **Projecte:** P0.0 – Desplegament d'infraestructura
 > **Grup:** `P0.0-ASIXc2B-G07`
 > **Durada:** 6 setmanes (data de lliurament: **18/11**)
@@ -103,3 +108,9 @@ Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../01-gestio/
 | `S-` | Servidor DMZ | `S-NCC` |
 | `P-` | Portainer | `P-NCC` |
 | `C-` | Cloudflare Tunnel | `C-NCC` |
+
+<!-- nav-bottom -->
+---
+
+⬅️ [Gestió del projecte (ProofHub)](../01-gestio/proofhub.md) · [Arquitectura de la infraestructura (v3)](../03-arquitectura/arquitectura.md) ➡️ · ⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../README.md)
+<!-- /nav-bottom -->

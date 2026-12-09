@@ -1,5 +1,10 @@
 # 🌿 Control de versions i pujades a producció
 
+<!-- nav-top -->
+> 🏠 [Inici](../../README.md) · 📚 [Documentació](../README.md) · ⚙️ [Desplegament](README.md)  
+> ⬅️ [Guia de serveis](03_serveis.md) · [Millores de seguretat: proposta (no implementada)](05_seguretat_proposta.md) ➡️
+<!-- /nav-top -->
+
 > Procediment Git de l'equip: autenticació per clau SSH, ordres bàsiques, convencions i desplegament a producció.
 
 ## Índex
@@ -176,3 +181,9 @@ id_*
 | `No user exists for uid ...` | L'usuari de la sessió (LDAP de l'escola) no existeix a `/etc/passwd`, i `ssh` no troba el seu `HOME` | Treballa amb un usuari local del servidor (`isard` o `bchecker`) o, temporalment, amb HTTPS + *Personal Access Token* |
 | `! [rejected] main -> main (fetch first)` | Hi ha commits a GitHub que no tens en local | `git pull origin main`, resol conflictes i torna a fer `push` |
 | `CONFLICT (content)` | Dues persones han modificat les mateixes línies | Edita el fitxer, tria el contingut correcte, `git add` i `git commit` |
+
+<!-- nav-bottom -->
+---
+
+⬅️ [Guia de serveis](03_serveis.md) · [Millores de seguretat: proposta (no implementada)](05_seguretat_proposta.md) ➡️ · ⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../README.md)
+<!-- /nav-bottom -->

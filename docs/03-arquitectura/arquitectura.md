@@ -1,5 +1,10 @@
 # 🗺️ Arquitectura de la infraestructura (v3)
 
+<!-- nav-top -->
+> 🏠 [Inici](../../README.md) · 📚 [Documentació](../README.md) · 🗺️ [Arquitectura](README.md)  
+> ⬅️ [Estudi previ i justificació tecnològica](../02-analisi/estudi_previ.md) · [Evolució de l'arquitectura](evolucio_arquitectura.md) ➡️
+<!-- /nav-top -->
+
 > Mapa de xarxa, adreçament IP, rol de cada equip i **justificació de les decisions** de l'arquitectura actual.
 >
 > - Com hem arribat fins aquí (v1 → v2 → v3): [evolucio_arquitectura.md](evolucio_arquitectura.md)
@@ -325,3 +330,9 @@ Fet a 25/11: hostname `R-NCC`, regles de sortida a Internet, firewall permanent,
 | 5b | Domini del DHCP: `asix.local` → `bchecker.cat` | Els clients reben el sufix `asix.local`, però la zona DNS és `bchecker.cat`: els noms curts (`r`, `r-ncc`) no es resoldrien |
 | 6 | **Monitor de xarxa** | L'enunciat el demana i no està desplegat ([com s'hauria fet](../01-gestio/estat_final.md#34-monitor-de-xarxa)) |
 | 7 | *(Opcional)* Diagrama de la v3 també a Packet Tracer | Vegeu §8 |
+
+<!-- nav-bottom -->
+---
+
+⬅️ [Estudi previ i justificació tecnològica](../02-analisi/estudi_previ.md) · [Evolució de l'arquitectura](evolucio_arquitectura.md) ➡️ · ⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../README.md)
+<!-- /nav-bottom -->

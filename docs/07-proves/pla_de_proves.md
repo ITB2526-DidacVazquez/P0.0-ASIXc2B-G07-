@@ -1,5 +1,10 @@
 # ✅ Pla de proves
 
+<!-- nav-top -->
+> 🏠 [Inici](../../README.md) · 📚 [Documentació](../README.md) · ✅ [Proves](README.md)  
+> ⬅️ [Pla de prevenció de riscos laborals i tècnics](../06-riscos/pla_riscos.md) · [Evidències finals (09/12)](evidencies_finals.md) ➡️
+<!-- /nav-top -->
+
 > Banc de proves per validar cada capa de la infraestructura. Cada prova té l'ordre exacta, el resultat esperat i una columna per anotar el resultat obtingut.
 >
 > Les proves són per a l'**arquitectura v3** (router `R-NCC` + servidor DMZ `S-NCC`). Evidències del Sprint 2-3: [02_router_i_servidor.md §5](../04-desplegament/02_router_i_servidor.md#5-verificacions).
@@ -148,3 +153,9 @@
 | 18/11 – 23/11 | 2-3 | Proves del router i del servidor DMZ ([desplegament §5](../04-desplegament/02_router_i_servidor.md#5-verificacions)) | 10 | 1 | Equip | DHCP, firewall, web HTTP/HTTPS, DNS, FTP, Portainer i BBDD correctes. Cloudflare amb token no vàlid. Pendents: sortida a Internet i DNS `R`/`R-NCC` |
 | 25/11 | 2-3 | Router i servidor després de les correccions ([desplegament §5](../04-desplegament/02_router_i_servidor.md#5-verificacions)) | 10 | 1 | Equip | Hostname `R-NCC`, firewall permanent, DNS `R`/`R-NCC`, HTTPS persistent, Portainer HTTPS i `root@%` eliminat. Pendent: enllaç de la DMZ i proves des dels clients |
 | 09/12 | 3 | Proves finals del router, del servidor i des de la xarxa de gestió ([evidències finals](evidencies_finals.md)) | 11 | 2 | Equip | Tot correcte al router i al servidor. KO: enllaç de la DMZ i Cloudflare (sense Internet). Pendent: proves des dels clients |
+
+<!-- nav-bottom -->
+---
+
+⬅️ [Pla de prevenció de riscos laborals i tècnics](../06-riscos/pla_riscos.md) · [Evidències finals (09/12)](evidencies_finals.md) ➡️ · ⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../README.md)
+<!-- /nav-bottom -->

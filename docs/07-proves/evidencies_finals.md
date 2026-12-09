@@ -1,5 +1,10 @@
 # 📸 Evidències finals (09/12)
 
+<!-- nav-top -->
+> 🏠 [Inici](../../README.md) · 📚 [Documentació](../README.md) · ✅ [Proves](README.md)  
+> ⬅️ [Pla de proves](pla_de_proves.md)
+<!-- /nav-top -->
+
 > Captures reals de terminal i de navegador de la configuració i el funcionament de la infraestructura, fetes el 09/12 per l'equip. Són la prova del que es descriu a [02_router_i_servidor.md](../04-desplegament/02_router_i_servidor.md).
 >
 > Les sortides de text completes són a la carpeta de documentació del Drive de l'equip. Les contrasenyes i el token de Cloudflare no surten a cap captura.
@@ -320,3 +325,8 @@ HTTP, HTTPS i Portainer responen `200`.
 
 ![Web des de la xarxa de gestió](img/final/a03_http_des_de_gestio.png)
 
+<!-- nav-bottom -->
+---
+
+⬅️ [Pla de proves](pla_de_proves.md) · ⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../README.md)
+<!-- /nav-bottom -->

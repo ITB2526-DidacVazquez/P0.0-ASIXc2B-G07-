@@ -1,5 +1,10 @@
 # 🛠️ Desplegament dels Sprints 2 i 3 (arquitectura v3)
 
+<!-- nav-top -->
+> 🏠 [Inici](../../README.md) · 📚 [Documentació](../README.md) · ⚙️ [Desplegament](README.md)  
+> ⬅️ [Guia de Desplegament de la Infraestructura i MVP (Sprint 1)](01_mvp_sprint1.md) · [Guia de serveis](03_serveis.md) ➡️
+<!-- /nav-top -->
+
 > Configuració real del router `R-NCC` i del servidor DMZ `S-NCC`, amb les evidències de cada pas.
 > Inclou la feina del Sprint 2 i la del Sprint 3 que ja està documentada (vegeu [proofhub.md](../01-gestio/proofhub.md#5-sprint-2)). Les captures de configuració del Sprint 3 s'afegiran quan l'equip les pugi.
 >
@@ -547,3 +552,9 @@ Les captures de la configuració i el funcionament del router i del servidor (09
 | C5 | Linux | `nc -zv -w 3 172.29.88.10 3306` | Falla (BBDD no accessible) |
 | C6 | Linux | `ssh bchecker@172.29.99.233` | Entra al router |
 | D1 | `S-NCC` | `ping -c 3 -W 2 <IP d'un client>` | Sense resposta (la DMZ no entra a la Intranet) |
+
+<!-- nav-bottom -->
+---
+
+⬅️ [Guia de Desplegament de la Infraestructura i MVP (Sprint 1)](01_mvp_sprint1.md) · [Guia de serveis](03_serveis.md) ➡️ · ⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../README.md)
+<!-- /nav-bottom -->

@@ -1,5 +1,10 @@
 # 🏁 Estat final del projecte i treball no acabat
 
+<!-- nav-top -->
+> 🏠 [Inici](../../README.md) · 📚 [Documentació](../README.md) · 📅 [Gestió](README.md)  
+> [Guia de correcció: on trobar cada criteri de la rúbrica](guia_rubrica.md) ➡️
+<!-- /nav-top -->
+
 > Resum de com queda el projecte a 09/12: què s'ha fet (amb la prova de cada cosa), què no s'ha pogut acabar i **com s'hauria fet**.
 >
 > Aquest document és honest amb el que falta: preferim explicar què no ha donat temps de fer que no pas donar-ho per fet.
@@ -164,3 +169,9 @@ Al ProofHub, les 63 tasques són a *Product Done*, però algunes **no tenen cap 
 - **Què ha anat bé:** l'arquitectura v3 és sòlida i està ben justificada. El router i el servidor estan configurats i documentats amb captures reals, i el firewall, la segmentació de Docker i l'HTTPS van més enllà del que demana l'enunciat.
 - **Què ha anat malament:** hem perdut molt de temps amb problemes de l'entorn (la VM del router aturada, l'enllaç de la DMZ mal connectat, la falta d'Internet). A més, al ProofHub vam marcar tasques com a fetes abans de tenir-ne la prova.
 - **Què faríem diferent:** comprovar la connectivitat de les xarxes d'IsardVDI el primer dia, pujar el codi al repositori a mesura que es fa i no tancar cap tasca sense la seva captura.
+
+<!-- nav-bottom -->
+---
+
+[Guia de correcció: on trobar cada criteri de la rúbrica](guia_rubrica.md) ➡️ · ⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../README.md)
+<!-- /nav-bottom -->

@@ -1,5 +1,10 @@
 # ⚙️ Guia de serveis
 
+<!-- nav-top -->
+> 🏠 [Inici](../../README.md) · 📚 [Documentació](../README.md) · ⚙️ [Desplegament](README.md)  
+> ⬅️ [Desplegament dels Sprints 2 i 3 (arquitectura v3)](02_router_i_servidor.md) · [Control de versions i pujades a producció](04_git.md) ➡️
+<!-- /nav-top -->
+
 > Configuració de cada servei de la infraestructura.
 > Fitxers de configuració: carpeta [`src/sprint1/`](../../src/sprint1/) ([com es despleguen](#01-desplegament-amb-docker-compose)).
 > Prerequisit: xarxa i Docker configurats segons [01_mvp_sprint1.md](01_mvp_sprint1.md).
@@ -424,3 +429,9 @@ Comprovació des de `Client-Lin`:
 ping -c 3 8.8.8.8
 ping -c 3 google.com
 ```
+
+<!-- nav-bottom -->
+---
+
+⬅️ [Desplegament dels Sprints 2 i 3 (arquitectura v3)](02_router_i_servidor.md) · [Control de versions i pujades a producció](04_git.md) ➡️ · ⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../README.md)
+<!-- /nav-bottom -->

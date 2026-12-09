@@ -1,5 +1,10 @@
 # 🔄 Evolució de l'arquitectura
 
+<!-- nav-top -->
+> 🏠 [Inici](../../README.md) · 📚 [Documentació](../README.md) · 🗺️ [Arquitectura](README.md)  
+> ⬅️ [Arquitectura de la infraestructura (v3)](arquitectura.md) · [Guia de Desplegament de la Infraestructura i MVP (Sprint 1)](../04-desplegament/01_mvp_sprint1.md) ➡️
+<!-- /nav-top -->
+
 > Registre de les decisions d'arquitectura que hem pres al llarg del projecte: **què** vam fer a cada versió, **per què** la vam canviar i **què en conservem**.
 > La infraestructura ha anat canviant segons el que hem après i les necessitats reals del projecte. Per això no esborrem les versions anteriors: les guardem i expliquem el canvi.
 
@@ -157,3 +162,9 @@ Detall de la configuració: [02_router_i_servidor.md](../04-desplegament/02_rout
 - **El disseny ideal no sempre és el millor per al projecte:** la v2 era més "professional", però massa pesada per al temps i els recursos que tenim. La v3 manté les mateixes garanties de seguretat amb la meitat de màquines.
 - **Docker no és només per desplegar:** les seves xarxes internes ens permeten aïllar serveis sense afegir màquines.
 - **Documentar els canvis és tan important com fer-los:** el projecte evoluciona amb les nostres necessitats, i aquest registre explica per què és com és.
+
+<!-- nav-bottom -->
+---
+
+⬅️ [Arquitectura de la infraestructura (v3)](arquitectura.md) · [Guia de Desplegament de la Infraestructura i MVP (Sprint 1)](../04-desplegament/01_mvp_sprint1.md) ➡️ · ⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../README.md)
+<!-- /nav-bottom -->
