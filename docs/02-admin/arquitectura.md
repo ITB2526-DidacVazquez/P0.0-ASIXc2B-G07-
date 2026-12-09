@@ -116,7 +116,7 @@ flowchart TB
 | Rang | `172.29.99.100` – `172.29.99.200` |
 | Porta d'enllaç | `172.29.99.233` |
 | DNS | `172.29.88.10`, `8.8.8.8` |
-| Domini | `asix.local` |
+| Domini | `asix.local` ⚠️ (la zona DNS és `bchecker.cat`; vegeu §9) |
 | Durada de la concessió | 600 s (màxim 7200 s) |
 
 ## 5. Noms DNS
@@ -127,7 +127,7 @@ Servidor DNS: `D-NCC` (`172.29.88.10`).
 | :--- | :--- | :-: |
 | `bchecker.cat` | `172.29.88.10` | ✅ Verificat |
 | `www.bchecker.cat` | `172.29.88.10` | ✅ Verificat |
-| `r` · `r-ncc` (zona `asix.local`) | `172.29.99.233` (router) | ✅ Verificat (exigit per l'enunciat) |
+| `r.bchecker.cat` · `r-ncc.bchecker.cat` | `172.29.99.233` (router) | ✅ Verificat (exigit per l'enunciat) |
 
 ## 6. Fluxos de trànsit permesos
 
@@ -321,6 +321,7 @@ Fet a 25/11: hostname `R-NCC`, regles de sortida a Internet, firewall permanent,
 | 2 | Proves des dels clients (web, DNS, FTP) quan funcioni l'enllaç | Demostrar que el firewall i els serveis funcionen de punta a punta |
 | 3 | Publicar els ports de Docker només a `172.29.88.10` | Evitar que s'hi arribi per la targeta de gestió sense passar pel router (§7.11). Es farà quan funcioni l'enllaç de la DMZ |
 | 4 | Usuari **`bchecker`** a Portainer | L'enunciat demana `bchecker` a totes les aplicacions |
-| 5 | Token real del túnel de Cloudflare i les seves rutes | Ara el contenidor es reinicia en bucle |
-| 6 | Documentar el **monitor de xarxa** | Fet al Sprint 3 segons el ProofHub (Netdata o Zabbix lite); falta la configuració i les captures |
+| 5 | Ruta del túnel de Cloudflare | El token ja és correcte, però el laboratori no té Internet |
+| 5b | Domini del DHCP: `asix.local` → `bchecker.cat` | Els clients reben el sufix `asix.local`, però la zona DNS és `bchecker.cat`: els noms curts (`r`, `r-ncc`) no es resoldrien |
+| 6 | **Monitor de xarxa** | L'enunciat el demana i no està desplegat ([com s'hauria fet](../00-gestio/estat_final.md#34-monitor-de-xarxa)) |
 | 7 | *(Opcional)* Diagrama de la v3 també a Packet Tracer | Vegeu §8 |

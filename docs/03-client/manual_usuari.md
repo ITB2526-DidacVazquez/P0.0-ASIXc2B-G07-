@@ -38,7 +38,7 @@ network:
           via: 172.29.99.233
       nameservers:
         addresses: [172.29.88.10]
-        search: [asix.local]
+        search: [bchecker.cat]
 ```
 
 ```bash
@@ -81,15 +81,15 @@ Usuari per a tots els serveis: **`bchecker`** / **`bchecker121`**.
 
 | Servei | Adreça | Linux | Windows |
 | :--- | :--- | :--- | :--- |
-| Aplicació web | `http://w-ncc.asix.local` | Firefox | Edge / Chrome |
-| SSH al servidor web | `w-ncc.asix.local` | `ssh bchecker@w-ncc.asix.local` | `ssh bchecker@w-ncc.asix.local` (PowerShell) o PuTTY |
-| FTP | `ftp://f-ncc.asix.local` | `ftp f-ncc.asix.local` o FileZilla | FileZilla / Explorador de fitxers |
+| Aplicació web | `http://www.bchecker.cat` | Firefox | Edge / Chrome |
+| SSH al servidor web | `www.bchecker.cat` | `ssh bchecker@www.bchecker.cat` | `ssh bchecker@www.bchecker.cat` (PowerShell) o PuTTY |
+| FTP | `ftp://bchecker.cat` | `ftp bchecker.cat` o FileZilla | FileZilla / Explorador de fitxers |
 | Base de dades | No accessible des dels clients (xarxa interna de Docker) | Les dades es consulten a l'aplicació web | — |
 | Portainer (administradors) | `https://172.29.88.10:9443` des del servidor | No accessible des de la Intranet (bloquejat pel firewall) | — |
 
 ### Ús de l'aplicació web
 
-1. Obre `http://w-ncc.asix.local`.
+1. Obre `http://www.bchecker.cat`.
 2. Es mostra el llistat d'**equipaments d'educació de Barcelona** (nom, adreça, districte i contacte).
 3. Escriu part del nom al camp de cerca i prem **Cercar** per filtrar.
 
@@ -97,7 +97,7 @@ Usuari per a tots els serveis: **`bchecker`** / **`bchecker121`**.
 
 | Camp | Valor |
 | :--- | :--- |
-| Servidor | `f-ncc.asix.local` |
+| Servidor | `bchecker.cat` |
 | Usuari | `bchecker` |
 | Contrasenya | `bchecker121` |
 | Port | `21` |
@@ -110,8 +110,8 @@ Usuari per a tots els serveis: **`bchecker`** / **`bchecker121`**.
 | IP rebuda | `ip a show enp1s0` | `ipconfig` | IP de la Intranet |
 | Gateway | `ip route` | `route print` | `default via 172.29.99.233` |
 | Router | `ping -c 3 r` | `ping r` | Respon `172.29.99.233` |
-| DNS | `dig r-ncc.asix.local +short` | `nslookup r-ncc.asix.local` | `172.29.99.233` |
-| Web | `curl -I http://w-ncc.asix.local` | Obrir al navegador | `200 OK` |
+| DNS | `dig r-ncc.bchecker.cat +short` | `nslookup r-ncc.bchecker.cat` | `172.29.99.233` |
+| Web | `curl -I http://www.bchecker.cat` | Obrir al navegador | `200 OK` |
 | Internet | `ping -c 3 8.8.8.8` | `ping 8.8.8.8` | Respon (via NAT) |
 
 ## 5. Problemes freqüents

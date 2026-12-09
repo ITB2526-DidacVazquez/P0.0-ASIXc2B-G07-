@@ -121,7 +121,7 @@ Ja està documentat a la [guia del MVP](../02-admin/MVP_sprint1_infraestructura-
 | :--- | :--- |
 | Docker i Docker Compose | [Guia del MVP §4.0](../02-admin/MVP_sprint1_infraestructura-config.md#40-installació-de-docker) |
 | Git i clau SSH per a GitHub | [Guia del MVP §4.0](../02-admin/MVP_sprint1_infraestructura-config.md#40-installació-de-docker) · [git_workflow.md §2](../02-admin/git_workflow.md#2-autenticació-amb-clau-ssh) |
-| Serveis (Web, BBDD, DNS, FTP, monitor) | [serveis.md](../02-admin/serveis.md) i carpeta [`src/`](../../src/) |
+| Serveis (Web, BBDD, DNS, FTP, monitor) | [serveis.md](../02-admin/serveis.md) i carpeta [`src/sprint1/`](../../src/sprint1/) |
 | Servidor SSH | [serveis.md §2](../02-admin/serveis.md#2-ssh) |
 
 ### 3.3 Què falta

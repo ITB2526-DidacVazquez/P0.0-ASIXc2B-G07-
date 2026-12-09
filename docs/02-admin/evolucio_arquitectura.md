@@ -147,7 +147,7 @@ Detall de la configuració: [desplegament_sprint2.md](desplegament_sprint2.md).
 | **v2** | El diagrama de Packet Tracer, la taula d'adreçament i tota la justificació original | [Arquitectura v2 (històric)](historic/arquitectura_v2_sprint1.md) · [diagrama](../img/arquitectura_xarxa_v2.png) |
 | **v2** | La idea de **la BBDD aïllada**, ara amb xarxes Docker | [arquitectura.md §7.4](arquitectura.md#74-la-base-de-dades-en-una-xarxa-a-part) |
 | **v2** | El **DHCP al router** i el **firewall al router** | [arquitectura.md](arquitectura.md) |
-| **v2** | Els fitxers de configuració de `src/` (perfils, inicialització de MySQL, zona DNS, aplicació PHP) com a base | [serveis.md](serveis.md) · [`src/`](../../src/) |
+| **v2** | Els fitxers de configuració del Sprint 1 (perfils, inicialització de MySQL, zona DNS, aplicació PHP), ara a `src/sprint1/`, com a base | [serveis.md](serveis.md) · [`src/sprint1/`](../../src/sprint1/) |
 
 ---
 

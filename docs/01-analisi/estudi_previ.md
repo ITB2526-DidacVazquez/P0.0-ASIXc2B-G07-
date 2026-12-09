@@ -68,7 +68,7 @@ Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../00-gestio/
 - [ ] Crear l'usuari `bchecker` a tots els sistemes i serveis (falta Portainer)
 - [ ] Configurar SSH (accés al servidor i a GitHub per clau)
 - [ ] Desenvolupar l'aplicació web de consulta
-- [x] Desplegar el monitor de xarxa (Sprint 3, pendent de documentar)
+- [ ] Desplegar el monitor de xarxa (no implementat; vegeu [estat final](../00-gestio/estat_final.md#34-monitor-de-xarxa))
 - [ ] Executar el pla de proves i documentar els resultats
 
 ## 4. Elecció tecnològica
@@ -83,7 +83,7 @@ Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../00-gestio/
 | DNS | **BIND9** | dnsmasq, Unbound | Estàndard de facto, permet zones autoritatives completes |
 | DHCP | **isc-dhcp-server** | Kea, dnsmasq | Servei dedicat, configuració en un fitxer de text simple |
 | FTP | **vsftpd (Alpine FTP)** | ProFTPD | Lleuger i segur, imatge Docker petita |
-| Monitor de xarxa | **Netdata / Zabbix lite** | Nagios, LibreNMS | Interfície web, alertes, fàcil de desplegar amb Docker |
+| Monitor de xarxa | **Uptime Kuma** *(no implementat)* | Nagios, LibreNMS | Interfície web, alertes, fàcil de desplegar amb Docker |
 | Firewall | **iptables** (script al router) | nftables, ufw | Control total de les regles entre xarxes; `ufw` no controla bé el trànsit que travessa el router ni els ports de Docker |
 | Gestió de contenidors | **Portainer CE** | Línia d'ordres, Dockge | Interfície web per veure i gestionar els contenidors |
 | Publicació a Internet | **Cloudflare Tunnel** | Obrir ports al router | Publica la web sense obrir ports d'entrada a la xarxa |

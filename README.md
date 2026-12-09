@@ -21,6 +21,7 @@
 
 | Àrea | Document | Contingut |
 | :--- | :--- | :--- |
+| 🏁 **Estat final** | [**Estat final i treball no acabat**](docs/00-gestio/estat_final.md) | Requisits complerts amb la seva prova, què falta i com s'hauria fet |
 | 📅 Gestió | [Gestió amb ProofHub](docs/00-gestio/proofhub.md) | Dinàmica de treball, tasques i fotos del tauler de cada sprint |
 | 📅 Gestió | [Guia del Sprint 1](docs/00-gestio/guia_sprint1.md) | Llista de comprovació per tancar el Sprint 1 |
 | 🔍 Anàlisi | [Estudi previ](docs/01-analisi/estudi_previ.md) | Requisits, planificació i elecció tecnològica |
@@ -30,10 +31,11 @@
 | ⚙️ Desplegament | [Desplegament Sprints 2-3](docs/02-admin/desplegament_sprint2.md) | Router (DHCP, firewall, NAT) i servidor DMZ (Docker, HTTPS, Portainer, Cloudflare) |
 | ⚙️ Desplegament | [Guia del MVP (Sprint 1)](docs/02-admin/MVP_sprint1_infraestructura-config.md) | VMs a IsardVDI, Netplan, instal·lació de Docker i proves |
 | 🛡️ Seguretat | [Millores de seguretat (proposta)](docs/02-admin/seguretat_proposta.md) | Port knocking, honeypot i proves amb `nmap`: disseny no implementat per falta de temps |
-| ⚙️ Desplegament | [Serveis](docs/02-admin/serveis.md) | Configuració de cada servei i fitxers de `src/` |
+| ⚙️ Desplegament | [Serveis](docs/02-admin/serveis.md) | Configuració de cada servei (fitxers del Sprint 1, a `src/sprint1/`) |
 | ⚙️ Desplegament | [Flux de treball Git](docs/02-admin/git_workflow.md) | Clau SSH, ordres Git i pujada a producció |
 | 💻 Clients | [Manual d'usuari](docs/03-client/manual_usuari.md) | Configuració dels clients i accés als serveis |
 | 🦺 Riscos | [Pla de riscos](docs/04-prl/pla_riscos.md) | PRL, riscos tècnics i còpies de seguretat |
+| ✅ Proves | [**Evidències finals**](docs/05-proves/evidencies_finals.md) | 48 captures reals del router, del servidor i de la web (09/12) |
 | ✅ Proves | [Pla de proves](docs/05-proves/test_plan.md) | Banc de proves i registre d'execució |
 
 ---
@@ -94,6 +96,7 @@ P0.0-ASIXc2B-G07/
 ├── README.md                      # Presentació i índex principal del projecte
 ├── docs/
 │   ├── 00-gestio/                 # Gestió del projecte: ProofHub, sprints i retrospectives
+│   │   ├── estat_final.md        # Estat final i treball no acabat
 │   │   ├── proofhub.md
 │   │   ├── guia_sprint1.md        # Llista de comprovació per tancar el Sprint 1
 │   │   └── img/                   # Fotos del tauler de cada sprint i de les reunions
@@ -115,28 +118,27 @@ P0.0-ASIXc2B-G07/
 │   ├── 04-prl/                    # Pla de Prevenció de Riscos Laborals i Tècnics (RA3)
 │   │   └── pla_riscos.md
 │   └── 05-proves/                 # Pla de qualitat i banc de proves (RA2)
+│       ├── evidencies_finals.md  # 48 captures reals (09/12)
 │       ├── test_plan.md
 │       └── img/                   # Captures de les proves (mvp-* i s2-*)
-└── src/                           # Fitxers de desplegament (vegeu docs/02-admin/serveis.md)
-    ├── docker-compose.yml         # Versió del Sprint 1, amb perfils: dmz, bbdd, intranet
-    ├── .env.example               # Plantilla de variables (contrasenyes, perfils)
-    ├── .gitignore                 # .env, config.php i dades dels contenidors
-    ├── app/
-    │   ├── index.php              # Aplicació de consulta dels equipaments
-    │   └── config.example.php     # Plantilla de connexió a la BBDD
-    ├── bbdd/
-    │   ├── init/                  # 01-esquema.sql, 02-usuaris.sh, 03-carrega.sh
-    │   ├── csv/                   # CSV d'equipaments (es descarrega amb l'script)
-    │   └── data/                  # Dades de MySQL (ignorada per Git)
-    ├── dns/
-    │   ├── config/named.conf      # Configuració de BIND9
-    │   └── zones/db.asix.local    # Zona asix.local (R, R-NCC...)
-    ├── ftp/                       # Carpeta de l'usuari FTP (separada de la web)
-    └── scripts/
-        └── descarregar_csv.sh     # Descarrega i prepara el CSV
+└── src/                           # Fitxers de configuració reals desplegats (v3)
+    ├── docker-compose.yml         # Serveis del servidor DMZ S-NCC (xarxes frontend_net i backend_net)
+    ├── .env.example               # Plantilla de variables (contrasenyes i token de Cloudflare)
+    ├── .gitignore                 # .env, clau privada i dades
+    ├── dns/config/
+    │   ├── named.conf             # Configuració de BIND9
+    │   └── db.bchecker.cat        # Zona bchecker.cat (www, r, r-ncc)
+    ├── router/                    # Router R-NCC
+    │   ├── iptables-rules.sh      # Firewall
+    │   ├── iptables-rules.service # Càrrega del firewall en arrencar
+    │   ├── dhcpd.conf             # Servidor DHCP
+    │   └── 50-cloud-init.yaml     # Netplan
+    ├── servidor/
+    │   └── 50-cloud-init.yaml     # Netplan del servidor DMZ
+    └── sprint1/                   # Fitxers del Sprint 1 (perfils, app de consulta, inicialització de MySQL)
 ```
 
-> ⏳ El `docker-compose.yml` desplegat als Sprints 2-3 (amb `frontend_net`/`backend_net`, Portainer i Cloudflare) encara s'ha de pujar a `src/`, sense contrasenyes. Mentrestant, els seus canvis es documenten a [desplegament_sprint2.md §3.3](docs/02-admin/desplegament_sprint2.md#33-docker-compose-i-segmentació-de-xarxes).
+> ⏳ El codi del panell web (`app/`) i l'script `bbdd/init.sql` funcionen al servidor però no s'han pujat al repositori. Vegeu [estat_final.md §3.5](docs/00-gestio/estat_final.md#35-codi-de-laplicació-web-i-de-la-bbdd).
 
 ---
 

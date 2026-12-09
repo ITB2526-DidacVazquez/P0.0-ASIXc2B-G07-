@@ -50,10 +50,10 @@
 
 | ID | Prova | Ordre | Resultat esperat | Resultat |
 | :-: | :--- | :--- | :--- | :-: |
-| N01 | Resol `R` | `dig @172.29.88.10 r.asix.local +short` | `172.29.99.233` | ✅ |
-| N02 | Resol `R-NCC` | `dig @172.29.88.10 r-ncc.asix.local +short` | `172.29.99.233` | ✅ |
-| N03 | Resol el web | `dig @172.29.88.10 w-ncc.asix.local +short` | `172.29.88.10` | ⏳ |
-| N04 | Resolució des de Windows | `nslookup r-ncc.asix.local` | `172.29.99.233` | ⏳ |
+| N01 | Resol `R` | `dig @172.29.88.10 r.bchecker.cat +short` | `172.29.99.233` | ✅ |
+| N02 | Resol `R-NCC` | `dig @172.29.88.10 r-ncc.bchecker.cat +short` | `172.29.99.233` | ✅ |
+| N03 | Resol el web | `dig @172.29.88.10 www.bchecker.cat +short` | `172.29.88.10` | ⏳ |
+| N04 | Resolució des de Windows | `nslookup r-ncc.bchecker.cat` | `172.29.99.233` | ⏳ |
 | N05 | Reenviament a Internet | `dig @172.29.88.10 google.com +short` | IP pública | ⏳ |
 
 ### 3.3 DHCP
@@ -70,7 +70,7 @@
 | ID | Prova | Ordre | Resultat esperat | Resultat |
 | :-: | :--- | :--- | :--- | :-: |
 | W01 | HTTP per IP | `curl -I http://172.29.88.10` | `HTTP/1.1 200 OK` | ⏳ |
-| W02 | HTTP per nom | `curl -I http://w-ncc.asix.local` | `HTTP/1.1 200 OK` | ⏳ |
+| W02 | HTTP per nom | `curl -I http://www.bchecker.cat` | `HTTP/1.1 200 OK` | ⏳ |
 
 ### 3.5 Base de dades
 
@@ -97,9 +97,9 @@
 
 | ID | Prova | Ordre | Resultat esperat | Resultat |
 | :-: | :--- | :--- | :--- | :-: |
-| S01 | SSH amb contrasenya | `ssh bchecker@r-ncc.asix.local` | Sessió oberta | ⏳ |
-| S02 | SSH per clau | `ssh -i ~/.ssh/id_ed25519 bchecker@r-ncc.asix.local` | Sessió sense demanar contrasenya | ⏳ |
-| S03 | Root bloquejat | `ssh root@r-ncc.asix.local` | `Permission denied` | ⏳ |
+| S01 | SSH amb contrasenya | `ssh bchecker@r-ncc.bchecker.cat` | Sessió oberta | ⏳ |
+| S02 | SSH per clau | `ssh -i ~/.ssh/id_ed25519 bchecker@r-ncc.bchecker.cat` | Sessió sense demanar contrasenya | ⏳ |
+| S03 | Root bloquejat | `ssh root@r-ncc.bchecker.cat` | `Permission denied` | ⏳ |
 
 ### 3.8 Monitor de xarxa
 
@@ -124,7 +124,7 @@
 
 | ID | Prova | Acció | Resultat esperat | Resultat |
 | :-: | :--- | :--- | :--- | :-: |
-| A01 | Càrrega de la pàgina | Obrir `http://w-ncc.asix.local` | Es mostra la taula d'equipaments | ⏳ |
+| A01 | Càrrega de la pàgina | Obrir `http://www.bchecker.cat` | Es mostra la taula d'equipaments | ⏳ |
 | A02 | Cerca | Cercar `Escola` | Només apareixen resultats que contenen el text | ⏳ |
 | A03 | Cerca sense resultats | Cercar `zzzz` | Taula buida, sense errors | ⏳ |
 | A04 | Injecció SQL | Cercar `' OR 1=1 --` | No mostra errors ni dades inesperades | ⏳ |
@@ -147,3 +147,4 @@
 | 26/10 | 1 | Proves del MVP ([guia MVP §5](../02-admin/MVP_sprint1_infraestructura-config.md#5-proves-realitzades)) | 6 | 0 | Equip | Arquitectura MVP (tot en una VM), amb captures. Pendents: FTP i DNS des d'un client |
 | 18/11 – 23/11 | 2-3 | Proves del router i del servidor DMZ ([desplegament §5](../02-admin/desplegament_sprint2.md#5-verificacions)) | 10 | 1 | Equip | DHCP, firewall, web HTTP/HTTPS, DNS, FTP, Portainer i BBDD correctes. Cloudflare amb token no vàlid. Pendents: sortida a Internet i DNS `R`/`R-NCC` |
 | 25/11 | 2-3 | Router i servidor després de les correccions ([desplegament §5](../02-admin/desplegament_sprint2.md#5-verificacions)) | 10 | 1 | Equip | Hostname `R-NCC`, firewall permanent, DNS `R`/`R-NCC`, HTTPS persistent, Portainer HTTPS i `root@%` eliminat. Pendent: enllaç de la DMZ i proves des dels clients |
+| 09/12 | 3 | Proves finals del router, del servidor i des de la xarxa de gestió ([evidències finals](evidencies_finals.md)) | 11 | 2 | Equip | Tot correcte al router i al servidor. KO: enllaç de la DMZ i Cloudflare (sense Internet). Pendent: proves des dels clients |

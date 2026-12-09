@@ -1,12 +1,7 @@
 # Secrets
 .env
-app/config.php
+nginx/ssl/privkey.pem
 
 # Dades que generen els contenidors
-bbdd/data/
-monitor/data/
-ftp/*
-!ftp/.gitkeep
-
-# El CSV es descarrega amb scripts/descarregar_csv.sh
-bbdd/csv/*.csv
+ftp_data/
+bbdd/equipaments.csv
