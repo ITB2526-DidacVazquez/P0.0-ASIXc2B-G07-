@@ -1,5 +1,10 @@
 # 🛠️ Guia de Desplegament de la Infraestructura i MVP (Sprint 1)
 
+<!-- nav-top -->
+> 🏠 [Inici](../../README.md) · 📚 [Documentació](../README.md) · ⚙️ [Desplegament](README.md)  
+> ⬅️ [Evolució de l'arquitectura](../03-arquitectura/evolucio_arquitectura.md) · [Desplegament dels Sprints 2 i 3 (arquitectura v3)](02_router_i_servidor.md) ➡️
+<!-- /nav-top -->
+
 > **Mòdul:** MP14 – Projecte Intermodular ASIX
 > **Repositori:** `P0.0-ASIXc2B-G07`
 > **Responsable:** Dídac Vázquez (Coordinador Git i Administrador de Xarxa)
@@ -486,3 +491,9 @@ Revisió del que va quedar pendent al final del Sprint 1 i on s'ha resolt:
 - [x] Afegir les captures de les proves a `docs/07-proves/img/` → [§5](#5-proves-realitzades)
 - [ ] Captures de les proves de DNS des d'un client i de l'FTP
 - [ ] Corregir els permisos dels fitxers de Netplan dels clients (`chmod 600`)
+
+<!-- nav-bottom -->
+---
+
+⬅️ [Evolució de l'arquitectura](../03-arquitectura/evolucio_arquitectura.md) · [Desplegament dels Sprints 2 i 3 (arquitectura v3)](02_router_i_servidor.md) ➡️ · ⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../README.md)
+<!-- /nav-bottom -->

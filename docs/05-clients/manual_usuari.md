@@ -1,5 +1,10 @@
 # 💻 Manual d'usuari i configuració de clients
 
+<!-- nav-top -->
+> 🏠 [Inici](../../README.md) · 📚 [Documentació](../README.md) · 💻 [Clients](README.md)  
+> ⬅️ [Millores de seguretat: proposta (no implementada)](../04-desplegament/05_seguretat_proposta.md) · [Pla de prevenció de riscos laborals i tècnics](../06-riscos/pla_riscos.md) ➡️
+<!-- /nav-top -->
+
 > Configuració dels dos clients de la Intranet (Linux i Windows) i com accedir a cada servei.
 
 ## Índex
@@ -123,3 +128,9 @@ Usuari per a tots els serveis: **`bchecker`** / **`bchecker121`**.
 | No s'obté IP per DHCP | Servei DHCP aturat a `R-NCC` | `sudo systemctl status isc-dhcp-server` al router |
 | L'FTP connecta però no llista fitxers | Mode actiu bloquejat | Activar el mode **passiu** al client |
 | Windows no respon al `ping` | El tallafoc de Windows bloqueja ICMP | Permetre "Eco ICMPv4" al Windows Defender Firewall |
+
+<!-- nav-bottom -->
+---
+
+⬅️ [Millores de seguretat: proposta (no implementada)](../04-desplegament/05_seguretat_proposta.md) · [Pla de prevenció de riscos laborals i tècnics](../06-riscos/pla_riscos.md) ➡️ · ⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../README.md)
+<!-- /nav-bottom -->

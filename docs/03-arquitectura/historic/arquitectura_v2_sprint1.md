@@ -1,5 +1,9 @@
 # 🗺️ Arquitectura v2 · Disseny del Sprint 1 (històric)
 
+<!-- nav-top -->
+> 🏠 [Inici](../../../README.md) · 📚 [Documentació](../../README.md) · 🗺️ [Arquitectura](../README.md)
+<!-- /nav-top -->
+
 > 🗄️ **Document històric.** Aquest és el disseny d'arquitectura que vam fer al Sprint 1 (tres servidors i la BBDD en una xarxa aïllada). Es conserva **sense canvis** perquè forma part de l'evolució del projecte.
 >
 > - Arquitectura actual (v3): [arquitectura.md](../arquitectura.md)
@@ -238,3 +242,9 @@ Comprovació:
 show ip interface brief
 show ip dhcp binding
 ```
+
+<!-- nav-bottom -->
+---
+
+⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../../README.md)
+<!-- /nav-bottom -->

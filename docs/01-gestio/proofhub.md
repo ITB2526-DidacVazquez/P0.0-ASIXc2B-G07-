@@ -1,5 +1,12 @@
 # 📅 Gestió del projecte (ProofHub)
 
+<!-- nav-top -->
+> 🏠 [Inici](../../README.md) · 📚 [Documentació](../README.md) · 📅 [Gestió](README.md)  
+> ⬅️ [Resum dels sprints](sprints.md) · [Estudi previ i justificació tecnològica](../02-analisi/estudi_previ.md) ➡️
+<!-- /nav-top -->
+
+> 🏃 Resum de cada sprint en una sola pàgina: [sprints.md](sprints.md).
+>
 > Com organitzem la feina en grup: eines, repartiment de tasques i seguiment de cada sprint.
 > Projecte al ProofHub: **`P0.0-ASIXc2B-G07`**
 
@@ -290,3 +297,9 @@ Moltes tasques del ProofHub diuen "FET QUAN: al repo" i esmenten fitxers com `do
 | FTPS i domini públic | — | ❌ Pendent |
 | Monitor de xarxa | — | ❌ Pendent |
 | Script de desplegament | — | ❌ Pendent (a `src/scripts/`) |
+
+<!-- nav-bottom -->
+---
+
+⬅️ [Resum dels sprints](sprints.md) · [Estudi previ i justificació tecnològica](../02-analisi/estudi_previ.md) ➡️ · ⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../README.md)
+<!-- /nav-bottom -->

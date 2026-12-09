@@ -1,5 +1,10 @@
 # 🦺 Pla de prevenció de riscos laborals i tècnics
 
+<!-- nav-top -->
+> 🏠 [Inici](../../README.md) · 📚 [Documentació](../README.md) · 🦺 [Riscos](README.md)  
+> ⬅️ [Manual d'usuari i configuració de clients](../05-clients/manual_usuari.md) · [Pla de proves](../07-proves/pla_de_proves.md) ➡️
+<!-- /nav-top -->
+
 > Riscos associats al treball amb equips informàtics (PRL) i riscos tècnics del projecte, amb les mesures preventives.
 
 ## Índex
@@ -93,3 +98,9 @@ sudo docker exec -i B-NCC mysql -uroot -p barcelona_edu < backup_equipaments_AAA
 4. `sudo docker compose up -d`.
 5. Restaurar la darrera còpia de la BBDD.
 6. Executar el [pla de proves](../07-proves/pla_de_proves.md).
+
+<!-- nav-bottom -->
+---
+
+⬅️ [Manual d'usuari i configuració de clients](../05-clients/manual_usuari.md) · [Pla de proves](../07-proves/pla_de_proves.md) ➡️ · ⬆️ [Tornar a dalt](#índex) · 🏠 [Inici](../../README.md)
+<!-- /nav-bottom -->
