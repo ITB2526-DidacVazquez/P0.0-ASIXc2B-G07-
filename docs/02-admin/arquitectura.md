@@ -43,7 +43,7 @@ flowchart TB
             W["W-NCC · Web :80/:443"]
             F["F-NCC · FTP :21"]
             D["D-NCC · DNS :53"]
-            P["P-NCC · Portainer :9000"]
+            P["P-NCC · Portainer :9443"]
             C["C-NCC · Cloudflare Tunnel"]
         end
         subgraph BACK["backend_net (internal)"]
@@ -94,7 +94,7 @@ flowchart TB
 | `B-NCC` | MySQL 8.0 (BBDD `barcelona_edu`) | `mysql:8.0` | `backend_net` | **Cap** |
 | `F-NCC` | FTP | `delfer/alpine-ftp-server` | `frontend_net` | 21, 21000-21010 |
 | `D-NCC` | DNS (BIND9) | `internetsystemsconsortium/bind9:9.18` | `frontend_net` | 53/tcp, 53/udp |
-| `P-NCC` | Portainer (gestió de contenidors) | `portainer/portainer-ce` | `frontend_net` | 9000 |
+| `P-NCC` | Portainer (gestió de contenidors) | `portainer/portainer-ce` | `frontend_net` | 9443 (HTTPS) |
 | `C-NCC` | Cloudflare Tunnel | `cloudflare/cloudflared` | `frontend_net` | Cap (connexió de sortida) |
 
 ## 4. Taula d'adreçament IP
@@ -127,11 +127,11 @@ Servidor DNS: `D-NCC` (`172.29.88.10`).
 | :--- | :--- | :-: |
 | `bchecker.cat` | `172.29.88.10` | ✅ Verificat |
 | `www.bchecker.cat` | `172.29.88.10` | ✅ Verificat |
-| `r` · `r-ncc` | `172.29.99.233` (router) | ⏳ Exigit per l'enunciat: cal comprovar que hi són a la zona |
+| `r` · `r-ncc` (zona `asix.local`) | `172.29.99.233` (router) | ✅ Verificat (exigit per l'enunciat) |
 
 ## 6. Fluxos de trànsit permesos
 
-Firewall `iptables` a `R-NCC` (script `/etc/iptables-rules.sh`), amb **política per defecte DROP**: tot el que no està permès explícitament es bloqueja.
+Firewall `iptables` a `R-NCC` (script `/etc/iptables-rules.sh`, carregat en arrencar), amb **política per defecte DROP**: tot el que no està permès explícitament es bloqueja. Detall a [desplegament_sprint2.md §2.4](desplegament_sprint2.md#24-firewall-definitiu-2511).
 
 **Trànsit que travessa el router (`FORWARD`):**
 
@@ -141,20 +141,25 @@ Firewall `iptables` a `R-NCC` (script `/etc/iptables-rules.sh`), amb **política
 | Intranet | DMZ | 53/udp, 53/tcp | ✅ | Resolució DNS |
 | Intranet | DMZ | 80, 443/tcp | ✅ | Web (HTTP i HTTPS) |
 | Intranet | DMZ | 21, 21000-21010/tcp | ✅ | FTP (control i mode passiu) |
-| Intranet | Internet | Tots | ⏳ | **Pendent d'afegir la regla** (vegeu §9) |
-| DMZ | Internet | Tots | ⏳ | **Pendent d'afegir la regla** (vegeu §9) |
+| Intranet | Internet | Tots | ✅ | Navegar i actualitzar els equips (per NAT) |
+| DMZ | Internet | Tots | ✅ | Actualitzacions del servidor i túnel de Cloudflare |
 | DMZ | Intranet | Tots | ❌ | Si ataquen un servei, no poden saltar a la Intranet |
-| Intranet | DMZ | 3306 (MySQL), 9000 (Portainer) | ❌ | La BBDD no és accessible; Portainer només s'administra des del servidor |
+| Internet | Intranet / DMZ | Tots | ❌ | Ningú de fora pot entrar a les xarxes internes |
+| Intranet | DMZ | 3306 (MySQL), 9443 (Portainer) | ❌ | La BBDD no és accessible; Portainer només s'administra des del servidor |
 
 **Trànsit cap al mateix router (`INPUT`):**
 
 | Origen | Port | Permès | Per què |
 | :--- | :--- | :-: | :--- |
 | Intranet | 22/tcp (SSH) | ✅ | Administrar el router |
-| Intranet | 67-68/udp (DHCP) | ✅ | Que els clients rebin IP |
+| Xarxa de gestió (`enp1s0`) | 22/tcp (SSH) | ✅ | Administrar el router en remot des d'IsardVDI |
+| Intranet | 67/udp (DHCP) | ✅ | Que els clients rebin IP |
+| Qualsevol | ICMP (ping) | ✅ | Diagnòstic de xarxa |
 | Qualsevol altre | Tots | ❌ | El router no ofereix res més |
 
-**NAT:** `MASQUERADE` per `enp1s0`. Tot el que surt cap a Internet ho fa amb la IP del router.
+**NAT:** només `MASQUERADE` per `enp1s0`. Tot el que surt cap a Internet ho fa amb la IP del router.
+
+> ⚠️ El laboratori d'IsardVDI no dona sortida a Internet, així que les regles de sortida estan preparades però no es poden comprovar contra Internet real.
 
 ## 7. Justificació de les decisions
 
@@ -180,7 +185,7 @@ Abans de decidir la v3 vam comparar quatre maneres de muntar la infraestructura.
 1. **La seguretat la dona el router, no el nombre de servidors.** El que protegeix la Intranet és que tot el trànsit passi per un firewall amb política DROP. Això ho tenen B, C i D per igual. Afegir més servidors no fa la xarxa més segura si les regles del router són les mateixes.
 2. **Menys regles = menys errors.** La D és l'única opció on la DMZ no necessita connectar-se a res de la Intranet. Cada excepció al firewall és un forat que es pot configurar malament; amb la D en tenim zero.
 3. **Defensa en profunditat dins el servidor.** Encara que tots els serveis siguin a la mateixa màquina, cada un és en el seu contenidor, i la BBDD és en una xarxa interna sense sortida. Si ataquen la web, l'atacant no té accés directe a MySQL per la xarxa ni pot sortir de la DMZ.
-4. **Mínim privilegi.** Cada flux permès té un motiu (els ports de cada servei). Tot el que no cal, es bloqueja: el 3306 i el 9000 no són accessibles des de la Intranet.
+4. **Mínim privilegi.** Cada flux permès té un motiu (els ports de cada servei). Tot el que no cal, es bloqueja: el 3306 i el 9443 no són accessibles des de la Intranet.
 5. **Recursos i temps limitats.** Amb sprints de 10 h i VMs que s'aturen, mantenir 4 servidors (opció B) ens deixava sense temps per configurar bé els serveis. La D redueix a la meitat la feina de manteniment sense perdre cap de les garanties anteriors.
 6. **És reproduïble.** Tot el servidor és un `docker-compose.yml`: si la VM es perd, es refà en minuts.
 
@@ -246,7 +251,7 @@ A la v2 el DNS era a la Intranet. Ara és a la DMZ, al servidor `S-NCC`:
 ### 7.8 Portainer per gestionar els contenidors
 
 - Ens permet veure l'estat dels contenidors, els registres (*logs*) i reiniciar serveis des del navegador, sense entrar per SSH.
-- **Risc:** Portainer té accés al `docker.sock`, és a dir, control total del servidor. Per això **no és accessible des de la Intranet** (el firewall no deixa passar el port 9000) i cal protegir-lo amb un usuari i una contrasenya forts.
+- **Risc:** Portainer té accés al `docker.sock`, és a dir, control total del servidor. Per això **no és accessible des de la Intranet** (el firewall no deixa passar el port 9443) i només es publica per HTTPS i cal protegir-lo amb un usuari i una contrasenya forts.
 
 ### 7.9 Cloudflare Tunnel per publicar la web
 
@@ -278,21 +283,19 @@ El diagrama de la [secció 1](#1-mapa-de-xarxa) ja representa la v3. Si el voleu
           ┌──────────────────┴───────────────────┐
           │  R-NCC · Router                       │
           │  Enrutament · NAT · DHCP · Firewall   │
-          │  SSH (només des de la Intranet)       │
+          │  SSH (Intranet i gestió)              │
           └───────┬───────────────────────┬───────┘
      enp2s0 · 172.29.88.233/24     enp3s0 · 172.29.99.233/24
-                  │                       │
-           ┌──────┴──────┐         ┌──────┴────────┐
-           │ Switch-DMZ  │         │Switch-Intranet│
-           └──────┬──────┘         └──┬─────────┬──┘
-                  │                   │         │
-   ┌──────────────┴───────────────┐ PC0 Win  Laptop Linux
+        (xarxa DMZ 172.29.88.0/24)   (xarxa Intranet 172.29.99.0/24)
+                  │                   ┌─────────┴─────────┐
+                  │                   │                   │
+   ┌──────────────┴───────────────┐ Client Win          Client Linux
    │ S-NCC · 172.29.88.10/24       │  DHCP      DHCP
    │ gw 172.29.88.233 · DNS .88.10 │  gw .233 · DNS 172.29.88.10
    │ ─ W-NCC  Web    :80/:443      │
    │ ─ F-NCC  FTP    :21           │
    │ ─ D-NCC  DNS    :53           │
-   │ ─ P-NCC  Portainer :9000      │
+   │ ─ P-NCC  Portainer :9443      │
    │ ─ B-NCC  MySQL (backend_net)  │
    │ ─ C-NCC  Cloudflare Tunnel ───┼ ┈ ┈ ▶ ☁ Cloudflare (sortint)
    └───────────────────────────────┘
@@ -300,7 +303,8 @@ El diagrama de la [secció 1](#1-mapa-de-xarxa) ja representa la v3. Si el voleu
 
 Indicacions per a Packet Tracer:
 
-- **Equips:** router 2911 (`R-NCC`), 2 switches 2960 (`Switch-DMZ` i `Switch-Intranet`), 1 Server-PT (`S-NCC`), 1 PC-PT (Windows) i 1 Laptop-PT (Linux), i el núvol (Cloud-PT) per a Internet.
+- **Equips:** router 2911 (`R-NCC`), 1 Server-PT (`S-NCC`), 1 PC-PT (Windows) i 1 Laptop-PT (Linux), i el núvol (Cloud-PT) per a Internet.
+- **Switches:** al nostre projecte **no n'hi ha**. A IsardVDI cada xarxa (DMZ i Intranet) és una xarxa virtual a la qual es connecten directament les targetes de les VMs. Si a Packet Tracer cal connectar els dos clients a la mateixa xarxa, el switch només serveix per simular aquesta xarxa virtual.
 - **Contenidors:** no existeixen com a equip a Packet Tracer. Poseu-los en una **nota de text** al costat del servidor, com fèieu a la v2.
 - **Elimineu respecte a la v2:** `Switch-BBD`, `Docker-B-NCC` i `Dockers-Intranet`.
 - **Router:** feu servir les IPs `172.29.88.233` i `172.29.99.233` (no `.1`).
@@ -309,14 +313,14 @@ Indicacions per a Packet Tracer:
 
 ## 9. Pendents
 
+Fet a 25/11: hostname `R-NCC`, regles de sortida a Internet, firewall permanent, registres DNS `R` i `R-NCC`, DNS del servidor al Netplan, HTTPS persistent, Portainer per HTTPS i eliminació de `root@%` a MySQL. Detall a [desplegament_sprint2.md](desplegament_sprint2.md#1-estat-general).
+
 | # | Pendent | Per què importa |
 | :-: | :--- | :--- |
-| 1 | Canviar el hostname del router a **`R-NCC`** (ara és `isard-Standard-PC-Q35-ICH9-2009`) | Ho exigeix l'enunciat |
-| 2 | Afegir al firewall les regles **Intranet → Internet** i **DMZ → Internet** | Amb la política DROP, ara mateix els clients no surten a Internet encara que hi hagi NAT |
-| 3 | Fer que el firewall es carregui **en arrencar** el router | Si no, es perd en reiniciar |
-| 4 | Comprovar que el DNS resol **`R`** i **`R-NCC`** | Ho exigeix l'enunciat |
-| 5 | Publicar els ports de Docker només a `172.29.88.10` | Evitar que s'hi arribi per la targeta de gestió sense passar pel router (§7.11) |
-| 6 | Usuari **`bchecker`** a Portainer | L'enunciat demana `bchecker` a totes les aplicacions |
-| 7 | Token real del túnel de Cloudflare i les seves rutes | Ara el contenidor es reinicia en bucle |
-| 8 | Documentar el **monitor de xarxa** | Fet al Sprint 3 segons el ProofHub (Netdata o Zabbix lite); falta la configuració i les captures |
-| 9 | *(Opcional)* Diagrama de la v3 també a Packet Tracer | Vegeu §8 |
+| 1 | 🔴 **Connectar les targetes `enp2s0` del router i del servidor a la mateixa xarxa DMZ d'IsardVDI** | Ara no es veuen entre elles: no hi ha trànsit real entre la Intranet i els serveis de la DMZ |
+| 2 | Proves des dels clients (web, DNS, FTP) quan funcioni l'enllaç | Demostrar que el firewall i els serveis funcionen de punta a punta |
+| 3 | Publicar els ports de Docker només a `172.29.88.10` | Evitar que s'hi arribi per la targeta de gestió sense passar pel router (§7.11). Es farà quan funcioni l'enllaç de la DMZ |
+| 4 | Usuari **`bchecker`** a Portainer | L'enunciat demana `bchecker` a totes les aplicacions |
+| 5 | Token real del túnel de Cloudflare i les seves rutes | Ara el contenidor es reinicia en bucle |
+| 6 | Documentar el **monitor de xarxa** | Fet al Sprint 3 segons el ProofHub (Netdata o Zabbix lite); falta la configuració i les captures |
+| 7 | *(Opcional)* Diagrama de la v3 també a Packet Tracer | Vegeu §8 |

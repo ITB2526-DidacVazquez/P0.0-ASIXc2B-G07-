@@ -50,8 +50,8 @@
 
 | ID | Prova | Ordre | Resultat esperat | Resultat |
 | :-: | :--- | :--- | :--- | :-: |
-| N01 | Resol `R` | `dig @172.29.88.10 r.asix.local +short` | `172.29.99.233` | ⏳ |
-| N02 | Resol `R-NCC` | `dig @172.29.88.10 r-ncc.asix.local +short` | `172.29.99.233` | ⏳ |
+| N01 | Resol `R` | `dig @172.29.88.10 r.asix.local +short` | `172.29.99.233` | ✅ |
+| N02 | Resol `R-NCC` | `dig @172.29.88.10 r-ncc.asix.local +short` | `172.29.99.233` | ✅ |
 | N03 | Resol el web | `dig @172.29.88.10 w-ncc.asix.local +short` | `172.29.88.10` | ⏳ |
 | N04 | Resolució des de Windows | `nslookup r-ncc.asix.local` | `172.29.99.233` | ⏳ |
 | N05 | Reenviament a Internet | `dig @172.29.88.10 google.com +short` | IP pública | ⏳ |
@@ -146,3 +146,4 @@
 | :--- | :-: | :--- | :-: | :-: | :--- | :--- |
 | 26/10 | 1 | Proves del MVP ([guia MVP §5](../02-admin/MVP_sprint1_infraestructura-config.md#5-proves-realitzades)) | 6 | 0 | Equip | Arquitectura MVP (tot en una VM), amb captures. Pendents: FTP i DNS des d'un client |
 | 18/11 – 23/11 | 2-3 | Proves del router i del servidor DMZ ([desplegament §5](../02-admin/desplegament_sprint2.md#5-verificacions)) | 10 | 1 | Equip | DHCP, firewall, web HTTP/HTTPS, DNS, FTP, Portainer i BBDD correctes. Cloudflare amb token no vàlid. Pendents: sortida a Internet i DNS `R`/`R-NCC` |
+| 25/11 | 2-3 | Router i servidor després de les correccions ([desplegament §5](../02-admin/desplegament_sprint2.md#5-verificacions)) | 10 | 1 | Equip | Hostname `R-NCC`, firewall permanent, DNS `R`/`R-NCC`, HTTPS persistent, Portainer HTTPS i `root@%` eliminat. Pendent: enllaç de la DMZ i proves des dels clients |

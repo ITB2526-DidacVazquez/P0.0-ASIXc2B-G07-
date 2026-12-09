@@ -21,20 +21,23 @@
 
 ## 1. Estat general
 
+Estat a 25/11 (última sessió de l'informe tècnic de l'equip):
+
 | Element | Màquina | Estat | Secció |
 | :--- | :--- | :-: | :--- |
 | Enrutament i NAT | `R-NCC` | ✅ | [§2.1](#21-interfícies-i-enrutament) |
 | DHCP (`isc-dhcp-server`) | `R-NCC` | ✅ | [§2.2](#22-servidor-dhcp) |
-| Firewall (`iptables`) | `R-NCC` | ⚠️ Falten les regles de sortida a Internet | [§2.3](#23-firewall) |
-| Hostname `R-NCC` | `R-NCC` | ⏳ | [§2.5](#25-hostname) |
-| Web HTTP i HTTPS (`W-NCC`) | `S-NCC` | ✅ | [§3.5](#35-https-a-la-web) |
+| Firewall (`iptables`) amb sortida a Internet | `R-NCC` | ✅ | [§2.3](#23-firewall) · [§2.4](#24-firewall-definitiu-2511) |
+| Firewall permanent en arrencar | `R-NCC` | ✅ | [§2.4](#24-firewall-definitiu-2511) |
+| Hostname `R-NCC` | `R-NCC` | ✅ | [§2.5](#25-hostname) |
+| **Enllaç de la DMZ entre router i servidor** | IsardVDI | ❌ **Trencat** | [§6](#6-incidències) |
+| Web HTTP i HTTPS (`W-NCC`), HTTPS persistent | `S-NCC` | ✅ | [§3.5](#35-https-a-la-web) |
 | BBDD (`B-NCC`) amb el CSV carregat | `S-NCC` | ✅ 2.711 files | [§3.3](#33-docker-compose-i-segmentació-de-xarxes) |
+| Usuari `root` de MySQL només local | `S-NCC` | ✅ | [§3.3](#33-docker-compose-i-segmentació-de-xarxes) |
 | FTP (`F-NCC`) | `S-NCC` | ✅ | [§5](#5-verificacions) |
-| DNS (`D-NCC`) | `S-NCC` | ✅ | [§3.2](#32-resolució-dns-del-servidor) |
-| Portainer (`P-NCC`) | `S-NCC` | ✅ (usuari `bchecker` pendent) | [§3.6](#36-portainer-p-ncc) |
+| DNS (`D-NCC`) amb `R` i `R-NCC` | `S-NCC` | ✅ | [§3.2](#32-resolució-dns-del-servidor) |
+| Portainer (`P-NCC`) per HTTPS | `S-NCC` | ✅ | [§3.6](#36-portainer-p-ncc) |
 | Cloudflare Tunnel (`C-NCC`) | `S-NCC` | ❌ Token no vàlid | [§3.7](#37-cloudflare-tunnel-c-ncc) |
-
----
 
 ## 2. Router `R-NCC`
 
@@ -93,7 +96,7 @@ sudo systemctl status isc-dhcp-server
 
 ### 2.3 Firewall
 
-Les regles són a l'script `/etc/iptables-rules.sh`:
+**Primera versió** de l'script `/etc/iptables-rules.sh` (la definitiva és a la [secció 2.4](#24-firewall-definitiu-2511)):
 
 ```bash
 #!/bin/bash
@@ -143,33 +146,65 @@ iptables -t nat -A POSTROUTING -o enp1s0 -j MASQUERADE
 | :-: | :-: |
 | ![iptables-rules.sh](../05-proves/img/s2-router-script-firewall.png) | ![iptables -L](../05-proves/img/s2-router-iptables.png) |
 
-### 2.4 Regles pendents: sortida a Internet
+### 2.4 Firewall definitiu (25/11)
 
-Amb la política `FORWARD DROP` i sense cap regla cap a `enp1s0`, **els clients i el servidor DMZ no poden sortir a Internet a través del router**, encara que hi hagi NAT. Cal afegir a l'script, abans del NAT:
+L'script de la [secció 2.3](#23-firewall) era la primera versió i **no deixava sortir a Internet**. A més, en revisar el router es va trobar que hi havia regles afegides a mà, massa obertes (tot el `FORWARD` permès entre totes les xarxes i el NAT duplicat). Es va reescriure `/etc/iptables-rules.sh` (amb còpia de seguretat de l'original):
 
-```bash
-# 7. Sortida a Internet
-iptables -A FORWARD -i enp3s0 -o enp1s0 -j ACCEPT   # Intranet -> Internet
-iptables -A FORWARD -i enp2s0 -o enp1s0 -j ACCEPT   # DMZ -> Internet
+| Bloc | Regla | Acció |
+| :--- | :--- | :-: |
+| Polítiques | `INPUT` i `FORWARD` per defecte | DROP |
+| | `OUTPUT` per defecte | ACCEPT |
+| Bàsiques | Loopback, connexions `ESTABLISHED,RELATED` i ICMP (ping) | ✅ |
+| Cap al router | SSH des de la **Intranet** (`enp3s0`) | ✅ |
+| | SSH des de la **xarxa de gestió** (`enp1s0`), per administrar-lo en remot | ✅ |
+| | DHCP des de la Intranet (UDP 67) | ✅ |
+| Intranet → DMZ | Només 53 (DNS), 80 i 443 (web), 21 i 21000-21010 (FTP) | ✅ |
+| Sortida a Internet | **Intranet → Internet** i **DMZ → Internet** | ✅ |
+| Bloquejos explícits | **DMZ → Intranet**, **Internet → Intranet**, **Internet → DMZ** | ❌ |
+| NAT | **Només** `MASQUERADE` per `enp1s0` (eliminats els duplicats i els de `enp2s0`/`enp3s0`) | ✅ |
+
+**Firewall permanent:** abans, l'script no es carregava en arrencar. Ara hi ha un servei de `systemd` que l'executa abans que s'aixequi la xarxa, i a més es desa una còpia amb `netfilter-persistent` (redundància intencionada):
+
+```ini
+# /etc/systemd/system/iptables-rules.service
+[Unit]
+Description=Regles del firewall del router
+Before=network-pre.target
+
+[Service]
+Type=oneshot
+ExecStart=/etc/iptables-rules.sh
+
+[Install]
+WantedBy=multi-user.target
 ```
 
-**Fer el firewall permanent** (que es carregui en arrencar el router):
-
 ```bash
-sudo bash /etc/iptables-rules.sh          # carregar les regles
-sudo apt install -y iptables-persistent   # desa i restaura les regles en cada arrencada
-sudo netfilter-persistent save
+sudo systemctl enable --now iptables-rules.service
+sudo netfilter-persistent save          # còpia a /etc/iptables/rules.v4
 ```
 
-Comprovació després de reiniciar: `sudo iptables -L FORWARD -n -v`.
+**Verificació:**
+
+| Comprovació | Resultat |
+| :--- | :--- |
+| `iptables -S \| grep -P` | `INPUT DROP`, `FORWARD DROP`, `OUTPUT ACCEPT` |
+| `systemctl is-enabled iptables-rules.service` | `enabled` |
+| `diff /etc/iptables/rules.v4 <(iptables-save)` | Només canvien els comptadors (regles idèntiques) |
+| Des de la xarxa de gestió: ports 22, 80 i 3306 del router | 22 obert; 80 i 3306 filtrats (DROP efectiu) |
+
+> ⚠️ **El laboratori no té Internet.** El router no té ruta per defecte: el DHCP d'IsardVDI només dona una ruta cap a la xarxa interna del centre. Es va provar una ruta per defecte temporal i tampoc responien `8.8.8.8` ni `example.com`. Les regles de sortida a Internet són correctes, però **no es poden comprovar contra Internet real** en aquest entorn.
 
 ### 2.5 Hostname
 
-Ara el router es diu `isard-Standard-PC-Q35-ICH9-2009`. L'enunciat demana `R-NCC`:
+El router es deia `isard-Standard-PC-Q35-ICH9-2009`. Ara es diu **`R-NCC`**, com demana l'enunciat:
 
 ```bash
 sudo hostnamectl set-hostname R-NCC
+# i a /etc/hosts:  127.0.1.1  R-NCC
 ```
+
+Verificat amb `hostnamectl --static` → `R-NCC`.
 
 ---
 
@@ -188,33 +223,35 @@ sudo hostnamectl set-hostname R-NCC
 
 **Problema:** el servidor no tenia cap DNS configurat ("No DNS servers known") i no resolia noms.
 
-**Solució aplicada:**
+**Primera solució (temporal):** un fitxer a `/etc/resolv.conf.d/`. No era la bona manera, perquè Ubuntu 24.04 fa servir `systemd-resolved`, que **no llegeix** aquesta carpeta.
 
-```bash
-sudo bash -c 'mkdir -p /etc/resolv.conf.d && echo "nameserver 172.29.88.10" > /etc/resolv.conf.d/10-bchecker.conf'
-sudo systemctl restart systemd-resolved
+**Solució definitiva:** indicar el DNS al Netplan de `enp2s0` (`/etc/netplan/50-cloud-init.yaml`):
+
+```yaml
+    enp2s0:
+      addresses: [172.29.88.10/24]
+      routes:
+        - to: default
+          via: 172.29.88.233
+      nameservers:
+        addresses: [172.29.88.10]
 ```
 
-**Verificació:**
+```bash
+sudo netplan generate && sudo netplan apply
+resolvectl status enp2s0        # Current DNS Server: 172.29.88.10
+```
+
+**Zona DNS:** s'hi van afegir els registres que exigeix l'enunciat (i es va pujar el serial de la zona):
 
 ```text
-$ getent hosts www.bchecker.cat
-172.29.88.10    www.bchecker.cat
+$ dig @172.29.88.10 r.asix.local +short
+172.29.99.233
+$ dig @172.29.88.10 r-ncc.asix.local +short
+172.29.99.233
 $ dig @172.29.88.10 www.bchecker.cat +short
 172.29.88.10
 ```
-
-> ⚠️ Ubuntu 24.04 fa servir `systemd-resolved`, que **no llegeix** `/etc/resolv.conf.d/` (aquesta carpeta és del paquet `resolvconf`). La manera correcta i permanent és indicar el DNS al Netplan de `enp2s0` i comprovar-ho amb `resolvectl status`:
->
-> ```yaml
->     enp2s0:
->       addresses: [172.29.88.10/24]
->       routes:
->         - to: default
->           via: 172.29.88.233
->       nameservers:
->         addresses: [172.29.88.10]
-> ```
 
 ### 3.3 Docker Compose i segmentació de xarxes
 
@@ -257,7 +294,7 @@ networks:
 | `B-NCC` (MySQL) | | ✅ | Cap |
 | `F-NCC` (FTP) | ✅ | | 21, 21000-21010 |
 | `D-NCC` (DNS) | ✅ | | 53 |
-| `P-NCC` (Portainer) | ✅ | | 9000 |
+| `P-NCC` (Portainer) | ✅ | | 9443 (HTTPS) |
 | `C-NCC` (Cloudflare) | ✅ | | Cap |
 
 Validació i desplegament:
@@ -268,6 +305,12 @@ docker compose up -d
 ```
 
 **BBDD:** la base de dades `barcelona_edu` té carregat el CSV d'equipaments d'educació (**2.711 files**).
+
+**Usuaris de MySQL:** es va eliminar l'usuari `root@'%'` (root es podia connectar des de qualsevol lloc). Ara només hi ha `root@localhost` i `bchecker@'%'`, i la pàgina de prova de la web (`test_db.php`) es connecta amb `bchecker` en lloc de `root`.
+
+```sql
+DROP USER 'root'@'%';
+```
 
 ### 3.4 Incidència: serveis que deixen de respondre en separar les xarxes
 
@@ -319,11 +362,23 @@ notBefore=Nov 18 16:25:35 2026 GMT
 notAfter=Nov 18 16:25:35 2027 GMT
 ```
 
-> ⚠️ **Aquests canvis es van fer dins del contenidor** i es perdran si `W-NCC` es torna a crear (per exemple, en un `docker compose up -d` després d'un canvi). Cal guardar el certificat i el `default-ssl.conf` en una carpeta del servidor i muntar-los com a volums al `docker-compose.yml`. La clau privada (`privkey.pem`) **no s'ha de pujar mai a GitHub**.
+**HTTPS persistent (25/11):** al principi aquests canvis es van fer dins del contenidor, i es perdrien en tornar-lo a crear. Ara el certificat i la configuració són en carpetes del servidor muntades com a volums:
+
+```yaml
+  w-ncc:
+    volumes:
+      - ./app:/var/www/html
+      - ./nginx/ssl:/etc/nginx/ssl:ro                                          # fullchain.pem i privkey.pem (permisos 600)
+      - ./nginx/sites/default-ssl.conf:/etc/nginx/sites-enabled/zz-default-ssl.conf:ro
+```
+
+Comprovat després de recrear el contenidor: `nginx -t` correcte, HTTPS `200` i certificat `CN=bchecker.cat`.
+
+> 🔐 La clau privada (`privkey.pem`) **no s'ha de pujar mai a GitHub**.
 
 ### 3.6 Portainer (`P-NCC`)
 
-Gestió dels contenidors des del navegador, al port 9000.
+Gestió dels contenidors des del navegador. Al principi es publicava pel port 9000 (HTTP, sense xifrar); ara es publica **només pel 9443 (HTTPS)**.
 
 ```yaml
   portainer:
@@ -332,17 +387,17 @@ Gestió dels contenidors des del navegador, al port 9000.
     hostname: P-NCC
     restart: always
     ports:
-      - "9000:9000"
+      - "9443:9443"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - portainer_data:/data
 ```
 
-| Assistent inicial | Entorn local connectat (4/6 contenidors en marxa) |
+| Assistent inicial | Entorn local connectat |
 | :-: | :-: |
 | ![Portainer assistent](../05-proves/img/s2-dmz-portainer-wizard.png) | ![Portainer inici](../05-proves/img/s2-dmz-portainer-home.png) |
 
-> ⚠️ Portainer té accés al `docker.sock`: qui hi entri controla tot el servidor. Per això el port 9000 **no s'obre** al firewall del router. Pendent: crear l'usuari **`bchecker`** (l'enunciat el demana a totes les aplicacions) i fer servir una contrasenya forta per a l'administrador.
+> ⚠️ Portainer té accés al `docker.sock`: qui hi entri controla tot el servidor. Per això el firewall del router **no** deixa arribar-hi des de la Intranet. Pendent: crear l'usuari **`bchecker`** (l'enunciat el demana a totes les aplicacions).
 
 ### 3.7 Cloudflare Tunnel (`C-NCC`)
 
@@ -399,18 +454,18 @@ El client Windows rep la configuració per DHCP del router:
 
 | # | Prova | Des d'on | Resultat | Evidència |
 | :-: | :--- | :--- | :-: | :--- |
-| 1 | Servei DHCP actiu | `R-NCC` | ✅ | [§2.2](#22-servidor-dhcp) |
+| 1 | Servei DHCP actiu, concessions reals | `R-NCC` | ✅ | [§2.2](#22-servidor-dhcp) |
 | 2 | Client Windows rep IP per DHCP | Client | ✅ | [§4](#4-clients) |
-| 3 | Regles del firewall carregades | `R-NCC` | ✅ | [§2.3](#23-firewall) |
-| 4 | FTP accessible des del router | `R-NCC` | ✅ | ![ftp](../05-proves/img/s2-router-ftp-dmz.png) |
-| 5 | Web HTTP | `S-NCC` | ✅ `200` | `curl http://127.0.0.1/` |
-| 6 | Web HTTPS | `S-NCC` | ✅ `200` | [§3.5](#35-https-a-la-web) |
-| 7 | DNS `www.bchecker.cat` | `S-NCC` | ✅ `172.29.88.10` | [§3.2](#32-resolució-dns-del-servidor) |
+| 3 | Firewall amb política DROP, permanent | `R-NCC` | ✅ | [§2.4](#24-firewall-definitiu-2511) |
+| 4 | Hostname `R-NCC` | `R-NCC` | ✅ | [§2.5](#25-hostname) |
+| 5 | FTP accessible des del router | `R-NCC` | ✅ | ![ftp](../05-proves/img/s2-router-ftp-dmz.png) |
+| 6 | Web HTTP i HTTPS | `S-NCC` | ✅ `200` | [§3.5](#35-https-a-la-web) |
+| 7 | DNS `R`, `R-NCC` i `www.bchecker.cat` | `S-NCC` | ✅ | [§3.2](#32-resolució-dns-del-servidor) |
 | 8 | FTP amb `bchecker` | `S-NCC` | ✅ `230 Login successful` | — |
-| 9 | Portainer | `S-NCC` | ✅ `200` | [§3.6](#36-portainer-p-ncc) |
-| 10 | BBDD amb el CSV | `S-NCC` | ✅ 2.711 files | [§3.3](#33-docker-compose-i-segmentació-de-xarxes) |
-| 11 | Clients surten a Internet | Clients | ⏳ | Pendent de les regles de [§2.4](#24-regles-pendents-sortida-a-internet) |
-| 12 | DNS resol `R` i `R-NCC` | Clients | ⏳ | Pendent |
+| 9 | Portainer per HTTPS | `S-NCC` | ✅ `200` | [§3.6](#36-portainer-p-ncc) |
+| 10 | BBDD amb el CSV i root només local | `S-NCC` | ✅ 2.711 files | [§3.3](#33-docker-compose-i-segmentació-de-xarxes) |
+| 11 | Intranet → DMZ (web, DNS, FTP des dels clients) | Clients | ⏳ | Bloquejat per l'enllaç de la DMZ ([§6](#6-incidències)) |
+| 12 | Sortida a Internet | Clients i servidor | ⏳ | El laboratori no té Internet ([§2.4](#24-firewall-definitiu-2511)) |
 | 13 | Cloudflare Tunnel | `S-NCC` | ❌ | Token no vàlid |
 
 > Les captures que falten per completar aquestes proves són a la [secció 8](#8-captures-pendents).
@@ -422,34 +477,28 @@ El client Windows rep la configuració per DHCP del router:
 | # | Incidència | Causa | Solució / estat |
 | :-: | :--- | :--- | :--- |
 | 1 | Serveis sense resposta en separar les xarxes Docker | Serveis amb ports publicats posats només a la xarxa interna | Moure'ls a `frontend_net` ([§3.4](#34-incidència-serveis-que-deixen-de-respondre-en-separar-les-xarxes)) ✅ |
-| 2 | HTTPS no funcionava | Faltaven el certificat i l'enllaç a `default-ssl.conf` | Certificat autofirmat i enllaç ([§3.5](#35-https-a-la-web)) ✅ |
-| 3 | El servidor DMZ no resolia noms | Cap DNS configurat | Solució temporal aplicada; cal fer-la permanent amb Netplan ([§3.2](#32-resolució-dns-del-servidor)) ⚠️ |
-| 4 | **La VM del router es va aturar** | VM aturada a IsardVDI | Sense router no hi ha DHCP, firewall ni sortida a Internet. Cal recuperar-la ⏳ |
-| 5 | Cloudflare Tunnel en bucle de reinicis | Token no vàlid | Posar el token correcte al `.env` ⏳ |
-| 6 | No es va poder instal·lar `fail2ban` | Sense Internet (router aturat) | Tornar-ho a provar ⏳ |
-
----
+| 2 | HTTPS no funcionava | Faltaven el certificat i l'enllaç a `default-ssl.conf` | Certificat autofirmat, i després en volums ([§3.5](#35-https-a-la-web)) ✅ |
+| 3 | El servidor DMZ no resolia noms | Cap DNS configurat | DNS al Netplan ([§3.2](#32-resolució-dns-del-servidor)) ✅ |
+| 4 | La VM del router no responia | VM aturada / sense accés des de la xarxa de gestió | Recuperada el 25/11 i configurada ✅ |
+| 5 | Regles del router obertes a mà | Proves anteriors que obrien tot el `FORWARD` | Script reescrit i permanent ([§2.4](#24-firewall-definitiu-2511)) ✅ |
+| 6 | 🔴 **L'enllaç de la DMZ no funciona** | Les targetes `enp2s0` del router i del servidor estan actives, però **no es veuen** (l'ARP falla als dos costats): no són a la **mateixa xarxa virtual d'IsardVDI** | Connectar les dues `enp2s0` a la mateixa xarxa a IsardVDI ⏳ |
+| 7 | Sense Internet al laboratori | L'entorn d'IsardVDI no dona sortida a Internet | No depèn de nosaltres; regles preparades ⏳ |
+| 8 | Cloudflare Tunnel en bucle de reinicis | Token no vàlid | Posar el token correcte al `.env` ⏳ |
+| 9 | No es va poder instal·lar `fail2ban` | Sense Internet | Tornar-ho a provar quan n'hi hagi ⏳ |
 
 ## 7. Pendents
 
-| Prioritat | Pendent | Màquina |
+| Prioritat | Pendent | On |
 | :-: | :--- | :--- |
-| 🔴 | Recuperar la VM del router | `R-NCC` |
-| 🔴 | Regles Intranet → Internet i DMZ → Internet i firewall permanent ([§2.4](#24-regles-pendents-sortida-a-internet)) | `R-NCC` |
-| 🔴 | Hostname `R-NCC` ([§2.5](#25-hostname)) | `R-NCC` |
-| 🟡 | Comprovar que el DNS resol `R` i `R-NCC` | `S-NCC` |
-| 🟡 | HTTPS persistent amb volums ([§3.5](#35-https-a-la-web)) | `S-NCC` |
-| 🟡 | Publicar els ports només a `172.29.88.10` ([§3.1](#31-xarxa)) | `S-NCC` |
-| 🟡 | DNS del servidor amb Netplan ([§3.2](#32-resolució-dns-del-servidor)) | `S-NCC` |
-| 🟡 | Usuari `bchecker` a Portainer ([§3.6](#36-portainer-p-ncc)) | `S-NCC` |
-| 🟡 | Usuari `root` de MySQL només des de `localhost` | `S-NCC` |
+| 🔴 | **Connectar les dues `enp2s0` (router i servidor) a la mateixa xarxa DMZ** | IsardVDI |
+| 🔴 | Provar en calent Intranet → DMZ des dels clients (web, DNS, FTP) | Clients |
+| 🟡 | Publicar els ports de Docker només a `172.29.88.10` (es farà quan funcioni l'enllaç de la DMZ; si es fa abans, els serveis quedarien inaccessibles) | `S-NCC` |
+| 🟡 | Usuari `bchecker` a Portainer | `S-NCC` |
 | 🟡 | Fitxer `.env` amb totes les contrasenyes i el token | `S-NCC` |
 | 🟡 | Pujar el `docker-compose.yml` real a `src/` (sense contrasenyes) | Repositori |
-| 🟢 | Token i rutes de Cloudflare ([§3.7](#37-cloudflare-tunnel-c-ncc)) | `S-NCC` |
-| 🟢 | Documentar el monitor de xarxa (fet al Sprint 3 segons el ProofHub) | `S-NCC` |
-| 🟢 | `fail2ban`, port knocking i honeypot (seguretat extra) | `R-NCC` / `S-NCC` |
-
----
+| 🟡 | Documentar el monitor de xarxa (fet al Sprint 3 segons el ProofHub) | `S-NCC` |
+| 🟢 | Token i rutes de Cloudflare | `S-NCC` |
+| 🟢 | `fail2ban`, port knocking i honeypot (Sprint 4) | `R-NCC` / `S-NCC` |
 
 ## 8. Captures pendents
 

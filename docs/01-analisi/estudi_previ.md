@@ -57,12 +57,14 @@ Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../00-gestio/
 - [x] Desplegar contenidors Docker (Web, DNS, MySQL, FTP)
 - [x] Separar el router dels serveis (arquitectura v3)
 - [x] Configurar el NAT (`MASQUERADE`) i el firewall al router
-- [ ] Regles de sortida a Internet al firewall
+- [x] Regles de sortida a Internet al firewall i firewall permanent
 - [x] Configurar el servei DHCP per a la Intranet
 - [x] Crear la BBDD i carregar el CSV d'equipaments d'educació (2.711 files)
 - [x] Aïllar la BBDD en una xarxa interna de Docker
 - [x] HTTPS a la web
-- [ ] Comprovar els registres DNS `R` i `R-NCC`
+- [x] Comprovar els registres DNS `R` i `R-NCC`
+- [x] Hostname del router `R-NCC`
+- [ ] Connectar la xarxa DMZ entre router i servidor a IsardVDI
 - [ ] Crear l'usuari `bchecker` a tots els sistemes i serveis (falta Portainer)
 - [ ] Configurar SSH (accés al servidor i a GitHub per clau)
 - [ ] Desenvolupar l'aplicació web de consulta
