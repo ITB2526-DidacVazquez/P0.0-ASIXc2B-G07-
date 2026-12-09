@@ -33,10 +33,10 @@ Estat a l'arquitectura v3 (detall a [desplegament_sprint2.md](desplegament_sprin
 | FTP | `F-NCC` | `S-NCC` | `172.29.88.10` | 21, 21000-21010/tcp | ✅ |
 | BBDD (CSV carregat) | `B-NCC` | `S-NCC` | Xarxa interna `backend_net` | Cap port publicat | ✅ |
 | DNS | `D-NCC` | `S-NCC` | `172.29.88.10` | 53/tcp+udp | ✅ |
-| Portainer | `P-NCC` | `S-NCC` | `172.29.88.10` | 9000/tcp | ✅ |
+| Portainer | `P-NCC` | `S-NCC` | `172.29.88.10` | 9443/tcp (HTTPS) | ✅ |
 | Cloudflare Tunnel | `C-NCC` | `S-NCC` | — | Cap (sortint) | ❌ Token no vàlid |
 | DHCP | `R-NCC` | Router | `172.29.99.233` | 67/udp | ✅ |
-| NAT i firewall | `R-NCC` | Router | — | — | ⚠️ Falta la sortida a Internet |
+| NAT i firewall | `R-NCC` | Router | — | — | ✅ (permanent) |
 | SSH | — | Router i servidor | — | 22/tcp | ✅ |
 | Monitor de xarxa | — | — | — | — | ✅ Sprint 3 (pendent de documentar) |
 
@@ -398,7 +398,7 @@ Al disseny v2 el monitor anava a `Dockers-Intranet`. A la v3 aniria al servidor 
 
 ## 10. NAT (sortida a Internet)
 
-> ℹ️ A la v3, el NAT i el firewall són a l'script `/etc/iptables-rules.sh` del router. Vegeu [desplegament_sprint2.md §2.3](desplegament_sprint2.md#23-firewall) i les regles de sortida a Internet pendents a [§2.4](desplegament_sprint2.md#24-regles-pendents-sortida-a-internet).
+> ℹ️ A la v3, el NAT i el firewall són a l'script `/etc/iptables-rules.sh` del router, que es carrega en arrencar. Vegeu [desplegament_sprint2.md §2.3](desplegament_sprint2.md#23-firewall) (primera versió) i [§2.4](desplegament_sprint2.md#24-firewall-definitiu-2511) (versió definitiva).
 
 Perquè els clients de la Intranet surtin a Internet a través de la xarxa NAT (`enp1s0`):
 

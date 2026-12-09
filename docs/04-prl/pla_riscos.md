@@ -37,12 +37,14 @@ Normativa de referència: **Llei 31/1995** de Prevenció de Riscos Laborals i **
 | T7 | Caiguda o manteniment d'IsardVDI | Mitjà | Treball documentat i reproduïble; possibilitat de recrear l'entorn des del repositori |
 | T8 | Conflictes Git entre membres de l'equip | Baix | Branques per tasca, *Pull Requests* i `git pull` abans de començar |
 | T9 | Retards en la planificació | Mitjà | Seguiment al ProofHub; revisió al final de cada sprint |
-| T10 | **Caiguda del router** (punt únic de fallada) | Alt | Configuració documentada pas a pas ([desplegament §2](../02-admin/desplegament_sprint2.md#2-router-r-ncc)) per refer-lo ràpid; firewall permanent amb `iptables-persistent`. *Ja va passar al Sprint 2.* |
+| T10 | **Caiguda del router** (punt únic de fallada) | Alt | Configuració documentada pas a pas ([desplegament §2](../02-admin/desplegament_sprint2.md#2-router-r-ncc)) per refer-lo ràpid; firewall permanent amb un servei de `systemd` i `netfilter-persistent`. *Ja va passar al Sprint 2.* |
+| T16 | **Xarxes virtuals mal connectades a IsardVDI** (les dues targetes de la DMZ no es veien) | Alt | Comprovar amb `ip neigh` / `arping` que router i servidor es veuen abans de fer proves. *Va passar al Sprint 2.* |
+| T17 | **Sense Internet al laboratori** | Mitjà | Instal·lar els paquets quan hi hagi connexió; no dependre d'Internet per a la demo |
 | T11 | **Caiguda del servidor DMZ** (tots els serveis en una màquina) | Alt | Tot el servidor és un `docker-compose.yml` versionat: es pot refer en minuts; còpies de la BBDD amb `mysqldump` |
-| T12 | **Accés a Portainer** (té el `docker.sock`, control total del servidor) | Alt | Port 9000 no obert al firewall del router; contrasenya forta; usuari `bchecker` |
+| T12 | **Accés a Portainer** (té el `docker.sock`, control total del servidor) | Alt | Només per HTTPS (9443), port no obert al firewall del router; contrasenya forta; usuari `bchecker` |
 | T13 | **Filtració del token de Cloudflare** | Alt | Token al `.env`, mai al repositori; si es filtra, revocar-lo al tauler de Cloudflare |
 | T14 | **Accés pels ports publicats a la targeta de gestió** del servidor DMZ, sense passar pel firewall | Mitjà | Publicar els ports només a `172.29.88.10` ([arquitectura §7.11](../02-admin/arquitectura.md#711-la-targeta-de-gestió-del-servidor-dmz)) |
-| T15 | **Pèrdua de la configuració HTTPS** en recrear el contenidor web | Mitjà | Certificat i `default-ssl.conf` en volums del `docker-compose.yml` |
+| T15 | **Pèrdua de la configuració HTTPS** en recrear el contenidor web | Mitjà | Certificat i `default-ssl.conf` en volums del `docker-compose.yml` ✅ aplicat |
 
 ## 3. Matriu de riscos
 
@@ -63,7 +65,9 @@ Nivell de risc = **Probabilitat × Impacte** (1 = baix, 3 = alt).
 | T12 – Accés a Portainer | 1 | 3 | 3 | 🟡 Mitjana |
 | T13 – Filtració del token de Cloudflare | 1 | 3 | 3 | 🟡 Mitjana |
 | T14 – Accés per la targeta de gestió | 2 | 2 | 4 | 🟡 Mitjana |
-| T15 – Pèrdua de la configuració HTTPS | 2 | 2 | 4 | 🟡 Mitjana |
+| T15 – Pèrdua de la configuració HTTPS | 1 | 2 | 2 | 🟢 Baixa (ja en volums) |
+| T16 – Xarxes virtuals mal connectades | 3 | 3 | 9 | 🔴 Alta |
+| T17 – Sense Internet al laboratori | 3 | 2 | 6 | 🔴 Alta |
 | T8 – Conflictes Git | 2 | 1 | 2 | 🟢 Baixa |
 
 ## 4. Pla de contingència i còpies de seguretat

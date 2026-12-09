@@ -85,7 +85,7 @@ Usuari per a tots els serveis: **`bchecker`** / **`bchecker121`**.
 | SSH al servidor web | `w-ncc.asix.local` | `ssh bchecker@w-ncc.asix.local` | `ssh bchecker@w-ncc.asix.local` (PowerShell) o PuTTY |
 | FTP | `ftp://f-ncc.asix.local` | `ftp f-ncc.asix.local` o FileZilla | FileZilla / Explorador de fitxers |
 | Base de dades | No accessible des dels clients (xarxa interna de Docker) | Les dades es consulten a l'aplicació web | — |
-| Portainer (administradors) | `http://172.29.88.10:9000` des del servidor | No accessible des de la Intranet (bloquejat pel firewall) | — |
+| Portainer (administradors) | `https://172.29.88.10:9443` des del servidor | No accessible des de la Intranet (bloquejat pel firewall) | — |
 
 ### Ús de l'aplicació web
 
