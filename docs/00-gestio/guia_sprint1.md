@@ -2,6 +2,8 @@
 
 > Llista de comprovació per tenir el **Sprint 1 al 100 %** segons el que demana el professor.
 > Prioritat: **l'ús de les eines i la dinàmica de treball en grup**, més que l'execució.
+>
+> 🗄️ Aquesta guia correspon al **Sprint 1**. Els enllaços a l'arquitectura apunten al [disseny v2 (històric)](../02-admin/historic/arquitectura_v2_sprint1.md). L'arquitectura actual és a [arquitectura.md](../02-admin/arquitectura.md).
 
 ## Índex
 
@@ -24,8 +26,8 @@
 | ProofHub | *(...)* Seguiment, reunions i retrospectiva | [proofhub.md](proofhub.md#reunions) | ⚠️ Falta la retrospectiva i la data de la reunió |
 | GitHub | Documentació: preparació de l'entorn | [Guia del MVP §2–3](../02-admin/MVP_sprint1_infraestructura-config.md#2-creació-de-màquines-virtuals-isardvdi) | ✅ |
 | GitHub | Documentació: instal·lacions | [Guia del MVP §4](../02-admin/MVP_sprint1_infraestructura-config.md#40-installació-de-docker) · [serveis.md](../02-admin/serveis.md) | ✅ |
-| GitHub | Mapa de l'arquitectura | [arquitectura.md §1](../02-admin/arquitectura.md#1-mapa-de-xarxa) | ✅ |
-| GitHub | Justificació de decisions | [arquitectura.md §7](../02-admin/arquitectura.md#7-justificació-de-les-decisions) | ✅ |
+| GitHub | Mapa de l'arquitectura | [arquitectura.md §1](../02-admin/historic/arquitectura_v2_sprint1.md#1-mapa-de-xarxa) | ✅ |
+| GitHub | Justificació de decisions | [arquitectura.md §7](../02-admin/historic/arquitectura_v2_sprint1.md#7-justificació-de-les-decisions) | ✅ |
 
 ✅ fet · ⚠️ falta alguna cosa
 
@@ -134,7 +136,7 @@ Ja està documentat a la [guia del MVP](../02-admin/MVP_sprint1_infraestructura-
 
 ### 4.1 Mapa
 
-- [x] Diagrama de Packet Tracer a [arquitectura.md](../02-admin/arquitectura.md#1-mapa-de-xarxa) i al README.
+- [x] Diagrama de Packet Tracer a [arquitectura.md](../02-admin/historic/arquitectura_v2_sprint1.md#1-mapa-de-xarxa) i al README.
 - [x] Taula d'adreçament IP, inventari d'equips i noms DNS.
 - [x] Imatge en gran del mapa de xarxa.
 - [ ] Afegir al Packet Tracer les IPs de la xarxa de la BBDD (proposta: `172.29.89.0/24`, servidor DMZ `.1`, MySQL `.10`).
@@ -142,7 +144,7 @@ Ja està documentat a la [guia del MVP](../02-admin/MVP_sprint1_infraestructura-
 
 ### 4.2 Justificació de decisions
 
-Està a [arquitectura.md §7](../02-admin/arquitectura.md#7-justificació-de-les-decisions). **Tots els membres l'heu de llegir i entendre**: el professor pot preguntar a qualsevol.
+Està a [arquitectura.md §7](../02-admin/historic/arquitectura_v2_sprint1.md#7-justificació-de-les-decisions). **Tots els membres l'heu de llegir i entendre**: el professor pot preguntar a qualsevol.
 
 Preguntes que us poden fer i on teniu la resposta:
 
@@ -206,7 +208,7 @@ Obriu el repositori a GitHub, **des del README**, i comproveu:
 - [ ] Els **noms reals** dels tres membres són al README.
 - [ ] Tots els enllaços de l'índex del README obren el document correcte.
 - [ ] [proofhub.md](proofhub.md): responsables omplerts, **3 fotos** visibles i retrospectiva escrita.
-- [ ] [arquitectura.md](../02-admin/arquitectura.md): imatge, taula d'IPs i justificació.
+- [ ] [arquitectura.md](../02-admin/historic/arquitectura_v2_sprint1.md): imatge, taula d'IPs i justificació.
 - [ ] Guia del MVP: VMs, xarxa, instal·lació de Docker, serveis i proves.
 - [ ] Al ProofHub, el tauler coincideix amb el que diu [proofhub.md](proofhub.md).
 - [ ] **No hi ha contrasenyes** al repositori (excepte `bchecker121`, que és la de l'enunciat). Comproveu-ho amb la cerca de GitHub: `password`, `clau`, `token`.

@@ -6,6 +6,37 @@
 
 ---
 
+## 📑 Índex de continguts
+
+**En aquesta pàgina**
+
+1. [👥 Integrants de l'equip](#-integrants-de-lequip)
+2. [📌 Descripció del projecte](#-descripció-del-projecte)
+3. [🗺️ Mapa de xarxa (arquitectura v3)](#️-mapa-de-xarxa-arquitectura-v3)
+4. [🔄 Evolució de l'arquitectura](#-evolució-de-larquitectura)
+5. [🌳 Estructura del repositori](#-estructura-del-repositori)
+6. [🔑 Accés per a la correcció](#-accés-per-a-la-correcció)
+
+**Documentació**
+
+| Àrea | Document | Contingut |
+| :--- | :--- | :--- |
+| 📅 Gestió | [Gestió amb ProofHub](docs/00-gestio/proofhub.md) | Dinàmica de treball, tasques i fotos del tauler de cada sprint |
+| 📅 Gestió | [Guia del Sprint 1](docs/00-gestio/guia_sprint1.md) | Llista de comprovació per tancar el Sprint 1 |
+| 🔍 Anàlisi | [Estudi previ](docs/01-analisi/estudi_previ.md) | Requisits, planificació i elecció tecnològica |
+| 🗺️ Arquitectura | [Arquitectura actual (v3)](docs/02-admin/arquitectura.md) | Mapa, IPs, firewall i **justificació de les decisions** |
+| 🗺️ Arquitectura | [Evolució de l'arquitectura](docs/02-admin/evolucio_arquitectura.md) | v1 → v2 → v3: què vam fer, per què ho vam canviar i què conservem |
+| 🗺️ Arquitectura | [Arquitectura v2 (històric)](docs/02-admin/historic/arquitectura_v2_sprint1.md) | Disseny del Sprint 1 amb tres servidors |
+| ⚙️ Desplegament | [Desplegament Sprints 2-3](docs/02-admin/desplegament_sprint2.md) | Router (DHCP, firewall, NAT) i servidor DMZ (Docker, HTTPS, Portainer, Cloudflare) |
+| ⚙️ Desplegament | [Guia del MVP (Sprint 1)](docs/02-admin/MVP_sprint1_infraestructura-config.md) | VMs a IsardVDI, Netplan, instal·lació de Docker i proves |
+| ⚙️ Desplegament | [Serveis](docs/02-admin/serveis.md) | Configuració de cada servei i fitxers de `src/` |
+| ⚙️ Desplegament | [Flux de treball Git](docs/02-admin/git_workflow.md) | Clau SSH, ordres Git i pujada a producció |
+| 💻 Clients | [Manual d'usuari](docs/03-client/manual_usuari.md) | Configuració dels clients i accés als serveis |
+| 🦺 Riscos | [Pla de riscos](docs/04-prl/pla_riscos.md) | PRL, riscos tècnics i còpies de seguretat |
+| ✅ Proves | [Pla de proves](docs/05-proves/test_plan.md) | Banc de proves i registre d'execució |
+
+---
+
 ## 👥 Integrants de l'Equip
 
 | Nom i Cognoms | Usuari GitHub | Rol Principal |
@@ -20,39 +51,42 @@
 
 Aquest projecte té com a objectiu el disseny, configuració i desplegament d'una **infraestructura de xarxa multicapa** per suportar una aplicació web i serveis de xarxa (Web, FTP, SSH, BBDD, DHCP, DNS i monitor).
 
-- **Sprint 1 (MVP):** tots els serveis en contenidors Docker dins d'una sola VM ([guia del MVP](docs/02-admin/MVP_sprint1_infraestructura-config.md)).
-- **Arquitectura final:** router `R-NCC` amb DMZ, Intranet i NAT, i la base de dades en una xarxa aïllada ([arquitectura i justificació](docs/02-admin/arquitectura.md)).
+L'arquitectura actual (**v3**) té dues màquines de servei:
+
+- **`R-NCC` · Router:** connecta les xarxes NAT, DMZ i Intranet, i fa d'enrutador, **NAT**, **DHCP** i **firewall**.
+- **`S-NCC` · Servidor DMZ:** tots els serveis en contenidors **Docker** (web, BBDD, FTP, DNS, Portainer i Cloudflare Tunnel). La BBDD és en una xarxa interna a la qual només pot accedir la web.
 
 ---
 
-## 🗺️ Mapa de xarxa
+## 🗺️ Mapa de xarxa (arquitectura v3)
 
-![Mapa de xarxa](docs/img/arquitectura_xarxa.png)
+![Mapa de xarxa v3](docs/img/arquitectura_xarxa_v3.png)
 
 | Equip | Xarxa | Adreça IP | Gateway | DNS | Serveis |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`R-NCC`** (router) | DMZ / Intranet / NAT | `172.29.88.1` · `172.29.99.1` · DHCP | — | `172.29.99.10` | Enrutament, DHCP, NAT |
-| **`Dockers-DMZ`** | DMZ | `172.29.88.10/24` | `172.29.88.1` | `172.29.99.10` | Web (`W-NCC`), FTP (`F-NCC`), SSH |
-| **`Docker-B-NCC`** | BBDD (aïllada) | `172.29.89.10/24` | — | — | MySQL (`B-NCC`) |
-| **`Dockers-Intranet`** | Intranet | `172.29.99.10/24` | `172.29.99.1` | `127.0.0.1` | DNS (`D-NCC`), Monitor |
-| **Clients** (Windows i Linux) | Intranet | DHCP `172.29.99.100-200` | `172.29.99.1` | `172.29.99.10` | — |
+| **`R-NCC`** (router) | NAT / DMZ / Intranet | DHCP · `172.29.88.233` · `172.29.99.233` | — | — | Enrutament, NAT, DHCP, firewall |
+| **`S-NCC`** (servidor DMZ) | DMZ | `172.29.88.10/24` | `172.29.88.233` | `172.29.88.10` | Web, BBDD, FTP, DNS, Portainer, Cloudflare Tunnel |
+| **Clients** (Windows i Linux) | Intranet | DHCP `172.29.99.100-200` | `172.29.99.233` | `172.29.88.10` | — |
+
+Detall i justificació: [arquitectura.md](docs/02-admin/arquitectura.md).
 
 ---
 
-## 📂 Estructura de la Documentació
+## 🔄 Evolució de l'arquitectura
 
-| Document | Contingut |
-| :--- | :--- |
-| [00 · Gestió (ProofHub)](docs/00-gestio/proofhub.md) | Dinàmica de treball, repartiment de tasques i fotos de cada sprint |
-| [00 · Guia del Sprint 1](docs/00-gestio/guia_sprint1.md) | Llista de comprovació per tancar el Sprint 1 (ProofHub i GitHub) |
-| [01 · Estudi previ](docs/01-analisi/estudi_previ.md) | Requisits, planificació en sprints (ProofHub) i justificació tecnològica |
-| [02 · Arquitectura](docs/02-admin/arquitectura.md) | Diagrama de xarxa, inventari d'equips, adreçament IP i noms DNS |
-| [02 · Guia MVP Sprint 1](docs/02-admin/MVP_sprint1_infraestructura-config.md) | Creació de VMs, xarxa, enrutament i Docker pas a pas |
-| [02 · Serveis](docs/02-admin/serveis.md) | SSH, Web, BBDD + càrrega CSV, DHCP, DNS, FTP, app, monitor i NAT |
-| [02 · Flux de treball Git](docs/02-admin/git_workflow.md) | Clau SSH, ordres Git i pujada a producció |
-| [03 · Manual d'usuari](docs/03-client/manual_usuari.md) | Configuració dels clients i accés als serveis |
-| [04 · Pla de riscos](docs/04-prl/pla_riscos.md) | PRL, riscos tècnics i còpies de seguretat |
-| [05 · Pla de proves](docs/05-proves/test_plan.md) | Banc de proves i registre d'execució |
+La infraestructura ha anat canviant segons el que hem après i les necessitats del projecte. Conservem totes les versions:
+
+| Versió | Sprint | Què és | Document |
+| :-: | :--- | :--- | :--- |
+| **v1** | 1 | MVP: una sola VM fa de router i de servidor | [Guia del MVP](docs/02-admin/MVP_sprint1_infraestructura-config.md) |
+| **v2** | 1 | Disseny amb router i tres servidors, i la BBDD en una xarxa aïllada | [Arquitectura v2](docs/02-admin/historic/arquitectura_v2_sprint1.md) · [diagrama](docs/img/arquitectura_xarxa_v2.png) |
+| **v3** | 2-3 | Router separat + un servidor DMZ amb Docker | [Arquitectura actual](docs/02-admin/arquitectura.md) |
+
+Per què vam passar de la v2 a la v3: [evolucio_arquitectura.md](docs/02-admin/evolucio_arquitectura.md).
+
+---
+
+## 🌳 Estructura del repositori
 
 ```text
 P0.0-ASIXc2B-G07/
@@ -61,23 +95,28 @@ P0.0-ASIXc2B-G07/
 │   ├── 00-gestio/                 # Gestió del projecte: ProofHub, sprints i retrospectives
 │   │   ├── proofhub.md
 │   │   ├── guia_sprint1.md        # Llista de comprovació per tancar el Sprint 1
-│   │   └── img/                   # Fotos del tauler a l'inici i al final de cada sprint
-│   ├── img/                       # Mapa de xarxa (Packet Tracer)
+│   │   └── img/                   # Fotos del tauler de cada sprint i de les reunions
+│   ├── img/                       # Mapes de xarxa: v3 (actual, PNG + SVG) i v2 (Packet Tracer)
 │   ├── 01-analisi/                # Estudi previ i justificació tecnològica (RA1)
 │   │   └── estudi_previ.md
 │   ├── 02-admin/                  # Manuals de configuració d'administrador (RA3, RA4)
-│   │   ├── arquitectura.md        # Mapa de xarxa, IPs i justificació de decisions
-│   │   ├── MVP_sprint1_infraestructura-config.md  # Guia de desplegament del MVP
+│   │   ├── arquitectura.md        # Arquitectura actual (v3) i justificació de decisions
+│   │   ├── evolucio_arquitectura.md  # Registre de decisions: v1 → v2 → v3
+│   │   ├── desplegament_sprint2.md   # Configuració del router i del servidor DMZ (Sprints 2-3)
+│   │   ├── MVP_sprint1_infraestructura-config.md  # Guia de desplegament del MVP (v1)
 │   │   ├── serveis.md             # Guia de serveis (SSH, Web, BBDD, DHCP, DNS, FTP...)
-│   │   └── git_workflow.md        # Procediment i comandes del flux de treball Git
+│   │   ├── git_workflow.md        # Procediment i comandes del flux de treball Git
+│   │   └── historic/
+│   │       └── arquitectura_v2_sprint1.md  # Disseny del Sprint 1 (v2), sense canvis
 │   ├── 03-client/                 # Manuals d'usuari i configuració de clients (RA3, RA4)
 │   │   └── manual_usuari.md
 │   ├── 04-prl/                    # Pla de Prevenció de Riscos Laborals i Tècnics (RA3)
 │   │   └── pla_riscos.md
 │   └── 05-proves/                 # Pla de qualitat i banc de proves (RA2)
-│       └── test_plan.md
+│       ├── test_plan.md
+│       └── img/                   # Captures de les proves (mvp-* i s2-*)
 └── src/                           # Fitxers de desplegament (vegeu docs/02-admin/serveis.md)
-    ├── docker-compose.yml         # Tots els serveis, amb perfils: dmz, bbdd, intranet
+    ├── docker-compose.yml         # Versió del Sprint 1, amb perfils: dmz, bbdd, intranet
     ├── .env.example               # Plantilla de variables (contrasenyes, perfils)
     ├── .gitignore                 # .env, config.php i dades dels contenidors
     ├── app/
@@ -94,6 +133,8 @@ P0.0-ASIXc2B-G07/
     └── scripts/
         └── descarregar_csv.sh     # Descarrega i prepara el CSV
 ```
+
+> ⏳ El `docker-compose.yml` desplegat als Sprints 2-3 (amb `frontend_net`/`backend_net`, Portainer i Cloudflare) encara s'ha de pujar a `src/`, sense contrasenyes. Mentrestant, els seus canvis es documenten a [desplegament_sprint2.md §3.3](docs/02-admin/desplegament_sprint2.md#33-docker-compose-i-segmentació-de-xarxes).
 
 ---
 

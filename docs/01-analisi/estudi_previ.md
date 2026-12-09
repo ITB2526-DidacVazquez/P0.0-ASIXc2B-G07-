@@ -26,15 +26,15 @@ Preparar la infraestructura per a una aplicació multicapa formada per: **servid
 | 2 | Web Server `W-NCC` | [serveis.md](../02-admin/serveis.md#3-servidor-web-w-ncc) |
 | 3 | Accés SSH a tots els equips | [serveis.md](../02-admin/serveis.md#2-ssh) |
 | 4 | BBDD MySQL `B-NCC` amb les dades d'equipaments d'educació de Barcelona | [serveis.md](../02-admin/serveis.md#4-base-de-dades-b-ncc) |
-| 5 | DHCP | [serveis.md](../02-admin/serveis.md#5-dhcp) |
+| 5 | DHCP | [desplegament §2.2](../02-admin/desplegament_sprint2.md#22-servidor-dhcp) |
 | 6 | DNS que resolgui `R-NCC` i `R` (router) | [serveis.md](../02-admin/serveis.md#6-dns-d-ncc) |
 | 7 | FTP `F-NCC` | [serveis.md](../02-admin/serveis.md#7-ftp-f-ncc) |
 | 8 | 2 clients: 1 Windows i 1 Linux | [manual_usuari.md](../03-client/manual_usuari.md) |
 | 9 | Usuari `bchecker` a tots els sistemes i aplicacions | [serveis.md](../02-admin/serveis.md#1-usuari-comú-bchecker) |
 | 10 | Aplicació que mostri el contingut de les taules | [serveis.md](../02-admin/serveis.md#8-aplicació-web-de-consulta) |
 | 11 | Repositori Git amb autenticació per clau pública/privada | [git_workflow.md](../02-admin/git_workflow.md) |
-| 12 | Diagrama d'arquitectura | [arquitectura.md](../02-admin/arquitectura.md#2-diagrama-de-xarxa) |
-| 13 | Arbre de documentació Markdown | [README.md](../../README.md#-estructura-de-la-documentació) |
+| 12 | Diagrama d'arquitectura | [arquitectura.md](../02-admin/arquitectura.md#1-mapa-de-xarxa) · [evolució](../02-admin/evolucio_arquitectura.md) |
+| 13 | Arbre de documentació Markdown | [README.md](../../README.md#-índex-de-continguts) |
 | 14 | Planificació i repartiment de tasques al ProofHub | [proofhub.md](../00-gestio/proofhub.md) |
 
 ## 3. Planificació (ProofHub i sprints)
@@ -47,20 +47,26 @@ Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../00-gestio/
 | **2** | 21/10 – 03/11 | Serveis complets | NAT, DHCP, zona DNS (`R`, `R-NCC`...), càrrega del CSV a MySQL, usuari `bchecker`, SSH per clau |
 | **3** | 04/11 – 18/11 | Aplicació, proves i documentació | App web de consulta, monitor de xarxa, pla de proves executat, documentació final |
 
+> ℹ️ **Canvi de planificació:** en canviar a l'arquitectura v3 (router + un servidor DMZ), el Sprint 2 va avançar tasques del Sprint 3 (firewall, NAT, DHCP), i s'ha afegit un **Sprint 4** amb les millores de seguretat i l'API. Detall a [proofhub.md](../00-gestio/proofhub.md) i a [evolucio_arquitectura.md](../02-admin/evolucio_arquitectura.md).
+
 ### Backlog (resum)
 
 - [x] Crear repositori GitHub i arbre de documentació
 - [x] Crear VMs a IsardVDI (router/servidor + 2 clients)
 - [x] Configurar xarxa DMZ i Intranet i *IP forwarding*
 - [x] Desplegar contenidors Docker (Web, DNS, MySQL, FTP)
-- [ ] Configurar la xarxa NAT (sortida a Internet amb `MASQUERADE`)
-- [ ] Configurar el servei DHCP per a la Intranet
-- [ ] Crear la zona DNS `asix.local` amb els registres `R` i `R-NCC`
-- [ ] Crear la BBDD i carregar el CSV d'equipaments d'educació
-- [ ] Crear l'usuari `bchecker` a tots els sistemes i serveis
+- [x] Separar el router dels serveis (arquitectura v3)
+- [x] Configurar el NAT (`MASQUERADE`) i el firewall al router
+- [ ] Regles de sortida a Internet al firewall
+- [x] Configurar el servei DHCP per a la Intranet
+- [x] Crear la BBDD i carregar el CSV d'equipaments d'educació (2.711 files)
+- [x] Aïllar la BBDD en una xarxa interna de Docker
+- [x] HTTPS a la web
+- [ ] Comprovar els registres DNS `R` i `R-NCC`
+- [ ] Crear l'usuari `bchecker` a tots els sistemes i serveis (falta Portainer)
 - [ ] Configurar SSH (accés al servidor i a GitHub per clau)
 - [ ] Desenvolupar l'aplicació web de consulta
-- [ ] Desplegar el monitor de xarxa
+- [x] Desplegar el monitor de xarxa (Sprint 3, pendent de documentar)
 - [ ] Executar el pla de proves i documentar els resultats
 
 ## 4. Elecció tecnològica
@@ -73,9 +79,12 @@ Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../00-gestio/
 | Servidor web | **Nginx + PHP-FPM** | Apache + mod_php | Lleuger i ràpid; PHP permet una app senzilla de consulta a MySQL |
 | Base de dades | **MySQL 8.0** | MariaDB, PostgreSQL | Exigit per l'enunciat |
 | DNS | **BIND9** | dnsmasq, Unbound | Estàndard de facto, permet zones autoritatives completes |
-| DHCP | **isc-kea / isc-dhcp-server** | dnsmasq | Servei dedicat i estàndard a Ubuntu |
+| DHCP | **isc-dhcp-server** | Kea, dnsmasq | Servei dedicat, configuració en un fitxer de text simple |
 | FTP | **vsftpd (Alpine FTP)** | ProFTPD | Lleuger i segur, imatge Docker petita |
-| Monitor de xarxa | **Zabbix / Uptime Kuma** | Nagios, LibreNMS | Interfície web, alertes, fàcil de desplegar amb Docker |
+| Monitor de xarxa | **Netdata / Zabbix lite** | Nagios, LibreNMS | Interfície web, alertes, fàcil de desplegar amb Docker |
+| Firewall | **iptables** (script al router) | nftables, ufw | Control total de les regles entre xarxes; `ufw` no controla bé el trànsit que travessa el router ni els ports de Docker |
+| Gestió de contenidors | **Portainer CE** | Línia d'ordres, Dockge | Interfície web per veure i gestionar els contenidors |
+| Publicació a Internet | **Cloudflare Tunnel** | Obrir ports al router | Publica la web sense obrir ports d'entrada a la xarxa |
 | Control de versions | **Git + GitHub** | GitLab | Exigit per l'enunciat |
 
 ## 5. Convencions de noms
@@ -89,3 +98,6 @@ Les tasques es planifiquen al **ProofHub** (detall a [proofhub.md](../00-gestio/
 | `B-` | Base de dades | `B-NCC` |
 | `F-` | FTP | `F-NCC` |
 | `D-` | DNS | `D-NCC` |
+| `S-` | Servidor DMZ | `S-NCC` |
+| `P-` | Portainer | `P-NCC` |
+| `C-` | Cloudflare Tunnel | `C-NCC` |
