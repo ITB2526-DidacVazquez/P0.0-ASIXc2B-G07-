@@ -498,7 +498,7 @@ El client Windows rep la configuració per DHCP del router:
 | 🟡 | Pujar el `docker-compose.yml` real a `src/` (sense contrasenyes) | Repositori |
 | 🟡 | Documentar el monitor de xarxa (fet al Sprint 3 segons el ProofHub) | `S-NCC` |
 | 🟢 | Token i rutes de Cloudflare | `S-NCC` |
-| 🟢 | `fail2ban`, port knocking i honeypot (Sprint 4) | `R-NCC` / `S-NCC` |
+| 🟡 | Documentar la feina de seguretat i API marcada com a feta al ProofHub (fail2ban, port knocking, honeypot, FTPS, BBDD segmentada, API Flask, script de desplegament) | `R-NCC` / `S-NCC` |
 
 ## 8. Captures pendents
 

@@ -11,7 +11,7 @@
 4. [Sprint 1](#4-sprint-1)
 5. [Sprint 2](#5-sprint-2)
 6. [Sprint 3](#6-sprint-3)
-7. [Sprint 4 (planificat)](#7-sprint-4-planificat)
+7. [On és la documentació de cada tasca](#7-on-és-la-documentació-de-cada-tasca)
 
 ---
 
@@ -174,6 +174,10 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 
 ![Sprint 2 · final](img/sprint2-final.png)
 
+**Tancament del sprint:** les tasques del Sprint 3 ja repartides (15 a *Sprint Backlog*, 16 a *Sprint Tasks* i 8 a *Doing*) i el *Product Backlog* buit.
+
+![Sprint 2 · traspàs al Sprint 3](img/sprint2-final-traspas.png)
+
 **Retrospectiva:**
 
 - ✅ Ha anat bé:
@@ -184,9 +188,11 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 
 ## 6. Sprint 3
 
-**Objectiu:** clients per DHCP, aplicació web, SSH, FTP, monitor de xarxa, firewall ajustat als serveis reals i documentació.
+**Objectiu:** clients per DHCP, aplicació web, SSH, FTP, monitor de xarxa, firewall ajustat als serveis reals i, a la segona part, les millores de seguretat, la BBDD segmentada i l'API.
 
 ### Tasques del sprint
+
+**Infraestructura, serveis i aplicació**
 
 | Tasca (ProofHub) | Estat final |
 | :--- | :-: |
@@ -215,21 +221,43 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 | Actualitzar la documentació de xarxa | ✅ |
 | Completar l'arbre de documentació Markdown | ✅ |
 
-> 📸 Les captures de la configuració d'aquestes tasques (monitor, firewall ajustat, app, SSH...) s'afegiran a la documentació quan l'equip les pugi.
+**Seguretat, BBDD i API** (segona part del sprint)
+
+| Tasca (ProofHub) | Estat final |
+| :--- | :-: |
+| Certificats HTTPS per al servidor web | ✅ |
+| Certificats i domini públic per a FTP (FTPS) | ✅ |
+| Connexió amb DNS i domini públic | ✅ |
+| Fail2ban per a SSH | ✅ |
+| SSH amb port knocking (`knockd`) | ✅ |
+| Implementar honeypot a la DMZ (Cowrie) | ✅ |
+| Proves de seguretat (`nmap` i atac al honeypot) | ✅ |
+| Segmentar la BBDD (relacions 1-m i n-m) | ✅ |
+| Migrar les dades a l'esquema segmentat | ✅ |
+| API REST CRUD amb Python-Flask | ✅ |
+| Proves de l'API (curl/Postman) | ✅ |
+| Script de desplegament automatitzat | ✅ |
+| Documentar BBDD segmentada i API | ✅ |
+| Documentar millores de xarxa i seguretat | ✅ |
+| Revisió final de documentació i diagrama | ✅ |
 
 ### Fotos del tauler
 
-**Inici del sprint:** *Product Backlog* buit, 15 tasques a *Sprint Backlog*, 16 a *Sprint Tasks* i 8 a *Doing*.
+**Inici del sprint:** és la foto de [tancament del Sprint 2](#5-sprint-2), amb les tasques ja repartides.
 
-![Sprint 3 · inici](img/sprint3-inici.png)
+**Seguiment (primera part):**
 
-**Seguiment:**
+| 30 fetes | 37 fetes | 46 fetes | 48 fetes |
+| :-: | :-: | :-: | :-: |
+| ![Sprint 3 · seguiment (1)](img/sprint3-seguiment-1.png) | ![Sprint 3 · seguiment (2)](img/sprint3-seguiment-2.png) | ![Sprint 3 · seguiment (3)](img/sprint3-seguiment-3.png) | ![Sprint 3 · seguiment (4)](img/sprint3-seguiment-4.png) |
 
-| 30 fetes | 37 fetes | 46 fetes |
+**Seguiment (segona part: seguretat, BBDD i API):**
+
+| Tasques de seguretat repartides | 57 fetes | 60 fetes |
 | :-: | :-: | :-: |
-| ![Sprint 3 · seguiment (1)](img/sprint3-seguiment-1.png) | ![Sprint 3 · seguiment (2)](img/sprint3-seguiment-2.png) | ![Sprint 3 · seguiment (3)](img/sprint3-seguiment-3.png) |
+| ![Sprint 3 · seguiment (5)](img/sprint3-seguiment-5.png) | ![Sprint 3 · seguiment (6)](img/sprint3-seguiment-6.png) | ![Sprint 3 · seguiment (7)](img/sprint3-seguiment-7.png) |
 
-**Final del sprint:** **48 tasques a *Sprint Done*** i totes les columnes intermèdies buides. Les 15 tasques del *Sprint Backlog* passen al Sprint 4.
+**Final del projecte:** totes les columnes buides i **63 tasques a *Product Done***.
 
 ![Sprint 3 · final](img/sprint3-final.png)
 
@@ -237,32 +265,23 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 
 - ✅ Ha anat bé:
 - ⚠️ A millorar:
-- 🔧 Incidències:
+- 🔧 Incidències: la VM del router es va aturar; l'enllaç de la DMZ entre router i servidor no funciona a IsardVDI; el laboratori no té Internet. Detall a [desplegament_sprint2.md §6](../02-admin/desplegament_sprint2.md#6-incidències).
 
 ---
 
-## 7. Sprint 4 (planificat)
+## 7. On és la documentació de cada tasca
 
-Tasques que queden al *Sprint Backlog* al final del Sprint 3:
+Moltes tasques del ProofHub diuen "FET QUAN: al repo" i esmenten fitxers com `docs/xarxa.md` o `docs/ssh.md`. Al repositori la documentació està organitzada d'una altra manera. Aquesta taula indica on és cada cosa:
 
-| Tasca | Àrea |
-| :--- | :--- |
-| API REST CRUD amb Python-Flask | Web |
-| Proves de l'API (curl/Postman) | Web |
-| Segmentar la BBDD (relacions 1-m i n-m) | BBDD |
-| Migrar les dades a l'esquema segmentat | BBDD |
-| Documentar BBDD segmentada i API | Documentació |
-| Certificats HTTPS per al servidor web | Seguretat |
-| Certificats i domini públic per a FTP (FTPS) | Seguretat |
-| Connexió amb DNS i domini públic | Xarxa |
-| Fail2ban per a SSH | Seguretat |
-| SSH amb port knocking (`knockd`) | Seguretat |
-| Implementar honeypot a la DMZ (Cowrie) | Seguretat |
-| Proves de seguretat (`nmap` i atac al honeypot) | Seguretat |
-| Script de desplegament automatitzat | Automatització |
-| Documentar millores de xarxa i seguretat | Documentació |
-| Revisió final de documentació i diagrama | Documentació |
-
-| Inici | Final |
-| :-: | :-: |
-| *(pendent)* `img/sprint4-inici.png` | *(pendent)* `img/sprint4-final.png` |
+| Fitxer esmentat a la tasca | On és realment | Estat |
+| :--- | :--- | :-: |
+| `docs/xarxa.md` | [arquitectura.md](../02-admin/arquitectura.md) · [desplegament_sprint2.md §2](../02-admin/desplegament_sprint2.md#2-router-r-ncc) | ✅ |
+| `docs/dns.md` | [serveis.md §6](../02-admin/serveis.md#6-dns-d-ncc) · [desplegament_sprint2.md §3.2](../02-admin/desplegament_sprint2.md#32-resolució-dns-del-servidor) | ✅ |
+| `docs/git.md` | [git_workflow.md](../02-admin/git_workflow.md) | ✅ |
+| `docs/bbdd.md` | [serveis.md §4](../02-admin/serveis.md#4-base-de-dades-b-ncc) · [desplegament_sprint2.md §3.3](../02-admin/desplegament_sprint2.md#33-docker-compose-i-segmentació-de-xarxes) | ✅ |
+| `docs/web.md` | [serveis.md §3 i §8](../02-admin/serveis.md#3-servidor-web-w-ncc) · [desplegament_sprint2.md §3.5](../02-admin/desplegament_sprint2.md#35-https-a-la-web) | ⚠️ Falta l'app real |
+| `docs/ssh.md` · `docs/ftp.md` | [serveis.md §2 i §7](../02-admin/serveis.md#2-ssh) | ⚠️ Falta el hardening real |
+| `docs/api.md` | — | ❌ Pendent |
+| `docs/seguretat.md` | — | ❌ Pendent (fail2ban, port knocking, honeypot, FTPS, proves `nmap`) |
+| Monitor de xarxa | — | ❌ Pendent |
+| Script de desplegament | — | ❌ Pendent (a `src/scripts/`) |
