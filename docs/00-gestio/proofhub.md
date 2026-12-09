@@ -223,15 +223,17 @@ Treballem amb la **vista de tauler** (*Vista de tablón*) de *Tareas*, organitza
 
 **Seguretat, BBDD i API** (segona part del sprint)
 
+> 📐 Per falta de temps, el port knocking, el honeypot i les proves amb `nmap` **no es van implementar**. Es documenten com a proposta a [seguretat_proposta.md](../02-admin/seguretat_proposta.md).
+
 | Tasca (ProofHub) | Estat final |
 | :--- | :-: |
 | Certificats HTTPS per al servidor web | ✅ |
 | Certificats i domini públic per a FTP (FTPS) | ✅ |
 | Connexió amb DNS i domini públic | ✅ |
-| Fail2ban per a SSH | ✅ |
-| SSH amb port knocking (`knockd`) | ✅ |
-| Implementar honeypot a la DMZ (Cowrie) | ✅ |
-| Proves de seguretat (`nmap` i atac al honeypot) | ✅ |
+| Fail2ban per a SSH | ⚠️ Intentat (sense Internet) · [proposta](../02-admin/seguretat_proposta.md#5-fail2ban-intentat) |
+| SSH amb port knocking (`knockd`) | 📐 Només proposta · [disseny](../02-admin/seguretat_proposta.md#2-port-knocking-per-a-ssh-al-router) |
+| Implementar honeypot a la DMZ (Cowrie) | 📐 Només proposta · [disseny](../02-admin/seguretat_proposta.md#3-honeypot-ssh-a-la-dmz-cowrie) |
+| Proves de seguretat (`nmap` i atac al honeypot) | 📐 Només proposta · [pla de proves](../02-admin/seguretat_proposta.md#4-proves-de-seguretat-amb-nmap) |
 | Segmentar la BBDD (relacions 1-m i n-m) | ✅ |
 | Migrar les dades a l'esquema segmentat | ✅ |
 | API REST CRUD amb Python-Flask | ✅ |
@@ -282,6 +284,7 @@ Moltes tasques del ProofHub diuen "FET QUAN: al repo" i esmenten fitxers com `do
 | `docs/web.md` | [serveis.md §3 i §8](../02-admin/serveis.md#3-servidor-web-w-ncc) · [desplegament_sprint2.md §3.5](../02-admin/desplegament_sprint2.md#35-https-a-la-web) | ⚠️ Falta l'app real |
 | `docs/ssh.md` · `docs/ftp.md` | [serveis.md §2 i §7](../02-admin/serveis.md#2-ssh) | ⚠️ Falta el hardening real |
 | `docs/api.md` | — | ❌ Pendent |
-| `docs/seguretat.md` | — | ❌ Pendent (fail2ban, port knocking, honeypot, FTPS, proves `nmap`) |
+| `docs/seguretat.md` | [seguretat_proposta.md](../02-admin/seguretat_proposta.md) (port knocking, honeypot, `nmap`, fail2ban) | 📐 Proposta |
+| FTPS i domini públic | — | ❌ Pendent |
 | Monitor de xarxa | — | ❌ Pendent |
 | Script de desplegament | — | ❌ Pendent (a `src/scripts/`) |
